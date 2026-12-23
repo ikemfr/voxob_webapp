@@ -62,7 +62,7 @@
         const lantern = (x, z) => { const y = S.top(x, z); if (y < 2) return; S.put(x, y + 1, z, '#a8a399'); S.put(x, y + 2, z, '#a8a399'); S.lamp(x, y + 3, z, '#ffc55e'); S.put(x, y + 4, z, '#8b867d') }; for (const z of [31, 36, 41, 52]) { lantern(25, z); lantern(34, z) }
         for (const [x, z, r] of [[12, 28, 5.6], [47, 27, 4.6], [11, 16, 4.6], [48, 14, 4.8], [15, 40, 5], [44, 39, 3.4]]) roundTree(S, x + ri(-1, 1), z + ri(-1, 1), r, PINK, '#5b4437'); for (const [x, z] of [[24, 8], [35, 7], [15, 9]]) pine(S, x, z, ri(9, 12));
         for (let i = 0; i < 90; i++) { const x = ri(6, 53), z = ri(6, 53), y = S.top(x, z), q = S.at(x, y, z); if (q && GRASS.includes(q.c)) S.put(x, y, z, pick(PINK)) } for (let i = 0; i < 9; i++) { const a = R() * 7, r = 24 + R() * 3; S.ball(c + Math.cos(a) * r, 1, c + Math.sin(a) * r, 1 + R() * 1.4, () => pick(ROCK)) }
-        return { S, t: 17.75, cam: [.98, 1.14, 1.5, .24] };
+        return { S, t: 17.75, cam: [.98, 1.14, 1.5, .24], spot: [30, 46.5, 0, .1] };
       },
       keep() {
         const S = scene(64, 60, 64), c = 31.5, stone = shades(STONE), blue = ['#3f64a8', '#36589a', '#4a70b4'];
@@ -100,7 +100,7 @@
         // an elevated line with a train
         for (let x = 0; x < 64; x++) { S.box(x, 15, 43, x, 15, 46, '#4b5166'); S.put(x, 16, 43, '#6b7288'); S.put(x, 16, 46, '#6b7288') } for (let x = 3; x < 64; x += 12) S.box(x, 2, 44, x + 1, 14, 45, '#3d4357'); const tx = ri(4, 14); for (let k = 0; k < 3; k++) for (let x = tx + k * 13; x < tx + k * 13 + 12; x++) for (let y = 16; y <= 20; y++) for (let z = 43; z <= 46; z++) { const side = z === 43 || z === 46; if (y === 18 && side && x % 3) S.lamp(x, y, z, '#fff0c4'); else S.put(x, y, z, y === 17 ? '#21b6d8' : y === 20 ? '#aeb6c8' : '#e6eaf2') }
         for (let i = 0; i < 16; i++) { const along = R() < .5, lane = pick([1, 4]), k = pick([0, 21, 42]), p = ri(2, 58), col = pick(['#d8432c', '#e8eaf0', '#2f6fd0', '#f0b429', '#30343f']); for (let u = 0; u < 4; u++) for (let v = 0; v < 2; v++) for (let y = 2; y < 4; y++) { if (y === 3 && (u === 0 || u === 3)) continue; const x = along ? p + u : k + lane + v - 1, z = along ? k + lane + v - 1 : p + u; S.put(x, y, z, y === 3 ? '#1b2230' : col) } for (let v = 0; v < 2; v++) { const f = lane === 1 ? 0 : 3; along ? (S.lamp(p + f, 2, k + lane + v - 1, '#fff6d8'), S.lamp(p + 3 - f, 2, k + lane + v - 1, '#ff4040')) : (S.lamp(k + lane + v - 1, 2, p + f, '#fff6d8'), S.lamp(k + lane + v - 1, 2, p + 3 - f, '#ff4040')) } }
-        return { S, t: 21.5, cam: [.86, 1.14, 1.6, .3] };
+        return { S, t: 21.5, cam: [.86, 1.14, 1.6, .3], spot: [44.5, 61.5, 0, .2] };
       },
       volcano() {
         const S = scene(64, 56, 64), cx = 31.5 + R() * 4 - 2, cz = 29.5, DK = ['#443a3c', '#3a3134', '#4f4446', '#332c2f'], hs = []; const HH = 29 + ri(0, 4);
@@ -151,11 +151,12 @@
     };
     const IC = { shrine: '⛩', keep: '🏰', neon: '🌃', volcano: '🌋', cabin: '🎄', skyisle: '🏝' };
 
+    let spot = null;   // where walking starts, as long as this world is the model on the canvas
     function world(id, quiet) {
       const before = quiet ? null : takeSnap(), r = WORLDS[id](), S = r.S; if (playing) togPlay();
       W = S.w; H = S.h; D = S.d; frames = [{ v: S.v, ws: false, cam: null }]; curFrame = 0; $('sW').value = W; $('sH').value = H; $('sD').value = D; $('scXx').value = $('scPx').value = W / 2; $('scYy').value = $('scPy').value = H / 2; $('scZz').value = $('scPz').value = D / 2; sIdx = 0;
       GLOW.clear(); S.glow.forEach(c => GLOW.add(c)); LIGHT.env = 'sky'; LIGHT.t = r.t; applyLight(); if (window.onLight) onLight();
-      rebMesh(); rebGrid(); uSL(); rs2(); d2D(); uCnt(); uFUI(); frameWorld(r.cam); if (before) { pUSnap(before); snd('gen'); setTimeout(autoSave, 80) }
+      spot = r.spot ? { v: S.v, at: r.spot } : null; rebMesh(); rebGrid(); uSL(); rs2(); d2D(); uCnt(); uFUI(); frameWorld(r.cam); if (before) { pUSnap(before); snd('gen'); setTimeout(autoSave, 80) }
       return r;
     }
     // stand back far enough for the whole model, whatever the shape of the view
@@ -165,5 +166,5 @@
     const ps = document.createElement('div'); ps.className = 'ps'; ps.innerHTML = '<div class="pt" id="ptWd"></div><div class="wdg" id="wdG"></div>'; $('ptGn').closest('.ps').before(ps);
     function relabel() { $('ptWd').textContent = t().cat; const box = $('wdG'); box.innerHTML = ''; Object.keys(WORLDS).forEach(id => { const b = document.createElement('button'); b.className = 'gb wd'; b.dataset.world = id; b.dataset.tip = t().hint; b.innerHTML = `<span class="gi">${IC[id]}</span>${t().n[id]}`; b.onclick = () => { world(id); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') }; box.appendChild(b) }) }
     const _sl = setLang; setLang = function (l) { _sl(l); relabel() }; relabel();
-    window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, frameWorld };
+    window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, frameWorld, spot: () => spot && spot.v === V() ? spot.at : null };
   })();

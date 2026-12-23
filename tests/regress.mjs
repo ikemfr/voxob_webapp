@@ -29,7 +29,7 @@ if (want('data')) {
   }
   await p.evaluate(() => { frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; rebMesh() });
   await p.evaluate(() => { __seed(7); gen('house') });
-  for (let i = 0; i < 6; i++) { await p.evaluate((i) => { __seed(100 + i); $('hNx').click() }, i); out['next:' + i] = await p.evaluate(FP) }
+  for (let i = 0; i < 6; i++) { await p.evaluate((i) => { __seed(100 + i); $('hNx').click(); if (playing) togPlay(); goFrame(0) /* the motion step starts playing: always look at the first frame */ }, i); out['next:' + i] = await p.evaluate(FP) }
   ok(errs.length === 0, 'no page errors (' + errs.join(' | ') + ')');
   await ctx.close();
 }

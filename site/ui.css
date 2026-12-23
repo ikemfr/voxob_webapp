@@ -81,7 +81,7 @@
       body.ui2 #gnG .gg, body.ui2 #agG { grid-template-columns: repeat(4, minmax(0, 1fr)) }
       body.ui2 #rp .btn, body.ui2 #rp .at { min-height: 44px; font-size: 13px }
       body.ui2 #abar .fb { height: 36px }
-      body.ui2 #vxToast { bottom: 118px }
+      body.ui2 #vxToast { bottom: 216px }
     }
 
     /* ===== 3D view first: the dock, the light panel and the modes that take over the view ===== */

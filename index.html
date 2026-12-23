@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://voxob.vercel.app/zh/">
   <link rel="alternate" hreflang="ja" href="https://voxob.vercel.app/ja/">
   <link rel="alternate" hreflang="x-default" href="https://voxob.vercel.app/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VoxoB","url":"https://voxob.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","pt-BR","zh-CN"],"author":{"@type":"Person","name":"Ike mfr"},"description":"Free browser voxel editor with 50 one-click generators, a Next move button, styles, frame animation, image/video/3D-model to voxel conversion, and OBJ/STL/GLB/MP4 export.","alternateName":["ボクソブ","VoxoB voxel editor"],"screenshot":"https://voxob.vercel.app/og-image.png","browserRequirements":"Requires WebGL","isAccessibleForFree":true,"featureList":["50 one-click procedural generators (buildings, nature, shapes, patterns)","Next move: adds the next sensible step to your model","Style and palette conversion","Frame animation with WebM/MP4 export","Image, video and OBJ/STL to voxel conversion","OBJ, STL, GLB, PNG and JSON export","Works on PC, tablet and smartphone","Available in English, Japanese, Spanish, Portuguese and Chinese"],"softwareHelp":[{"@type":"CreativeWork","url":"https://voxob.vercel.app/ja/","inLanguage":"ja"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/en/","inLanguage":"en"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/es/","inLanguage":"es"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/pt/","inLanguage":"pt-BR"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/zh/","inLanguage":"zh-CN"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VoxoB","url":"https://voxob.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","pt-BR","zh-CN"],"author":{"@type":"Person","name":"Ike mfr"},"description":"Free browser voxel editor with 50 one-click generators, a Next move button, styles, frame animation, image/video/3D-model to voxel conversion, and OBJ/STL/GLB/MP4 export.","alternateName":["ボクソブ","VoxoB voxel editor"],"screenshot":"https://voxob.vercel.app/media/worlds.jpg","browserRequirements":"Requires WebGL","isAccessibleForFree":true,"featureList":["50 one-click procedural generators (buildings, nature, shapes, patterns)","Six one-tap dioramas","Light: time of day, shadows and glowing colours","Photo mode: path-traced pictures up to 3840x2160","Walk inside your model in first person","Blast and rewind","MagicaVoxel .vox import and export","Next move: adds the next sensible step to your model","Style and palette conversion","Frame animation with WebM/MP4 export","Image, video and OBJ/STL to voxel conversion","OBJ, STL, GLB, PNG and JSON export","Works on PC, tablet and smartphone","Available in English, Japanese, Spanish, Portuguese and Chinese"],"softwareHelp":[{"@type":"CreativeWork","url":"https://voxob.vercel.app/ja/","inLanguage":"ja"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/en/","inLanguage":"en"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/es/","inLanguage":"es"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/pt/","inLanguage":"pt-BR"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/zh/","inLanguage":"zh-CN"}]}</script>
   <meta name="description" content="インストール不要、ブラウザを開いて1秒で起動。プロシージャル生成（自動生成）からアニメーション出力まで完結する、次世代の無料ボクセルエディタ「VoxoB」。">
   <meta name="keywords" content="VoxoB, ボクソブ, ボクセル, ボクセルエディタ, ボクセルアート, 3Dドット絵, 無料, ブラウザ, スマホ, 自動生成, 3Dモデリング, 3Dプリント, voxel editor, voxel art, WebGL, Three.js">
   <meta name="author" content="Ike mfr">
@@ -27,12 +27,12 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="VoxoB | ブラウザ完結の次世代ボクセルエディタ">
   <meta property="og:description" content="インストール不要！街や地形、フラクタルなどをワンクリックで自動生成。サクサク動く無料のボクセルアート制作ツールです。">
-  <meta property="og:image" content="https://voxob.vercel.app/og-image.png">
+  <meta property="og:image" content="https://voxob.vercel.app/media/share.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ブラウザで動くボクセルジェネレーター「VoxoB」">
   <meta name="twitter:description" content="ブラウザを開いて1秒で起動。ワンクリックで街や地形が作れるプロシージャル生成と、アニメーション出力機能を搭載した軽量エディタを作りました。">
-  <meta name="twitter:image" content="https://voxob.vercel.app/og-image.png">
+  <meta name="twitter:image" content="https://voxob.vercel.app/media/share.jpg">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23151820'/><path d='M50 20L80 38V72L50 90L20 72V38Z' fill='%2300d4f0'/><path d='M50 20V55L80 38' fill='%239050f0'/><path d='M20 38L50 55V90' fill='%23f03070'/></svg>">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1307,7 +1307,7 @@
       transform: translateX(-50%) scale(0.95);
     }
     /* VoxoB+ */
-    #vxToast { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 3500; background: var(--b4); border: 1px solid var(--bh); color: var(--tx); border-radius: 8px; padding: 8px 14px; max-width: min(420px, 92vw); box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: opacity .2s, transform .2s; display: flex; flex-direction: column; gap: 2px; font-size: 13px }
+    #vxToast { position: fixed; left: 50%; bottom: 172px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 3500; background: var(--b4); border: 1px solid var(--bh); color: var(--tx); border-radius: 8px; padding: 8px 14px; max-width: min(420px, 92vw); box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: opacity .2s, transform .2s; display: flex; flex-direction: column; gap: 2px; font-size: 13px }
     #vxToast.on { opacity: 1; transform: translate(-50%, 0) }
     #vxToast span { font-size: 11px; color: var(--t2) }
     .gch { font-size: 10px; color: var(--t3); margin: 6px 0 2px; letter-spacing: .06em }
@@ -1397,7 +1397,7 @@
       body.ui2 #gnG .gg, body.ui2 #agG { grid-template-columns: repeat(4, minmax(0, 1fr)) }
       body.ui2 #rp .btn, body.ui2 #rp .at { min-height: 44px; font-size: 13px }
       body.ui2 #abar .fb { height: 36px }
-      body.ui2 #vxToast { bottom: 118px }
+      body.ui2 #vxToast { bottom: 216px }
     }
 
     /* ===== 3D view first: the dock, the light panel and the modes that take over the view ===== */
@@ -1844,7 +1844,7 @@
       PH: { on: 'Foto', tip: 'Modo foto (P): luz real a través del modelo.\nArrastra para mirar, toca algo para enfocarlo.', time: 'Hora', exp: 'Exposición', dof: 'Desenfoque', floor: 'Reflejo del suelo', gloss: 'Brillo', lamp: 'Lámparas', save: 'Guardar foto', size: 'Tamaño', s0: 'Como en pantalla', busy: (p) => `Revelando… ${p}%`, stop: 'Parar', close: 'Cerrar modo foto', no: 'Este navegador no puede usar el modo foto (necesita WebGL 2).', focus: 'Toca el modelo para enfocar', done: 'Foto guardada', rays: (n) => `${n} rayos por píxel`, look: 'Estilo', looks: ['Natural', 'Película', 'Maqueta', 'Mono', 'Sueño'] },
       BL: { hint: 'Toca para volarlo · mantén para una explosión mayor · arrastra para mirar', back: 'Rebobinar', close: 'Salir del modo explosión', broke: 'Rotos', no: 'Nada que rebobinar' },
       WK: { close: 'Salir', keys: 'WASD moverse · ratón mirar · Espacio saltar · Shift correr · clic izq. romper · clic der. colocar · B bomba · F volar · L linterna · P foto · Esc salir', touch: 'Pulgar izquierdo camina, derecho mira · toca para romper o colocar', click: 'Haz clic para mirar', jump: 'Saltar', dig: 'Romper', put: 'Colocar', bomb: 'Bomba', fly: 'Volar', torch: 'Linterna', photo: 'Foto desde aquí' },
-      DK: { light: 'Luz', photo: 'Foto', walk: 'Entrar', blast: 'Explotar', full: 'Solo ver', exit: 'Volver a editar', lt: 'LUZ', morning: 'Mañana', noon: 'Mediodía', evening: 'Tarde', night: 'Noche', studio: 'Estudio', flow: 'Que pase el tiempo', gl: 'Hacer brillar este color', gl0: 'Brillan:', more: 'Más', gk: 'Brillo', q: 'Calidad', qs: ['Auto', 'Alta', 'Ligera', 'Plana'], tip: { light: 'Sol, noche y colores que brillan (T)', photo: 'Luz real a través del modelo (P)', walk: 'Entra y pasea por dentro (G)', blast: 'Hazlo volar; siempre puedes rebobinar (B)', full: 'Ocultar los paneles (V)' } },
+      DK: { light: 'Luz', photo: 'Foto', walk: 'Entrar', blast: 'Explotar', full: 'Solo ver', exit: 'Volver a editar', lt: 'LUZ', morning: 'Mañana', noon: 'Mediodía', evening: 'Tarde', night: 'Noche', studio: 'Estudio', flow: 'Que pase el tiempo', gl: 'Hacer brillar este color', gl0: 'Brillan:', more: 'Más', gk: 'Brillo', q: 'Calidad', qs: ['Auto', 'Alta', 'Ligera', 'Plana'], tip: { light: 'Sol, noche y colores que brillan (T)', photo: 'Luz real a través del modelo (P)', walk: 'Entra y pasea por dentro (W)', blast: 'Hazlo volar; siempre puedes rebobinar (X)', full: 'Ocultar los paneles (V)' } },
       VX: { ex: 'VOX (MagicaVoxel)', bad: 'No es un archivo de MagicaVoxel o está vacío.', done: (n, f) => `${n.toLocaleString()} vóxeles${f > 1 ? `, ${f} fotogramas` : ''}`, cut: 'Medía más de 256 por lado, así que se recortó el resto.', imp: 'Archivo .vox abierto' },
       SM: ['Vista suave: muestra el modelo como una superficie suave (las exportaciones también)', 'Tocadiscos: gira la vista despacio'],
       CV: {
@@ -1945,7 +1945,7 @@
       PH: { on: 'Foto', tip: 'Modo foto (P): luz real pelo modelo.\nArraste para olhar, toque em algo para focar.', time: 'Hora', exp: 'Exposição', dof: 'Desfoque', floor: 'Reflexo do chão', gloss: 'Brilho', lamp: 'Luzes', save: 'Salvar foto', size: 'Tamanho', s0: 'Como na tela', busy: (p) => `Revelando… ${p}%`, stop: 'Parar', close: 'Fechar o modo foto', no: 'Este navegador não roda o modo foto (precisa de WebGL 2).', focus: 'Toque no modelo para focar', done: 'Foto salva', rays: (n) => `${n} raios por pixel`, look: 'Estilo', looks: ['Natural', 'Filme', 'Maquete', 'Mono', 'Sonho'] },
       BL: { hint: 'Toque para explodir · segure para uma explosão maior · arraste para olhar', back: 'Rebobinar', close: 'Sair do modo explosão', broke: 'Quebrados', no: 'Nada para rebobinar' },
       WK: { close: 'Sair', keys: 'WASD mover · mouse olhar · Espaço pular · Shift correr · clique esq. quebrar · clique dir. colocar · B bomba · F voar · L lanterna · P foto · Esc sair', touch: 'Polegar esquerdo anda, direito olha · toque para quebrar ou colocar', click: 'Clique para olhar em volta', jump: 'Pular', dig: 'Quebrar', put: 'Colocar', bomb: 'Bomba', fly: 'Voar', torch: 'Lanterna', photo: 'Foto daqui' },
-      DK: { light: 'Luz', photo: 'Foto', walk: 'Entrar', blast: 'Explodir', full: 'Só ver', exit: 'Voltar a editar', lt: 'LUZ', morning: 'Manhã', noon: 'Meio-dia', evening: 'Tarde', night: 'Noite', studio: 'Estúdio', flow: 'Deixar o tempo passar', gl: 'Fazer esta cor brilhar', gl0: 'Brilham:', more: 'Mais', gk: 'Brilho', q: 'Qualidade', qs: ['Auto', 'Alta', 'Leve', 'Plana'], tip: { light: 'Sol, noite e cores que brilham (T)', photo: 'Luz real pelo modelo (P)', walk: 'Entre e passeie por dentro (G)', blast: 'Exploda; sempre dá para rebobinar (B)', full: 'Esconder os painéis (V)' } },
+      DK: { light: 'Luz', photo: 'Foto', walk: 'Entrar', blast: 'Explodir', full: 'Só ver', exit: 'Voltar a editar', lt: 'LUZ', morning: 'Manhã', noon: 'Meio-dia', evening: 'Tarde', night: 'Noite', studio: 'Estúdio', flow: 'Deixar o tempo passar', gl: 'Fazer esta cor brilhar', gl0: 'Brilham:', more: 'Mais', gk: 'Brilho', q: 'Qualidade', qs: ['Auto', 'Alta', 'Leve', 'Plana'], tip: { light: 'Sol, noite e cores que brilham (T)', photo: 'Luz real pelo modelo (P)', walk: 'Entre e passeie por dentro (W)', blast: 'Exploda; sempre dá para rebobinar (X)', full: 'Esconder os painéis (V)' } },
       VX: { ex: 'VOX (MagicaVoxel)', bad: 'Não é um arquivo do MagicaVoxel ou está vazio.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} quadros` : ''}`, cut: 'Tinha mais de 256 de lado, então o resto foi cortado.', imp: 'Arquivo .vox aberto' },
       SM: ['Visual suave: mostra o modelo como uma superfície suave (as exportações também)', 'Toca-discos: gira a vista devagar'],
       CV: {
@@ -2046,7 +2046,7 @@
       PH: { on: '照片', tip: '照片模式（P）：真实光线穿过你的作品。\n拖动环视，点按对焦。', time: '时间', exp: '亮度', dof: '虚化', floor: '地面倒影', gloss: '光泽', lamp: '灯光', save: '保存照片', size: '尺寸', s0: '与画面相同', busy: (p) => `显影中… ${p}%`, stop: '停止', close: '关闭照片模式', no: '此浏览器无法使用照片模式（需要 WebGL 2）。', focus: '点按作品对焦', done: '照片已保存', rays: (n) => `每像素 ${n} 条光线`, look: '风格', looks: ['自然', '胶片', '微缩', '黑白', '梦幻'] },
       BL: { hint: '点按爆破 · 长按大爆炸 · 拖动环视', back: '倒带', close: '关闭爆破模式', broke: '已破坏', no: '没有可倒带的内容' },
       WK: { close: '离开', keys: 'WASD 移动 · 鼠标环视 · 空格跳跃 · Shift 奔跑 · 左键破坏 · 右键放置 · B 炸弹 · F 飞行 · L 手电 · P 拍照 · Esc 离开', touch: '左拇指行走，右拇指环视 · 点按破坏或放置', click: '点击后环视', jump: '跳跃', dig: '破坏', put: '放置', bomb: '炸弹', fly: '飞行', torch: '手电', photo: '从这里拍照' },
-      DK: { light: '光线', photo: '照片', walk: '走进去', blast: '爆破', full: '欣赏', exit: '返回编辑', lt: '光线', morning: '早晨', noon: '中午', evening: '傍晚', night: '夜晚', studio: '影棚', flow: '让时间流动', gl: '让这个颜色发光', gl0: '发光的颜色：', more: '更多', gk: '发光强度', q: '画质', qs: ['自动', '精细', '轻量', '无阴影'], tip: { light: '太阳、夜晚与发光颜色（T）', photo: '用真实光线拍摄（P）', walk: '走进作品（G）', blast: '炸开它，随时可以倒带（B）', full: '隐藏面板欣赏（V）' } },
+      DK: { light: '光线', photo: '照片', walk: '走进去', blast: '爆破', full: '欣赏', exit: '返回编辑', lt: '光线', morning: '早晨', noon: '中午', evening: '傍晚', night: '夜晚', studio: '影棚', flow: '让时间流动', gl: '让这个颜色发光', gl0: '发光的颜色：', more: '更多', gk: '发光强度', q: '画质', qs: ['自动', '精细', '轻量', '无阴影'], tip: { light: '太阳、夜晚与发光颜色（T）', photo: '用真实光线拍摄（P）', walk: '走进作品（W）', blast: '炸开它，随时可以倒带（X）', full: '隐藏面板欣赏（V）' } },
       VX: { ex: 'VOX（MagicaVoxel）', bad: '不是 MagicaVoxel 文件，或内容为空。', done: (n, f) => `${n.toLocaleString()} 个体素${f > 1 ? `，${f} 帧` : ''}`, cut: '边长超过 256 的部分已被裁掉。', imp: '已打开 .vox 文件' },
       SM: ['平滑显示：把体素显示为平滑曲面（导出也会变平滑）', '转台：让视图慢慢旋转'],
       CV: {
@@ -2862,7 +2862,7 @@
       const sH = (typeof H !== 'undefined' && H > 0) ? H : 16;
       const sD = (typeof D !== 'undefined' && D > 0) ? D : 16;
 
-      cD = Math.max(sW, sH, sD) * 2.2;
+      cD = Math.max(sW, sH, sD) * 2.2 * Math.max(1, .8 / (cam.aspect || 1)); // upright screens see less to the sides
       cTgt.set(sW / 2, sH / 4, sD / 2);
       uCam();
     }
@@ -2907,7 +2907,7 @@
         cP = Math.max(0.1, Math.min(Math.PI - 0.1, cP - (ny - lm.y) * 0.008));
 
         // Pinch: Zoom
-        if (tpD > 0) { cD *= (tpD / nD); cD = Math.max(3, Math.min(200, cD)); }
+        if (tpD > 0) { cD *= (tpD / nD); cD = Math.max(3, Math.min(farMax(), cD)); }
 
         lm = { x: nx, y: ny }; tpD = nD;
         uCam(); // Synced here
@@ -2944,7 +2944,8 @@
       }
     });
     c3.addEventListener('mouseup', () => d3 = false);
-    c3.addEventListener('wheel', e => { e.preventDefault(); cD *= e.deltaY > 0 ? 1.08 : .92; cD = Math.max(3, Math.min(200, cD)); uCam() }, { passive: false });
+    const farMax = () => Math.max(200, Math.max(W, H, D) * 6);
+    c3.addEventListener('wheel', e => { e.preventDefault(); cD *= e.deltaY > 0 ? 1.08 : .92; cD = Math.max(3, Math.min(farMax(), cD)); uCam() }, { passive: false });
     c3.addEventListener('contextmenu', e => { e.preventDefault(); if (tAnc || pasteMode || clusterCopyMode) { tAnc = null; pasteMode = false; clusterCopyMode = false; clearGhost(); pvx = []; d2D(); $('v3hint').textContent = T('v3hint'); snd('click') } });
 
     function compute3DShape(a, b) {
@@ -3502,7 +3503,7 @@
     function nextFrame() { goFrame(curFrame + 1) }
     function togPlay() {
       playing = !playing; $('plB').classList.toggle('on', playing); $('plB').textContent = playing ? T('stop') : T('play');
-      if (playing) { const pf = frames.map((f, i) => f.ws ? -1 : i).filter(i => i >= 0); if (pf.length < 2) { playing = false; $('plB').textContent = T('play'); return } let pi = 0; playTm = setInterval(() => { pi = (pi + 1) % pf.length; goFrame(pf[pi]) }, 1000 / fps) } else clearInterval(playTm)
+      if (playing) { const pf = frames.map((f, i) => f.ws ? -1 : i).filter(i => i >= 0); if (pf.length < 2) { playing = false; $('plB').textContent = T('play'); return } let pi = 0; playTm = setInterval(() => { pi = (pi + 1) % pf.length; goFrame(pf[pi]) }, 1000 / fps) } else clearInterval(playTm); document.body.classList.toggle('playing', playing)
     }
     function uFUI() { $('fsl').max = frames.length - 1; $('fsl').value = curFrame; $('flbl').textContent = (curFrame + 1) + '/' + frames.length + (frames[curFrame].ws ? ' [WS]' : '') }
     function copyFrame() { frameClip = JSON.parse(JSON.stringify(V())); snd('copy') }
@@ -4438,7 +4439,7 @@
         cT -= (nx - lm.x) * 0.008;
         cP = Math.max(0.1, Math.min(Math.PI - 0.1, cP - (ny - lm.y) * 0.008));
 
-        if (tpD > 0) { cD *= (tpD / nD); cD = Math.max(3, Math.min(200, cD)); }
+        if (tpD > 0) { cD *= (tpD / nD); cD = Math.max(3, Math.min(farMax(), cD)); }
 
         lm = { x: nx, y: ny }; tpD = nD; uCam();
       } else if (is1FDrag && e.touches.length === 1) {
@@ -5973,7 +5974,7 @@
         const lantern = (x, z) => { const y = S.top(x, z); if (y < 2) return; S.put(x, y + 1, z, '#a8a399'); S.put(x, y + 2, z, '#a8a399'); S.lamp(x, y + 3, z, '#ffc55e'); S.put(x, y + 4, z, '#8b867d') }; for (const z of [31, 36, 41, 52]) { lantern(25, z); lantern(34, z) }
         for (const [x, z, r] of [[12, 28, 5.6], [47, 27, 4.6], [11, 16, 4.6], [48, 14, 4.8], [15, 40, 5], [44, 39, 3.4]]) roundTree(S, x + ri(-1, 1), z + ri(-1, 1), r, PINK, '#5b4437'); for (const [x, z] of [[24, 8], [35, 7], [15, 9]]) pine(S, x, z, ri(9, 12));
         for (let i = 0; i < 90; i++) { const x = ri(6, 53), z = ri(6, 53), y = S.top(x, z), q = S.at(x, y, z); if (q && GRASS.includes(q.c)) S.put(x, y, z, pick(PINK)) } for (let i = 0; i < 9; i++) { const a = R() * 7, r = 24 + R() * 3; S.ball(c + Math.cos(a) * r, 1, c + Math.sin(a) * r, 1 + R() * 1.4, () => pick(ROCK)) }
-        return { S, t: 17.75, cam: [.98, 1.14, 1.5, .24] };
+        return { S, t: 17.75, cam: [.98, 1.14, 1.5, .24], spot: [30, 46.5, 0, .1] };
       },
       keep() {
         const S = scene(64, 60, 64), c = 31.5, stone = shades(STONE), blue = ['#3f64a8', '#36589a', '#4a70b4'];
@@ -6011,7 +6012,7 @@
         // an elevated line with a train
         for (let x = 0; x < 64; x++) { S.box(x, 15, 43, x, 15, 46, '#4b5166'); S.put(x, 16, 43, '#6b7288'); S.put(x, 16, 46, '#6b7288') } for (let x = 3; x < 64; x += 12) S.box(x, 2, 44, x + 1, 14, 45, '#3d4357'); const tx = ri(4, 14); for (let k = 0; k < 3; k++) for (let x = tx + k * 13; x < tx + k * 13 + 12; x++) for (let y = 16; y <= 20; y++) for (let z = 43; z <= 46; z++) { const side = z === 43 || z === 46; if (y === 18 && side && x % 3) S.lamp(x, y, z, '#fff0c4'); else S.put(x, y, z, y === 17 ? '#21b6d8' : y === 20 ? '#aeb6c8' : '#e6eaf2') }
         for (let i = 0; i < 16; i++) { const along = R() < .5, lane = pick([1, 4]), k = pick([0, 21, 42]), p = ri(2, 58), col = pick(['#d8432c', '#e8eaf0', '#2f6fd0', '#f0b429', '#30343f']); for (let u = 0; u < 4; u++) for (let v = 0; v < 2; v++) for (let y = 2; y < 4; y++) { if (y === 3 && (u === 0 || u === 3)) continue; const x = along ? p + u : k + lane + v - 1, z = along ? k + lane + v - 1 : p + u; S.put(x, y, z, y === 3 ? '#1b2230' : col) } for (let v = 0; v < 2; v++) { const f = lane === 1 ? 0 : 3; along ? (S.lamp(p + f, 2, k + lane + v - 1, '#fff6d8'), S.lamp(p + 3 - f, 2, k + lane + v - 1, '#ff4040')) : (S.lamp(k + lane + v - 1, 2, p + f, '#fff6d8'), S.lamp(k + lane + v - 1, 2, p + 3 - f, '#ff4040')) } }
-        return { S, t: 21.5, cam: [.86, 1.14, 1.6, .3] };
+        return { S, t: 21.5, cam: [.86, 1.14, 1.6, .3], spot: [44.5, 61.5, 0, .2] };
       },
       volcano() {
         const S = scene(64, 56, 64), cx = 31.5 + R() * 4 - 2, cz = 29.5, DK = ['#443a3c', '#3a3134', '#4f4446', '#332c2f'], hs = []; const HH = 29 + ri(0, 4);
@@ -6062,11 +6063,12 @@
     };
     const IC = { shrine: '⛩', keep: '🏰', neon: '🌃', volcano: '🌋', cabin: '🎄', skyisle: '🏝' };
 
+    let spot = null;   // where walking starts, as long as this world is the model on the canvas
     function world(id, quiet) {
       const before = quiet ? null : takeSnap(), r = WORLDS[id](), S = r.S; if (playing) togPlay();
       W = S.w; H = S.h; D = S.d; frames = [{ v: S.v, ws: false, cam: null }]; curFrame = 0; $('sW').value = W; $('sH').value = H; $('sD').value = D; $('scXx').value = $('scPx').value = W / 2; $('scYy').value = $('scPy').value = H / 2; $('scZz').value = $('scPz').value = D / 2; sIdx = 0;
       GLOW.clear(); S.glow.forEach(c => GLOW.add(c)); LIGHT.env = 'sky'; LIGHT.t = r.t; applyLight(); if (window.onLight) onLight();
-      rebMesh(); rebGrid(); uSL(); rs2(); d2D(); uCnt(); uFUI(); frameWorld(r.cam); if (before) { pUSnap(before); snd('gen'); setTimeout(autoSave, 80) }
+      spot = r.spot ? { v: S.v, at: r.spot } : null; rebMesh(); rebGrid(); uSL(); rs2(); d2D(); uCnt(); uFUI(); frameWorld(r.cam); if (before) { pUSnap(before); snd('gen'); setTimeout(autoSave, 80) }
       return r;
     }
     // stand back far enough for the whole model, whatever the shape of the view
@@ -6076,7 +6078,7 @@
     const ps = document.createElement('div'); ps.className = 'ps'; ps.innerHTML = '<div class="pt" id="ptWd"></div><div class="wdg" id="wdG"></div>'; $('ptGn').closest('.ps').before(ps);
     function relabel() { $('ptWd').textContent = t().cat; const box = $('wdG'); box.innerHTML = ''; Object.keys(WORLDS).forEach(id => { const b = document.createElement('button'); b.className = 'gb wd'; b.dataset.world = id; b.dataset.tip = t().hint; b.innerHTML = `<span class="gi">${IC[id]}</span>${t().n[id]}`; b.onclick = () => { world(id); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') }; box.appendChild(b) }) }
     const _sl = setLang; setLang = function (l) { _sl(l); relabel() }; relabel();
-    window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, frameWorld };
+    window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, frameWorld, spot: () => spot && spot.v === V() ? spot.at : null };
   })();
 /*</site:worlds.js>*/
 /*<site:photo.js>*/
@@ -6096,13 +6098,13 @@
     const P = { on: false, n: 0, max: 600, exp: 1, dof: 0, floor: .25, gloss: .15, lamp: 1, look: 0, focus: null };
     const PU = {   // the sky's uniforms are shared with the live view
       uZen: LU.uZen, uHor: LU.uHor, uSunDir: LU.uSunDir, uSunCol: LU.uSunCol, uFloor: LU.uFloor, uStar: LU.uStar, uCloud: LU.uCloud, uTime: LU.uTime, uSkyCol: LU.uSkyCol, uGndCol: LU.uGndCol, uMid: LU.uMid, uFade: LU.uFade,
-      tV: { value: null }, tB: { value: null }, tL: { value: null }, uNL: { value: 0 }, uLW: { value: 1 }, uDim: { value: new THREE.Vector3(1, 1, 1) }, uRes: { value: new THREE.Vector2() }, uSeed: { value: 0 }, uN: { value: 1 }, tPrev: { value: null },
+      tV: { value: null }, tB: { value: null }, tL: { value: null }, uPk: { value: 256 }, uNL: { value: 0 }, uLW: { value: 1 }, uDim: { value: new THREE.Vector3(1, 1, 1) }, uRes: { value: new THREE.Vector2() }, uSeed: { value: 0 }, uN: { value: 1 }, tPrev: { value: null },
       uCam: { value: new THREE.Vector3() }, uR: { value: new THREE.Vector3() }, uU: { value: new THREE.Vector3() }, uF: { value: new THREE.Vector3() }, uLens: { value: 0 }, uFocus: { value: 10 }, uFG: { value: 0 }, uGloss: { value: 0 }, uLamp: { value: 1 }, uFA: { value: new THREE.Vector3(.5, .5, .5) }, uHasFloor: { value: 1 },
     };
     const TRACE = `
       precision highp int; precision highp sampler3D; varying vec2 vU;
       ${GLSL_SKY}
-      uniform sampler3D tV, tB; uniform sampler2D tL, tPrev; uniform float uNL, uLW, uSeed, uN, uLens, uFocus, uFG, uGloss, uLamp, uHasFloor; uniform vec3 uDim, uCam, uR, uU, uF, uSkyCol, uGndCol, uFA, uMid; uniform vec2 uRes, uFade;
+      uniform sampler3D tV, tB; uniform sampler2D tL, tPrev; uniform float uPk, uNL, uLW, uSeed, uN, uLens, uFocus, uFG, uGloss, uLamp, uHasFloor; uniform vec3 uDim, uCam, uR, uU, uF, uSkyCol, uGndCol, uFA, uMid; uniform vec2 uRes, uFade;
       uint rs; uint pcg() { rs = rs * 747796405u + 2891336453u; uint w = ((rs >> ((rs >> 28u) + 4u)) ^ rs) * 277803737u; return (w >> 22u) ^ w; } float rnd() { return float(pcg() >> 8u) / 16777216.; }
       // walk the grid from cell to cell; empty 8³ blocks are crossed in one step. Returns 0 nothing, 1 a surface, 2 a mirror-like glass surface
       int march(vec3 ro, vec3 rd, float tMax, bool shadow, inout vec3 thr, out float t, out vec3 n, out vec4 c) {
@@ -6149,9 +6151,12 @@
         } return min(L, vec3(5.)); }`;
     const quadV = 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0., 1.); }';
     const mk = (fs, u) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: quadV, fragmentShader: fs, depthTest: false, depthWrite: false });
-    let mTrace = null, mGuide, mDen, mShow, vol = null, volVer = -1, set = null, key = '', movedAt = 0, strips = 1, strip = 0, lastT = 0, busy = null, glOK = GL2;
+    let mTrace = null, mGuide, mDen, mShow, vol = null, volVer = -1, set = null, key = '', movedAt = 0, strips = 1, strip = 0, lastT = 0, busy = null, glOK = GL2, FT = 0;
+    // which float pictures this device can draw into: 32 bits, else 16 (older phones), else no photo mode
+    P.retry = (kind) => { P.half = kind === 'half'; FT = 0; for (const o of sets.values()) o.forEach(r => r.dispose()); sets.clear(); key = '' };
+    function floats() { if (FT || !GL2) return FT; const g = ren.getContext(); g.getExtension('EXT_color_buffer_float'); g.getExtension('EXT_color_buffer_half_float'); const old = ren.getRenderTarget(); for (const ty of P.half ? [THREE.HalfFloatType] : [THREE.FloatType, THREE.HalfFloatType]) { const r = new THREE.WebGLRenderTarget(2, 2, { type: ty, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false }); ren.setRenderTarget(r); const good = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; ren.setRenderTarget(old); r.dispose(); if (good) { FT = ty; break } } PU.uPk.value = FT === THREE.HalfFloatType ? 44 : 256; P.max = FT === THREE.HalfFloatType ? Math.min(P.max, 300) : P.max; return FT }
     function mats() {
-      if (mTrace) return;
+      if (mTrace) return; floats();
       mTrace = mk(`${TRACE}
         void main() { ivec2 px = ivec2(gl_FragCoord.xy); rs = uint(px.x) * 1973u + uint(px.y) * 9277u + uint(uSeed) * 26699u + 1u; pcg(); pcg();
           vec2 s = (gl_FragCoord.xy - .5 + vec2(rnd(), rnd())) / uRes * 2. - 1.; vec3 rd = uF + uR * s.x + uU * s.y, ro = uCam;
@@ -6161,17 +6166,20 @@
         void main() { rs = 1u; vec2 s = gl_FragCoord.xy / uRes * 2. - 1.; vec3 rd = normalize(uF + uR * s.x + uU * s.y), thr = vec3(1.), n; float t; vec4 c; int h = march(uCam, rd, 1e5, true, thr, t, n, c); vec3 a = c.rgb; float id = 0.;
           if (h == 1) { id = c.a > .9 ? 9. : 1. + dot(step(.5, abs(n)), vec3(0., 1., 2.)) * 2. + step(0., n.x + n.y + n.z); }
           if (uHasFloor > .5 && rd.y < 0. && uCam.y > 0.) { float tf = -uCam.y / rd.y; if (h == 0 || tf < t) { t = tf; id = floorK(uCam + rd * tf) > .02 ? 8. : 0.; a = pow(uFA, vec3(1. / 2.2)); } }
-          if (id == 0. || id == 9.) a = vec3(1.); gl_FragColor = vec4(id, t, floor(a.r * 255.) + floor(a.g * 255.) * 256., a.b); }`, PU);
-      mDen = mk(`varying vec2 vU; uniform sampler2D t0, tG; uniform vec2 uRes; uniform float uStep, uSig, uDemod, uFirst, uLast; uniform vec3 uCam, uR, uU, uF;
-        vec3 alb(vec4 g) { if (uDemod < .5) return vec3(1.); return pow(vec3(mod(g.z, 256.) / 255., floor(g.z / 256.) / 255., g.w), vec3(2.2)) + .02; }
+          if (id == 0. || id == 9.) a = vec3(1.); gl_FragColor = vec4(id, t, floor(a.r * (uPk - 1.)) + floor(a.g * (uPk - 1.)) * uPk, a.b); }`, PU);
+      mDen = mk(`varying vec2 vU; uniform sampler2D t0, tG; uniform vec2 uRes; uniform float uPk, uStep, uSig, uDemod, uFirst, uLast; uniform vec3 uCam, uR, uU, uF;
+        vec3 alb(vec4 g) { if (uDemod < .5) return vec3(1.); return pow(vec3(mod(g.z, uPk) / (uPk - 1.), floor(g.z / uPk) / (uPk - 1.), g.w), vec3(2.2)) + .02; }
         vec3 pos(vec2 px, float t) { vec2 s = px / uRes * 2. - 1.; return uCam + normalize(uF + uR * s.x + uU * s.y) * t; }
         vec3 get(ivec2 q, vec4 g) { vec3 c = texelFetch(t0, q, 0).rgb; return uFirst > .5 ? c / alb(g) : c; }
         void main() { ivec2 px = ivec2(gl_FragCoord.xy), mx = ivec2(uRes) - 1; vec4 g = texelFetch(tG, px, 0); vec3 c = get(px, g);
+          if (uFirst > .5 && g.x > .5 && g.x < 8.5) {   // a lone speck is brought into the range of its neighbours before it can spread
+            float lo = 1e9, hi = 0., se = 0., m = 0., l = dot(c, vec3(.3, .6, .1)); for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { ivec2 q = px + ivec2(i, j); if (i == 0 && j == 0 || q.x < 0 || q.y < 0 || q.x > mx.x || q.y > mx.y) continue; vec4 h = texelFetch(tG, q, 0); if (abs(h.x - g.x) > .5) continue; float v = dot(get(q, h), vec3(.3, .6, .1)); m++; lo = min(lo, v); if (v > hi) { se = hi; hi = v; } else se = max(se, v); }
+            if (m > 2.5) c *= clamp(l, lo, se) / max(l, 1e-5); }
           if (g.x > .5 && g.x < 8.5) { vec3 P = pos(gl_FragCoord.xy, g.y), n = g.x > 7.5 ? vec3(0., 1., 0.) : vec3(g.x < 2.5, g.x > 2.5 && g.x < 4.5, g.x > 4.5), s = c * .25; float w = .25, l0 = dot(c, vec3(.3, .6, .1));
             for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { if (i == 0 && j == 0) continue; ivec2 q = px + ivec2(i, j) * int(uStep); if (q.x < 0 || q.y < 0 || q.x > mx.x || q.y > mx.y) continue; vec4 h = texelFetch(tG, q, 0); if (abs(h.x - g.x) > .5) continue;
               vec3 v = get(q, h); float k = (i == 0 || j == 0) ? .125 : .0625, d = abs(dot(n, pos(vec2(q) + .5, h.y) - P)), l = dot(v, vec3(.3, .6, .1)); k *= exp(-d * 1.6 - abs(l - l0) / (uSig * (.25 + l0)));
               s += v * k; w += k; } c = s / w; }
-          gl_FragColor = vec4(uLast > .5 ? c * alb(g) : c, 1.); }`, { t0: { value: null }, tG: { value: null }, uRes: PU.uRes, uStep: { value: 1 }, uSig: { value: 1 }, uDemod: { value: 1 }, uFirst: { value: 0 }, uLast: { value: 0 }, uCam: PU.uCam, uR: PU.uR, uU: PU.uU, uF: PU.uF });
+          gl_FragColor = vec4(uLast > .5 ? c * alb(g) : c, 1.); }`, { t0: { value: null }, tG: { value: null }, uRes: PU.uRes, uPk: PU.uPk, uStep: { value: 1 }, uSig: { value: 1 }, uDemod: { value: 1 }, uFirst: { value: 0 }, uLast: { value: 0 }, uCam: PU.uCam, uR: PU.uR, uU: PU.uU, uF: PU.uF });
       mShow = mk(`varying vec2 vU; uniform sampler2D tA, tD; uniform float uMix, uExp, uLook; ${GLSL_OUT}
         void main() { vec3 c = mix(texture2D(tA, vU).rgb, texture2D(tD, vU).rgb, uMix) * uExp; float l = dot(c, vec3(.25, .65, .1)); vec2 q = vU - .5; float v = dot(q, q);
           if (uLook > .5 && uLook < 1.5) { c = mix(vec3(l), c, .92); c = c * (1. + .18 * c) / (1. + .28 * c * c) * 1.04; c = mix(c, c * vec3(1.07, 1.0, .9) + vec3(0., .004, .014), .8) * (1. - .75 * v); }
@@ -6190,7 +6198,7 @@
       vol = [t3(a, W, H, D, THREE.RGBAFormat), t3(br, bw, bh, bd, THREE.RedFormat), lt]; PU.tV.value = vol[0]; PU.tB.value = vol[1]; PU.tL.value = lt; PU.uNL.value = nl; PU.uLW.value = lw; PU.uDim.value.set(W, H, D);
     }
     const sets = new Map();
-    function targets(w, h) { const k = w + 'x' + h; let s = sets.get(k); if (!s) { if (sets.size > 2) { const [k0, o] = sets.entries().next().value; o.forEach(r => r.dispose()); sets.delete(k0) } const o = { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false }, d = { ...o, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+    function targets(w, h) { const k = w + 'x' + h; let s = sets.get(k); if (!s) { if (sets.size > 2) { const [k0, o] = sets.entries().next().value; o.forEach(r => r.dispose()); sets.delete(k0) } const o = { type: floats(), format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false }, d = { ...o, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
       s = [new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, d), new THREE.WebGLRenderTarget(w, h, d)]; s.w = w; s.h = h; sets.set(k, s) } return s }
     function camera(c) {
       c.updateMatrixWorld(); const e = c.matrixWorld.elements, th = Math.tan(c.fov * Math.PI / 360); PU.uCam.value.setFromMatrixPosition(c.matrixWorld); PU.uR.value.set(e[0], e[1], e[2]).multiplyScalar(th * c.aspect); PU.uU.value.set(e[4], e[5], e[6]).multiplyScalar(th); PU.uF.value.set(-e[8], -e[9], -e[10]);
@@ -6210,7 +6218,7 @@
     }
     function develop() {   // filter and put on the canvas
       const s = set, den = P.n < 260 ? Math.min(1, (260 - P.n) / 120) : 0, U = mDen.uniforms; let src = s[0];
-      if (den > 0) { const lens = P.dof > 0, it = lens ? 3 : 5; U.tG.value = s[2].texture; U.uDemod.value = lens ? 0 : 1; U.uSig.value = (lens ? 1.2 : 2.6) / Math.sqrt(P.n); for (let i = 0; i < it; i++) { U.t0.value = src.texture; U.uStep.value = [1, 2, 4, 8, 16][i]; U.uFirst.value = i === 0 ? 1 : 0; U.uLast.value = i === it - 1 ? 1 : 0; const d = s[3 + (i & 1)]; quad(mDen, d); src = d } }
+      if (den > 0) { const lens = P.dof > 0, it = lens ? 3 : 5; U.tG.value = s[2].texture; U.uDemod.value = lens ? 0 : 1; U.uSig.value = (lens ? 1.2 : 2.6) * (PU.uNL.value ? 1 + 2.5 * LU.uStar.value : 1) / Math.sqrt(P.n); /* many small lamps at night are the noisiest light */ for (let i = 0; i < it; i++) { U.t0.value = src.texture; U.uStep.value = [1, 2, 4, 8, 16][i]; U.uFirst.value = i === 0 ? 1 : 0; U.uLast.value = i === it - 1 ? 1 : 0; const d = s[3 + (i & 1)]; quad(mDen, d); src = d } }
       const m = mShow.uniforms; m.tA.value = s[0].texture; m.tD.value = src.texture; m.uMix.value = den; m.uExp.value = P.exp; m.uLook.value = P.look; show(mShow);
       if (GLOW.size) { flushMesh(); bloom(cam) }
     }
@@ -6233,11 +6241,11 @@
     function ui() {
       const s = $('phS'); s.innerHTML = ''; SL.forEach(([id, a, b, st, get, setv]) => { const l = document.createElement('label'); l.innerHTML = `<span>${t(id)}</span><input type="range" min="${a}" max="${b}" step="${st}" data-ph="${id}">`; const r = l.querySelector('input'); r.value = get(); r.oninput = () => { setv(+r.value); needR = true }; s.appendChild(l) });
       const k = $('phL'); k.innerHTML = ''; t('looks').forEach((n, i) => { const b = document.createElement('button'); b.textContent = n; b.classList.toggle('on', P.look === i); b.setAttribute('aria-pressed', String(P.look === i)); b.onclick = () => { P.look = i; P.fresh = true; needR = true; ui(); snd('click') }; k.appendChild(b) });
-      const z = $('phZ'), v = z.value; z.innerHTML = ''; SIZES.forEach(([n], i) => { const o = document.createElement('option'); o.value = i; o.textContent = i ? n : t('s0'); z.appendChild(o) }); z.value = v || '0'; z.setAttribute('aria-label', t('size')); $('phGo').textContent = busy ? t('stop') : '📸 ' + t('save'); $('phX').setAttribute('aria-label', t('close')); pad.setAttribute('aria-label', t('focus'));
+      const z = $('phZ'), v = z.value; z.innerHTML = ''; SIZES.forEach(([n, sw], i) => { if (sw > 3000 && matchMedia('(pointer: coarse)').matches) return; /* half a gigabyte of buffers: not on a phone */ const o = document.createElement('option'); o.value = i; o.textContent = i ? n : t('s0'); z.appendChild(o) }); z.value = v || '0'; z.setAttribute('aria-label', t('size')); $('phGo').textContent = busy ? t('stop') : '📸 ' + t('save'); $('phX').setAttribute('aria-label', t('close')); pad.setAttribute('aria-label', t('focus'));
     }
     P.ui = () => { if (busy) return; $('phP').style.width = Math.min(100, Math.sqrt(P.n / 400) * 100) + '%'; $('phN').textContent = P.n < 4 ? t('focus') : t('rays')(P.n) };
     function toggle(v) {
-      if (v === P.on) return; if (v && !glOK) { alert(t('no')); return } if (v && playing) togPlay(); if (v && LIGHT.q < 1) { LIGHT.q = 2; applyLight() }
+      if (v === P.on) return; if (v && !(glOK && floats())) { alert(t('no')); return } if (v && playing) togPlay(); if (v && LIGHT.q < 1) { LIGHT.q = 2; applyLight() }
       P.on = v; document.body.classList.toggle('photo', v); if (window.VoxoBSmooth) VoxoBSmooth.suspend(v); key = ''; P.n = 0; P.lo = null; needR = true; clearGhost(); if (window.VoxoBDock) VoxoBDock.sync();
       if (v) { P.focus = null; ui(); snd('gen') } else { snd('click'); sets.forEach(s => s.forEach(r => r.dispose())); sets.clear(); if (vol) { vol.forEach(x => x.dispose()); vol = null } }
       onR();
@@ -6469,6 +6477,7 @@
 
     // a good place to start: open ground on the side you are looking from, with a view of the model
     function spawn() {
+      const sp = window.VoxoBWorlds && VoxoBWorlds.spot(); if (sp) for (let y = H - 1; y > 0; y--) if (solid(Math.floor(sp[0]), y - 1, Math.floor(sp[1])) && !blocked(sp[0], y, sp[1])) { let roof = 0; for (let k = y; k < H; k++) if (solid(Math.floor(sp[0]), k, Math.floor(sp[1]))) roof = 1; if (roof) continue; P.p.set(sp[0], y, sp[1]); P.yaw = sp[2]; P.pitch = sp[3]; return }
       const f = new THREE.Vector3(cam.position.x - W / 2, 0, cam.position.z - D / 2).normalize(), mid = new THREE.Vector3(W / 2, 0, D / 2), R = Math.hypot(W, D) / 2, tops = []; let best = null;
       for (let z = 0; z < D; z += Math.max(1, D >> 5)) for (let x = 0; x < W; x += Math.max(1, W >> 5)) for (let y = 0, run = 0; y <= H; y++) { if (y < H && solid(x, y, z)) { run = 0; continue } if (++run < 3) continue; const g = y - 2; if (!solid(x, g - 1, z) || (g === 0 && !solid(x, 0, z) && occ.length)) { if (g !== 0) continue } tops.push([x + .5, g, z + .5]); break }
       const hs = tops.filter(q => q[1] > 0).map(q => q[1]).sort((a, b) => a - b), med = hs.length ? hs[hs.length >> 1] : 0;
@@ -6569,8 +6578,8 @@
   // Light (hour of the day, glowing colours) · Photo · Walk · Blast · full view. Modes that take over the view hide everything else.
   (() => {
     const TXT = {
-      en: { light: 'Light', photo: 'Photo', walk: 'Walk in', blast: 'Blast', full: 'View only', exit: 'Back to editing', lt: 'LIGHT', morning: 'Morning', noon: 'Noon', evening: 'Evening', night: 'Night', studio: 'Studio', flow: 'Let time pass', gl: 'Make this colour shine', gl0: 'Shining:', more: 'More', gk: 'Glow', q: 'Quality', qs: ['Auto', 'High', 'Light', 'Flat'], tip: { light: 'Sun, night and glowing colours (T)', photo: 'Traces real light through the model (P)', walk: 'Step inside and walk around (G)', blast: 'Blow holes into it; you can always rewind (B)', full: 'Hide the panels (V)' } },
-      ja: { light: '光', photo: '写真', walk: '中に入る', blast: 'ドカン', full: '眺める', exit: '編集に戻る', lt: '光', morning: '朝', noon: '昼', evening: '夕', night: '夜', studio: 'スタジオ', flow: '時間を流す', gl: 'この色を光らせる', gl0: '光っている色:', more: '詳しく', gk: '光の強さ', q: '画質', qs: ['自動', 'きれい', '軽い', '影なし'], tip: { light: '太陽・夜・光る色（T）', photo: '本物の光の計算で撮る（P）', walk: '作品の中を歩く（G）', blast: '爆破する。いつでも巻き戻せる（B）', full: 'パネルを隠して眺める（V）' } },
+      en: { light: 'Light', photo: 'Photo', walk: 'Walk in', blast: 'Blast', full: 'View only', exit: 'Back to editing', lt: 'LIGHT', morning: 'Morning', noon: 'Noon', evening: 'Evening', night: 'Night', studio: 'Studio', flow: 'Let time pass', gl: 'Make this colour shine', gl0: 'Shining:', more: 'More', gk: 'Glow', q: 'Quality', qs: ['Auto', 'High', 'Light', 'Flat'], tip: { light: 'Sun, night and glowing colours (T)', photo: 'Traces real light through the model (P)', walk: 'Step inside and walk around (W)', blast: 'Blow holes into it; you can always rewind (X)', full: 'Hide the panels (V)' } },
+      ja: { light: '光', photo: '写真', walk: '中に入る', blast: 'ドカン', full: '眺める', exit: '編集に戻る', lt: '光', morning: '朝', noon: '昼', evening: '夕', night: '夜', studio: 'スタジオ', flow: '時間を流す', gl: 'この色を光らせる', gl0: '光っている色:', more: '詳しく', gk: '光の強さ', q: '画質', qs: ['自動', 'きれい', '軽い', '影なし'], tip: { light: '太陽・夜・光る色（T）', photo: '本物の光の計算で撮る（P）', walk: '作品の中を歩く（W）', blast: '爆破する。いつでも巻き戻せる（X）', full: 'パネルを隠して眺める（V）' } },
     };
     Object.keys(I18N).forEach(l => { if (I18N[l].DK) TXT[l] = I18N[l].DK }); const t = (k) => (TXT[lang] || TXT.en)[k] ?? TXT.en[k];
     const dock = document.createElement('div'); dock.id = 'dock'; dock.setAttribute('role', 'toolbar'); const ITEMS = [['light', '🌤'], ['photo', '📸'], ['walk', '🚶'], ['blast', '💣'], ['full', '⛶']];
@@ -6606,7 +6615,7 @@
       if (id === 'light') { pop.hidden = !pop.hidden; if (pop.hidden) flow = false; snd('click') } else { flow = false; if (id === 'photo') VoxoBPhoto.toggle(!VoxoBPhoto.on); else if (id === 'walk') VoxoBWalk.toggle(!VoxoBWalk.on); else if (id === 'blast') VoxoBBlast.toggle(!VoxoBBlast.on); else { b.toggle('full'); pop.hidden = true; clearGhost(); snd('click') } }
       sync(); if (id !== 'light') onR();
     }
-    const KEYS = { t: 'light', p: 'photo', g: 'walk', b: 'blast', v: 'full' };
+    const KEYS = { t: 'light', p: 'photo', w: 'walk', x: 'blast', v: 'full' };   // B, G and the other letters belong to the drawing tools
     addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type !== 'range') return; const b = document.body.classList; if (e.key === 'Escape' && b.contains('full')) { run('full'); return } const k = KEYS[e.key.toLowerCase()]; if (!k || document.querySelector('.mbg.on')) return; const m = ['photo', 'walk', 'blast'].find(x => b.contains(x)); if (m && m !== k) return; e.preventDefault(); e.stopImmediatePropagation(); run(k) });
 
     // ---------- the hint line steps aside once the view has been turned; tool messages always show ----------

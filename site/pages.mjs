@@ -37,13 +37,14 @@ const C = {
       ['書き出す', '右上の「エクスポート」から OBJ・STL・GLB・PNG・動画で保存します。3Dプリントやゲーム素材、SNS 投稿にそのまま使えます。'],
     ],
     s: [
-      ['start', 'はじめかた', ['ページを開くと、最初に「自動生成してみる」「まっさらから描く」「画像から作る」の3つが出ます。', 'PC は左のツール（ペン・直線・矩形・円・塗りつぶしなど）を選び、3D 画面か 2D 断面をクリックして置きます。右ドラッグで回転、Shift＋ドラッグで移動、ホイールでズーム。', 'スマホは下のバーや上の「ツール」「設定」でパネルを開き、1本指タップで置く、2本指で回転、ピンチでズームです。']],
+      ['start', 'はじめかた', ['初めて開くと、ひとつの世界がまるごと現れます。「中に入る」「別の世界にする」「画像から作る」「まっさらから描く」から選べます。', 'PC は左のツール（ペン・直線・矩形・円・塗りつぶしなど）を選び、3D 画面か 2D 断面をクリックして置きます。右ドラッグで回転、Shift＋ドラッグで移動、ホイールでズーム。', 'スマホは下のバーや上の「ツール」「設定」でパネルを開き、1本指タップで置く、2本指で回転、ピンチでズームです。']],
       ['generators', `ワンクリック自動生成（${NG}種）`, null],
+      ['worlds', '光・写真・中を歩く・爆破', ['「作る」タブのいちばん上にある「ジオラマ」は、神社の島・丘の城・ネオン街・火山島・雪の山小屋・空の島の6種類。押すたびに違う景色になります。', '光（T）：太陽の時刻を動かすと、影・空の色・星まで変わります。「この色を光らせる」で、窓やランタンが本当に周りを照らします。', '写真（P）：光の反射を1本ずつ計算して現像します。ぼけ・床の映り込み・色調を選び、最大 3840×2160 の PNG で保存できます。AI は使わず、計算はお使いの端末の中だけで行います。', '中に入る（W）：作品の中を歩けます。跳ぶ・飛ぶ・置く・壊す・爆弾、夜は明かりも点きます。スマホは左親指で歩き、右親指で見回します。', 'ドカン（X）：タップした場所を爆破します。長押しで大爆発。支えを失った部分は崩れ落ちます。「巻き戻す」か Ctrl+Z で、いつでも元どおりです。']],
       ['convert', '画像・文字・動画から街や生き物をつくる（変換）', ['右パネル「作る」タブの「変換」で、画像・動画を選ぶか文字を入力し、スタイルを選んで「✨ 変換」を押します。処理はすべてブラウザの中で行われ、素材が外に送られることはありません。', '街：絵を地図として読み、濃い色や鮮やかな色は高いビル、緑は公園、青は水辺になります。真上から見ると屋根が元の絵になります。生き物：輪郭を切り抜き、幅の広いところほど厚く膨らませて丸い立体にします。塔：輪郭をろくろのように回して塔や器にします。地形：明るさを高さにします。ほかにレリーフと平面、動画専用の「時間の彫刻」（動くものをフレームごとに奥へ積む）があります。', '「変換の過程をアニメーションとして残す」をオンにすると、組み上がっていく様子がフレームになります。「📱 ショート動画 (9:16)」を押すと、元の素材 → 変換の過程 → 完成品の一周を縦長動画で書き出せます。', '📐 リアル：絵そのものから奥行きを推定します（AIモデルは使わず、外にも送りません）。無地の背景の人物やアニメのキャラクターは回り込める立体に、風景は空・かすみ・画面内の高さから奥行きのあるジオラマになります。🧊 3Dモデル：OBJ（MTL・テクスチャ付き）・STL・glTF / GLB を、面も中身も埋めたボクセルにします。', '3D画面の左上の ◐ で「なめらか表示」に切り替えると、ボクセルを滑らかな面で表示し、OBJ・STL・GLB の書き出しも滑らかな形になります。⟳ はゆっくり回して眺めるターンテーブルです。右上の「🗑 全消去」はすべてのフレームを消し、Ctrl+Z（戻す）で元に戻せます。', '素材は自分で撮った・描いた・書いたものか、使う権利のあるものを使ってください。他人の顔や作品は避けましょう。']],
       ['next', '次の一手とスタイル変換', ['上の「✨ 次の一手」（キーボードは N）を押すと、今の作品に合う次の工程をひとつ足します。地面を敷く・屋根を載せる・窓を付ける・木を植える・陰影をつける・角を締める、の中から形に合うものだけを選びます。どれも Ctrl+Z で取り消せます。', '右パネルの「スタイル変換」は、作品全体の色を和風・レトロ・パステル・夜・秋・モノクロに一度で変えます。「配色」では和色やレトロ16色などのパレットを選べます。']],
       ['animation', 'アニメーション', ['フレームを追加してコマ送りで作れます。右パネルの「アニメ生成」は、今の形から回転・揺れ・成長・分解など26種類の動きを自動で作ります。', '再生速度は FPS で調整し、WebM / MP4 の動画として書き出せます。']],
-      ['import', '画像・動画・3Dモデルから作る', ['PNG / JPG / GIF / BMP の画像、MP4 / WebM / MOV の動画、OBJ / STL の3Dモデルを読み込むと、ボクセルに変換します。画像は色から奥行きを付けることもできます。ドット絵を立体にしたいときにも便利です。']],
-      ['export', '書き出しと保存', ['OBJ（＋MTL）、STL（3Dプリンタ向け）、GLB（ゲームエンジン・Web 3D向け）、PNG、WebM / MP4 動画、JSON に書き出せます。', '作品はブラウザに自動保存され、名前を付けて複数保存もできます。共有ボタンは作品を URL に詰めて渡せます（サーバーには保存しません）。']],
+      ['import', '画像・動画・3Dモデルから作る', ['PNG / JPG / GIF / BMP の画像、MP4 / WebM / MOV の動画、OBJ / STL / GLB / VOX（MagicaVoxel）の3Dモデルを読み込むと、ボクセルに変換します。ファイルをページに落とすだけでも開けます。画像は色から奥行きを付けることもできます。ドット絵を立体にしたいときにも便利です。']],
+      ['export', '書き出しと保存', ['OBJ（＋MTL）、STL（3Dプリンタ向け）、GLB（ゲームエンジン・Web 3D向け）、VOX（MagicaVoxel）、PNG、WebM / MP4 動画、JSON に書き出せます。', '作品はブラウザに自動保存され、名前を付けて複数保存もできます。共有ボタンは作品を URL に詰めて渡せます（サーバーには保存しません）。']],
     ],
     usesH: ['uses', 'こんな用途に'],
     uses: [
@@ -56,7 +57,7 @@ const C = {
     keysH: ['keys', 'キーボードショートカット'],
     keys: [
       ['B', 'ペン'], ['L', '直線'], ['R / Shift+R', '矩形 / 塗りつぶし矩形'], ['C / Shift+C', '円 / 塗りつぶし円'], ['Q', '楕円'],
-      ['G / F', '塗りつぶし / 断面の塗りつぶし'], ['I', 'スポイト'], ['S', '範囲選択'], ['E', '描く ⇄ 消す'], ['N', '✨ 次の一手'],
+      ['G / F', '塗りつぶし / 断面の塗りつぶし'], ['I', 'スポイト'], ['S', '範囲選択'], ['E', '描く ⇄ 消す'], ['N', '✨ 次の一手'], ['T', '光'], ['P', '写真'], ['W', '中に入る'], ['X', 'ドカン（爆破）'], ['V', '眺める（パネルを隠す）'],
       ['[ / ]', 'ブラシを小さく / 大きく'], ['↑ / ↓', '断面を上下に移動'], ['← / →', '前 / 次のフレーム'], ['Space', 'アニメ再生 / 停止'],
       ['Ctrl+Z / Ctrl+Y', '元に戻す / やり直し'], ['Ctrl+V', '貼り付け'], ['Ctrl+S', '保存'], ['Esc', '操作を取り消す'],
     ],
@@ -70,7 +71,7 @@ const C = {
       ['Blender や Unity で使えますか？', 'はい。OBJ（＋MTL）か GLB で書き出せば、Blender・Unity・Godot などの 3D ソフトやゲームエンジンに読み込めます。'],
       ['3Dプリントできますか？', 'はい。STL で書き出して、スライサー（Cura・PrusaSlicer など）に読み込んでください。'],
       ['画像をボクセルに変換できますか？', 'はい。PNG / JPG / GIF / BMP を読み込むとボクセルに変換し、色から奥行きを付けることもできます。動画や OBJ / STL モデルも変換できます。'],
-      ['MagicaVoxel などとの違いは？', 'VoxoB はインストールせずブラウザだけで動き、スマホでも使えます。ワンクリック自動生成や「次の一手」で、一から置かなくても形が作れるのが特徴です。'],
+      ['MagicaVoxel などとの違いは？', 'VoxoB はインストールせずブラウザだけで動き、スマホでも使えます。ワンクリック自動生成や「次の一手」で、一から置かなくても形が作れるのが特徴です。.vox の読み込みと書き出しに対応しているので、行き来もできます。'],
     ],
     by: '作者：Ike mfr（個人開発）',
   },
@@ -91,13 +92,14 @@ const C = {
       ['Export', 'Use Export at the top right to save OBJ, STL, GLB, PNG or video, ready for 3D printing, game assets or social posts.'],
     ],
     s: [
-      ['start', 'Getting started', ['On your first visit you can pick: generate something, start from an empty canvas, or make it from a picture.', 'On a computer, pick a tool on the left (pen, line, rectangle, circle, fill…) and click the 3D view or the 2D slice. Right-drag to orbit, Shift-drag to pan, scroll to zoom.', 'On a phone, open the panels from the bottom bar or Tools and Settings. Tap to place, two fingers to turn, pinch to zoom.']],
+      ['start', 'Getting started', ['Your first visit opens on a whole world. Step inside it, switch to another world, make something from a picture, or start from an empty canvas.', 'On a computer, pick a tool on the left (pen, line, rectangle, circle, fill…) and click the 3D view or the 2D slice. Right-drag to orbit, Shift-drag to pan, scroll to zoom.', 'On a phone, open the panels from the bottom bar or Tools and Settings. Tap to place, two fingers to turn, pinch to zoom.']],
       ['generators', `One-click generators (${NG})`, null],
+      ['worlds', 'Light, photos, walking inside and blasting', ['At the top of the Make tab are six dioramas: Shrine island, Castle hill, Neon city, Volcano, Snowy cabin and Sky island. Each press gives you a different one.', 'Light (T): move the sun through the day and the shadows, the sky and the stars follow. Make a colour shine and windows or lanterns really light up what is around them.', 'Photo (P): develops a picture by following rays of light as they bounce. Choose blur, floor reflection and a look, and save a PNG of up to 3840×2160. No AI is involved, and all the work happens on your device.', 'Walk in (W): stroll through your own model. Jump, fly, place, break, drop bombs; a torch comes on at night. On a phone the left thumb walks and the right thumb looks around.', 'Blast (X): tap to blow a piece away, hold for a bigger one. Whatever loses its support comes down. Rewind, or Ctrl+Z, puts everything back.']],
       ['convert', 'Turn pictures, text and video into cities and creatures (Convert)', ['In the Make tab on the right, open Convert, pick an image or a video or type some text, choose a style and press ✨ Convert. It all happens in your browser; nothing is uploaded.', 'City reads the picture as a map: dark or vivid parts grow into tall buildings, green into parks, blue into water, and from straight above the roofs show the picture. Creature cuts out the outline and puffs it up, thicker where the shape is wider. Tower turns the outline around like a potter’s wheel. Terrain makes brightness into height. There are also Relief, Flat and, for video, Time sculpture, which stacks whatever moves frame by frame into a solid trail.', 'With “Keep the conversion process as animation” on, the build-up becomes frames. 📱 Shorts (9:16) records a vertical video: the source, the conversion, then a turn around the result.', '📐 Realistic works out depth from the picture itself (no AI model, nothing uploaded): a person or anime character on a plain background becomes a figure you can walk around, and a landscape a deep diorama read from the sky, haze and height in the picture. 🧊 3D model turns OBJ (with MTL and textures), STL or glTF / GLB into voxels, surfaces and inside filled.', '◐ at the top left of the 3D view switches to the smooth view: the voxels are shown as a smooth surface, and OBJ, STL and GLB exports follow. ⟳ turns the view slowly like a turntable. 🗑 Clear all at the top right clears every frame; Ctrl+Z (Undo) brings it back.', 'Use pictures, videos and text you made yourself or have the rights to, and avoid other people’s faces and works.']],
       ['next', 'Next move and styles', ['Press ✨ Next move at the top (or N) and VoxoB adds the next sensible step to what you have: ground, a roof, windows, trees, shading or darker edges, only the ones that fit the shape. Each can be undone with Ctrl+Z.', 'Style in the right panel recolours the whole model at once: Japanese, retro, pastel, night, autumn or mono. Palette offers sets such as traditional Japanese colours and a retro 16-colour set.']],
       ['animation', 'Animation', ['Add frames and build a flip-book animation. Animation generators in the right panel turn the current shape into 26 kinds of motion: spin, swing, grow, dissolve and more.', 'Set the speed with FPS and export WebM or MP4 video.']],
-      ['import', 'From images, video and 3D models', ['Load PNG / JPG / GIF / BMP images, MP4 / WebM / MOV video, or OBJ / STL models and VoxoB turns them into voxels. Images can get depth from their colours, handy for turning pixel art into 3D.']],
-      ['export', 'Export and save', ['Export OBJ (+MTL), STL for 3D printing, GLB for game engines and web 3D, PNG, WebM / MP4 video, or JSON.', 'Work is saved in the browser automatically, and you can keep several named projects. Share packs your work into a URL (nothing is stored on a server).']],
+      ['import', 'From images, video and 3D models', ['Load PNG / JPG / GIF / BMP images, MP4 / WebM / MOV video, or OBJ / STL / GLB / VOX (MagicaVoxel) models and VoxoB turns them into voxels. You can also drop a file anywhere on the page. Images can get depth from their colours, handy for turning pixel art into 3D.']],
+      ['export', 'Export and save', ['Export OBJ (+MTL), STL for 3D printing, GLB for game engines and web 3D, VOX for MagicaVoxel, PNG, WebM / MP4 video, or JSON.', 'Work is saved in the browser automatically, and you can keep several named projects. Share packs your work into a URL (nothing is stored on a server).']],
     ],
     usesH: ['uses', 'What people make with it'],
     uses: [
@@ -110,7 +112,7 @@ const C = {
     keysH: ['keys', 'Keyboard shortcuts'],
     keys: [
       ['B', 'Pen'], ['L', 'Line'], ['R / Shift+R', 'Rectangle / filled rectangle'], ['C / Shift+C', 'Circle / filled circle'], ['Q', 'Ellipse'],
-      ['G / F', 'Fill / fill slice'], ['I', 'Eyedropper'], ['S', 'Select'], ['E', 'Draw ⇄ delete'], ['N', '✨ Next move'],
+      ['G / F', 'Fill / fill slice'], ['I', 'Eyedropper'], ['S', 'Select'], ['E', 'Draw ⇄ delete'], ['N', '✨ Next move'], ['T', 'Light'], ['P', 'Photo'], ['W', 'Walk in'], ['X', 'Blast'], ['V', 'View only (hide the panels)'],
       ['[ / ]', 'Smaller / bigger brush'], ['↑ / ↓', 'Move the slice up / down'], ['← / →', 'Previous / next frame'], ['Space', 'Play / stop animation'],
       ['Ctrl+Z / Ctrl+Y', 'Undo / redo'], ['Ctrl+V', 'Paste'], ['Ctrl+S', 'Save'], ['Esc', 'Cancel the current action'],
     ],
@@ -124,7 +126,7 @@ const C = {
       ['Can I use my models in Blender or Unity?', 'Yes. Export OBJ (+MTL) or GLB and import it into Blender, Unity, Godot and other 3D tools and game engines.'],
       ['Can I 3D print my model?', 'Yes. Export STL and open it in your slicer (Cura, PrusaSlicer and so on).'],
       ['Can it convert an image to voxels?', 'Yes. Load a PNG / JPG / GIF / BMP and it becomes voxels, optionally with depth from its colours. Video and OBJ / STL models can be converted too.'],
-      ['How is it different from MagicaVoxel?', 'VoxoB runs in the browser with nothing to install, and works on phones. One-click generators and Next move give you a shape without placing every voxel by hand.'],
+      ['How is it different from MagicaVoxel?', 'VoxoB runs in the browser with nothing to install, and works on phones. One-click generators and Next move give you a shape without placing every voxel by hand. It opens and saves .vox files, so you can use both.'],
     ],
     by: 'Made by Ike mfr (independent project)',
   },
@@ -145,13 +147,14 @@ const C = {
       ['Exporta', 'Con Exportar, arriba a la derecha, guarda OBJ, STL, GLB, PNG o vídeo, listos para impresión 3D, recursos de juegos o redes sociales.'],
     ],
     s: [
-      ['start', 'Primeros pasos', ['En tu primera visita puedes elegir: generar algo, empezar con un lienzo vacío o crearlo a partir de una imagen.', 'En el ordenador, elige una herramienta a la izquierda (lápiz, línea, rectángulo, círculo, relleno…) y haz clic en la vista 3D o en el corte 2D. Arrastra con el botón derecho para girar, Shift + arrastrar para mover y la rueda para hacer zoom.', 'En el móvil, abre los paneles desde la barra inferior o con Herramientas y Ajustes. Toca para colocar, usa dos dedos para girar y pellizca para hacer zoom.']],
+      ['start', 'Primeros pasos', ['La primera visita se abre en un mundo entero. Entra a pasear, cambia de mundo, crea algo a partir de una imagen o empieza con un lienzo vacío.', 'En el ordenador, elige una herramienta a la izquierda (lápiz, línea, rectángulo, círculo, relleno…) y haz clic en la vista 3D o en el corte 2D. Arrastra con el botón derecho para girar, Shift + arrastrar para mover y la rueda para hacer zoom.', 'En el móvil, abre los paneles desde la barra inferior o con Herramientas y Ajustes. Toca para colocar, usa dos dedos para girar y pellizca para hacer zoom.']],
       ['generators', `Generadores de un clic (${NG})`, null],
+      ['worlds', 'Luz, fotos, pasear por dentro y explosiones', ['Arriba en la pestaña Crear hay seis mundos: isla del santuario, castillo en la colina, ciudad de neón, volcán, cabaña nevada e isla flotante. Cada pulsación da uno distinto.', 'Luz (T): mueve el sol a lo largo del día y cambian las sombras, el cielo y las estrellas. Haz brillar un color y las ventanas o faroles iluminan de verdad lo que tienen alrededor.', 'Foto (P): revela la imagen siguiendo los rayos de luz en cada rebote. Elige desenfoque, reflejo del suelo y estilo, y guarda un PNG de hasta 3840×2160. Sin IA: todo se calcula en tu dispositivo.', 'Entrar (W): pasea por tu propio modelo. Salta, vuela, coloca, rompe y lanza bombas; de noche se enciende una linterna. En el móvil, el pulgar izquierdo camina y el derecho mira.', 'Explotar (X): toca para volar un trozo y mantén pulsado para una explosión mayor. Lo que pierde su apoyo se derrumba. Rebobinar, o Ctrl+Z, lo deja todo como estaba.']],
       ['convert', 'Convierte imágenes, texto y vídeo en ciudades y criaturas (Convertir)', ['En la pestaña Crear del panel derecho, abre Convertir, elige una imagen o un vídeo o escribe un texto, elige un estilo y pulsa ✨ Convertir. Todo ocurre en tu navegador; no se sube nada.', 'Ciudad lee la imagen como un plano: lo oscuro o vivo crece en edificios altos, lo verde en parques y lo azul en agua; desde arriba, los tejados forman la imagen. Criatura recorta la silueta y la infla, más gruesa donde la forma es más ancha. Torre gira la silueta como en un torno de alfarero. Terreno convierte el brillo en altura. También hay Relieve, Plano y, para vídeo, Escultura del tiempo, que apila lo que se mueve fotograma a fotograma en una estela sólida.', 'Con «Guardar el proceso de conversión como animación» activado, la construcción se guarda en fotogramas. 📱 Shorts (9:16) graba un vídeo vertical: la fuente, la conversión y una vuelta alrededor del resultado.', '📐 Realista calcula la profundidad a partir de la propia imagen (sin modelo de IA, sin subir nada): una persona o un personaje de anime sobre fondo liso se vuelve una figura que se puede rodear, y un paisaje un diorama profundo. 🧊 Modelo 3D convierte OBJ (con MTL y texturas), STL o glTF / GLB en vóxeles, con la superficie y el interior rellenos.', '◐ arriba a la izquierda de la vista 3D activa la vista suave: los vóxeles se muestran como una superficie suave y las exportaciones OBJ, STL y GLB la siguen. ⟳ gira la vista despacio. 🗑 Borrar todo, arriba a la derecha, borra todos los fotogramas; Ctrl+Z (Deshacer) lo recupera.', 'Usa imágenes, vídeos y textos tuyos o sobre los que tengas derechos, y evita caras y obras de otras personas.']],
       ['next', 'Siguiente paso y estilos', ['Pulsa ✨ Siguiente paso arriba (o N) y VoxoB añade el siguiente paso lógico a lo que tienes: suelo, tejado, ventanas, árboles, sombreado o bordes más oscuros, solo los que encajan con la forma. Cada uno se puede deshacer con Ctrl+Z.', 'Estilo, en el panel derecho, cambia los colores de todo el modelo a la vez: japonés, retro, pastel, noche, otoño o mono. Paleta ofrece juegos como los colores tradicionales japoneses o una paleta retro de 16 colores.']],
       ['animation', 'Animación', ['Añade fotogramas y crea una animación fotograma a fotograma. Generar animación, en el panel derecho, convierte la forma actual en 26 tipos de movimiento: giro, péndulo, crecer, disolver y más.', 'Ajusta la velocidad con FPS y exporta vídeo WebM o MP4.']],
-      ['import', 'Desde imágenes, vídeo y modelos 3D', ['Carga imágenes PNG / JPG / GIF / BMP, vídeo MP4 / WebM / MOV o modelos OBJ / STL y VoxoB los convierte en vóxeles. Las imágenes pueden tomar profundidad de sus colores: ideal para pasar pixel art a 3D.']],
-      ['export', 'Exportar y guardar', ['Exporta OBJ (+MTL), STL para impresión 3D, GLB para motores de juego y web 3D, PNG, vídeo WebM / MP4 o JSON.', 'El trabajo se guarda en el navegador automáticamente y puedes tener varios proyectos con nombre. Compartir mete tu trabajo en una URL (no se guarda nada en un servidor).']],
+      ['import', 'Desde imágenes, vídeo y modelos 3D', ['Carga imágenes PNG / JPG / GIF / BMP, vídeo MP4 / WebM / MOV o modelos OBJ / STL / GLB / VOX (MagicaVoxel) y VoxoB los convierte en vóxeles. También puedes soltar un archivo en cualquier parte de la página. Las imágenes pueden tomar profundidad de sus colores: ideal para pasar pixel art a 3D.']],
+      ['export', 'Exportar y guardar', ['Exporta OBJ (+MTL), STL para impresión 3D, GLB para motores de juego y web 3D, VOX para MagicaVoxel, PNG, vídeo WebM / MP4 o JSON.', 'El trabajo se guarda en el navegador automáticamente y puedes tener varios proyectos con nombre. Compartir mete tu trabajo en una URL (no se guarda nada en un servidor).']],
     ],
     usesH: ['uses', 'Para qué se usa'],
     uses: [
@@ -164,7 +167,7 @@ const C = {
     keysH: ['keys', 'Atajos de teclado'],
     keys: [
       ['B', 'Lápiz'], ['L', 'Línea'], ['R / Shift+R', 'Rectángulo / rectángulo lleno'], ['C / Shift+C', 'Círculo / círculo lleno'], ['Q', 'Elipse'],
-      ['G / F', 'Rellenar / rellenar corte'], ['I', 'Cuentagotas'], ['S', 'Seleccionar'], ['E', 'Dibujar ⇄ borrar'], ['N', '✨ Siguiente paso'],
+      ['G / F', 'Rellenar / rellenar corte'], ['I', 'Cuentagotas'], ['S', 'Seleccionar'], ['E', 'Dibujar ⇄ borrar'], ['N', '✨ Siguiente paso'], ['T', 'Luz'], ['P', 'Foto'], ['W', 'Entrar'], ['X', 'Explotar'], ['V', 'Solo ver (ocultar los paneles)'],
       ['[ / ]', 'Pincel más pequeño / más grande'], ['↑ / ↓', 'Subir / bajar el corte'], ['← / →', 'Fotograma anterior / siguiente'], ['Space', 'Reproducir / parar la animación'],
       ['Ctrl+Z / Ctrl+Y', 'Deshacer / rehacer'], ['Ctrl+V', 'Pegar'], ['Ctrl+S', 'Guardar'], ['Esc', 'Cancelar la acción actual'],
     ],
@@ -178,7 +181,7 @@ const C = {
       ['¿Puedo usar mis modelos en Blender o Unity?', 'Sí. Exporta OBJ (+MTL) o GLB e impórtalo en Blender, Unity, Godot y otras herramientas 3D y motores de juego.'],
       ['¿Puedo imprimir mi modelo en 3D?', 'Sí. Exporta STL y ábrelo en tu laminador (Cura, PrusaSlicer, etc.).'],
       ['¿Puede convertir una imagen en vóxeles?', 'Sí. Carga un PNG / JPG / GIF / BMP y se convierte en vóxeles, con profundidad según sus colores si quieres. También convierte vídeo y modelos OBJ / STL.'],
-      ['¿En qué se diferencia de MagicaVoxel?', 'VoxoB funciona en el navegador sin instalar nada y también en el móvil. Los generadores de un clic y Siguiente paso te dan una forma sin colocar cada vóxel a mano.'],
+      ['¿En qué se diferencia de MagicaVoxel?', 'VoxoB funciona en el navegador sin instalar nada y también en el móvil. Los generadores de un clic y Siguiente paso te dan una forma sin colocar cada vóxel a mano. Abre y guarda archivos .vox, así que puedes usar los dos.'],
     ],
     by: 'Hecho por Ike mfr (proyecto independiente)',
   },
@@ -199,13 +202,14 @@ const C = {
       ['Exporte', 'Em Exportar, no canto superior direito, salve OBJ, STL, GLB, PNG ou vídeo, prontos para impressão 3D, assets de jogos ou redes sociais.'],
     ],
     s: [
-      ['start', 'Primeiros passos', ['Na primeira visita você pode escolher: gerar algo, começar com a tela vazia ou criar a partir de uma imagem.', 'No computador, escolha uma ferramenta à esquerda (lápis, linha, retângulo, círculo, preencher…) e clique na vista 3D ou no corte 2D. Arraste com o botão direito para girar, Shift + arrastar para mover e use a roda para dar zoom.', 'No celular, abra os painéis pela barra inferior ou por Ferramentas e Ajustes. Toque para colocar, use dois dedos para girar e faça pinça para dar zoom.']],
+      ['start', 'Primeiros passos', ['A primeira visita abre em um mundo inteiro. Entre para passear, troque de mundo, crie algo a partir de uma imagem ou comece com a tela vazia.', 'No computador, escolha uma ferramenta à esquerda (lápis, linha, retângulo, círculo, preencher…) e clique na vista 3D ou no corte 2D. Arraste com o botão direito para girar, Shift + arrastar para mover e use a roda para dar zoom.', 'No celular, abra os painéis pela barra inferior ou por Ferramentas e Ajustes. Toque para colocar, use dois dedos para girar e faça pinça para dar zoom.']],
       ['generators', `Geradores de um clique (${NG})`, null],
+      ['worlds', 'Luz, fotos, passear por dentro e explosões', ['No topo da aba Criar há seis mundos: ilha do santuário, castelo na colina, cidade neon, vulcão, cabana na neve e ilha flutuante. Cada toque traz um diferente.', 'Luz (T): mova o sol ao longo do dia e as sombras, o céu e as estrelas acompanham. Faça uma cor brilhar e janelas ou lanternas iluminam de verdade o que está em volta.', 'Foto (P): revela a imagem seguindo os raios de luz a cada reflexo. Escolha desfoque, reflexo do chão e estilo, e salve um PNG de até 3840×2160. Sem IA: tudo é calculado no seu aparelho.', 'Entrar (W): passeie pelo seu próprio modelo. Pule, voe, coloque, quebre e jogue bombas; à noite uma lanterna acende. No celular, o polegar esquerdo anda e o direito olha.', 'Explodir (X): toque para arrancar um pedaço e segure para uma explosão maior. O que perde o apoio desaba. Rebobinar, ou Ctrl+Z, deixa tudo como estava.']],
       ['convert', 'Transforme imagens, texto e vídeo em cidades e criaturas (Converter)', ['Na aba Criar do painel direito, abra Converter, escolha uma imagem ou um vídeo ou digite um texto, escolha um estilo e toque em ✨ Converter. Tudo acontece no seu navegador; nada é enviado.', 'Cidade lê a imagem como um mapa: partes escuras ou vivas crescem em prédios altos, o verde vira parque e o azul, água; vistos de cima, os telhados formam a imagem. Criatura recorta o contorno e o infla, mais grosso onde a forma é mais larga. Torre gira o contorno como num torno de oleiro. Terreno transforma brilho em altura. Há também Relevo, Plano e, para vídeo, Escultura do tempo, que empilha o que se move quadro a quadro em um rastro sólido.', 'Com “Guardar o processo de conversão como animação” ligado, a construção vira quadros. 📱 Shorts (9:16) grava um vídeo vertical: a fonte, a conversão e uma volta em torno do resultado.', '📐 Realista calcula a profundidade a partir da própria imagem (sem modelo de IA, sem enviar nada): uma pessoa ou personagem de anime sobre fundo liso vira uma figura que dá para rodear, e uma paisagem vira um diorama profundo. 🧊 Modelo 3D transforma OBJ (com MTL e texturas), STL ou glTF / GLB em voxels, com superfície e interior preenchidos.', '◐ no canto superior esquerdo da vista 3D liga o visual suave: os voxels aparecem como uma superfície suave e as exportações OBJ, STL e GLB acompanham. ⟳ gira a vista devagar. 🗑 Apagar tudo, no canto superior direito, apaga todos os quadros; Ctrl+Z (Desfazer) traz de volta.', 'Use imagens, vídeos e textos feitos por você ou sobre os quais você tenha direitos, e evite rostos e obras de outras pessoas.']],
       ['next', 'Próximo passo e estilos', ['Toque em ✨ Próximo passo no topo (ou N) e o VoxoB adiciona o próximo passo lógico ao que você tem: chão, telhado, janelas, árvores, sombreamento ou bordas mais escuras, apenas os que combinam com a forma. Cada um pode ser desfeito com Ctrl+Z.', 'Estilo, no painel direito, muda as cores do modelo inteiro de uma vez: japonês, retrô, pastel, noite, outono ou mono. Paleta traz conjuntos como as cores tradicionais japonesas e uma paleta retrô de 16 cores.']],
       ['animation', 'Animação', ['Adicione quadros e monte uma animação quadro a quadro. Gerar animação, no painel direito, transforma a forma atual em 26 tipos de movimento: giro, pêndulo, crescer, dissolver e mais.', 'Ajuste a velocidade com o FPS e exporte vídeo WebM ou MP4.']],
-      ['import', 'A partir de imagens, vídeo e modelos 3D', ['Carregue imagens PNG / JPG / GIF / BMP, vídeo MP4 / WebM / MOV ou modelos OBJ / STL e o VoxoB os transforma em voxels. As imagens podem ganhar profundidade a partir das cores: ótimo para levar pixel art ao 3D.']],
-      ['export', 'Exportar e salvar', ['Exporte OBJ (+MTL), STL para impressão 3D, GLB para engines de jogos e web 3D, PNG, vídeo WebM / MP4 ou JSON.', 'O trabalho é salvo no navegador automaticamente, e você pode manter vários projetos com nome. Compartilhar coloca seu trabalho em uma URL (nada é guardado em servidor).']],
+      ['import', 'A partir de imagens, vídeo e modelos 3D', ['Carregue imagens PNG / JPG / GIF / BMP, vídeo MP4 / WebM / MOV ou modelos OBJ / STL / GLB / VOX (MagicaVoxel) e o VoxoB os transforma em voxels. Você também pode soltar um arquivo em qualquer lugar da página. As imagens podem ganhar profundidade a partir das cores: ótimo para levar pixel art ao 3D.']],
+      ['export', 'Exportar e salvar', ['Exporte OBJ (+MTL), STL para impressão 3D, GLB para engines de jogos e web 3D, VOX para MagicaVoxel, PNG, vídeo WebM / MP4 ou JSON.', 'O trabalho é salvo no navegador automaticamente, e você pode manter vários projetos com nome. Compartilhar coloca seu trabalho em uma URL (nada é guardado em servidor).']],
     ],
     usesH: ['uses', 'Para que serve'],
     uses: [
@@ -218,7 +222,7 @@ const C = {
     keysH: ['keys', 'Atalhos de teclado'],
     keys: [
       ['B', 'Lápis'], ['L', 'Linha'], ['R / Shift+R', 'Retângulo / retângulo cheio'], ['C / Shift+C', 'Círculo / círculo cheio'], ['Q', 'Elipse'],
-      ['G / F', 'Preencher / preencher corte'], ['I', 'Conta-gotas'], ['S', 'Selecionar'], ['E', 'Desenhar ⇄ apagar'], ['N', '✨ Próximo passo'],
+      ['G / F', 'Preencher / preencher corte'], ['I', 'Conta-gotas'], ['S', 'Selecionar'], ['E', 'Desenhar ⇄ apagar'], ['N', '✨ Próximo passo'], ['T', 'Luz'], ['P', 'Foto'], ['W', 'Entrar'], ['X', 'Explodir'], ['V', 'Só ver (esconder os painéis)'],
       ['[ / ]', 'Pincel menor / maior'], ['↑ / ↓', 'Subir / descer o corte'], ['← / →', 'Quadro anterior / próximo'], ['Space', 'Reproduzir / parar a animação'],
       ['Ctrl+Z / Ctrl+Y', 'Desfazer / refazer'], ['Ctrl+V', 'Colar'], ['Ctrl+S', 'Salvar'], ['Esc', 'Cancelar a ação atual'],
     ],
@@ -232,7 +236,7 @@ const C = {
       ['Posso usar meus modelos no Blender ou no Unity?', 'Sim. Exporte OBJ (+MTL) ou GLB e importe no Blender, Unity, Godot e outras ferramentas 3D e engines de jogos.'],
       ['Posso imprimir meu modelo em 3D?', 'Sim. Exporte STL e abra no seu fatiador (Cura, PrusaSlicer etc.).'],
       ['Dá para converter uma imagem em voxels?', 'Sim. Carregue um PNG / JPG / GIF / BMP e ele vira voxels, com profundidade pelas cores se quiser. Vídeos e modelos OBJ / STL também podem ser convertidos.'],
-      ['Qual a diferença para o MagicaVoxel?', 'O VoxoB roda no navegador sem instalar nada e funciona no celular. Os geradores de um clique e o Próximo passo criam uma forma sem você colocar cada voxel à mão.'],
+      ['Qual a diferença para o MagicaVoxel?', 'O VoxoB roda no navegador sem instalar nada e funciona no celular. Os geradores de um clique e o Próximo passo criam uma forma sem você colocar cada voxel à mão. Ele abre e salva arquivos .vox, então dá para usar os dois.'],
     ],
     by: 'Feito por Ike mfr (projeto independente)',
   },
@@ -253,13 +257,14 @@ const C = {
       ['导出', '从右上角的“导出”保存为 OBJ・STL・GLB・PNG 或视频，可直接用于 3D 打印、游戏素材或发到社交媒体。'],
     ],
     s: [
-      ['start', '快速上手', ['第一次打开页面时，可以选择“自动生成试试”“从空白画布开始”“从图片制作”三种方式。', '在电脑上，从左侧选择工具（画笔、直线、矩形、圆、填充等），点击 3D 视图或 2D 截面即可放置。右键拖动旋转，Shift＋拖动平移，滚轮缩放。', '在手机上，用底部栏或上方的“工具”“设置”打开面板。单指点按放置，双指旋转，捏合缩放。']],
+      ['start', '快速上手', ['第一次打开时，会出现一个完整的世界。可以选择“走进去”“换个世界”“从图片制作”或“从空白画布开始”。', '在电脑上，从左侧选择工具（画笔、直线、矩形、圆、填充等），点击 3D 视图或 2D 截面即可放置。右键拖动旋转，Shift＋拖动平移，滚轮缩放。', '在手机上，用底部栏或上方的“工具”“设置”打开面板。单指点按放置，双指旋转，捏合缩放。']],
       ['generators', `一键自动生成（${NG} 种）`, null],
+      ['worlds', '光线、照片、走进作品与爆破', ['“制作”标签最上方有六个场景：神社之岛、山丘城堡、霓虹城市、火山岛、雪山小屋、天空之岛。每次点击都会不同。', '光线（T）：移动太阳的时间，影子、天空和星星都会随之变化。选择“让这个颜色发光”，窗户和灯笼会真正照亮周围。', '照片（P）：逐条计算光线的反射来显影。可选择虚化、地面倒影和风格，最大可保存 3840×2160 的 PNG。不使用 AI，所有计算都在你的设备上完成。', '走进去（W）：在自己的作品里散步。可以跳跃、飞行、放置、破坏、扔炸弹，夜晚还有手电。手机上左拇指行走，右拇指环视。', '爆破（X）：点按即可炸开，长按则是大爆炸。失去支撑的部分会倒塌。用“倒带”或 Ctrl+Z 随时恢复原样。']],
       ['convert', '把图片、文字和视频变成城市和生物（转换）', ['在右侧面板的“制作”标签中打开“转换”，选择图片或视频，或输入文字，选好风格后点“✨ 转换”。全部在浏览器中完成，不会上传任何内容。', '城市：把图片当作地图，深色或鲜艳的部分长成高楼，绿色变成公园，蓝色变成水面；从正上方看，屋顶会拼出原图。生物：抠出轮廓并鼓起来，越宽的地方越厚。塔：像陶艺转盘一样把轮廓转成塔或花瓶。地形：把亮度变成高度。另外还有浮雕、平面，以及视频专用的“时间雕塑”——把运动的物体逐帧堆叠成立体轨迹。', '打开“把转换过程保存为动画”后，搭建过程会保存为帧。“📱 短视频 (9:16)”可以录制竖屏视频：原素材 → 转换过程 → 绕成品转一圈。', '📐 写实：直接从图片本身推算深度（不使用 AI 模型，也不上传）。纯色背景上的人物或动漫角色会变成可以绕着看的立体造型，风景会变成有纵深的立体模型。🧊 3D 模型：把 OBJ（可带 MTL 和贴图）、STL、glTF / GLB 转成表面和内部都填满的体素。', '点 3D 视图左上角的 ◐ 切换到平滑显示：体素会显示为平滑曲面，导出的 OBJ、STL、GLB 也会是平滑的形状。⟳ 是慢慢旋转的转台。右上角的“🗑 全部清除”会清除所有帧，按 Ctrl+Z（撤销）即可恢复。', '请使用自己拍摄、绘制、书写的素材，或你有权使用的素材，避免使用他人的面孔和作品。']],
       ['next', '下一步与风格转换', ['点击上方的“✨ 下一步”（键盘为 N），会为当前作品添加一个合适的步骤：铺地面、加屋顶、开窗户、种树、加阴影、加深边角，只挑选适合当前形状的。每一步都可以用 Ctrl+Z 撤销。', '右侧面板的“风格转换”可一次性把整个作品的颜色换成和风、复古、马卡龙、夜晚、秋天或黑白。“配色”中可以选择日本传统色、复古 16 色等调色板。']],
       ['animation', '动画', ['添加帧即可制作逐帧动画。右侧面板的“生成动画”能把当前形状自动做成旋转、摆动、生长、溶解等 26 种动作。', '用 FPS 调整播放速度，并导出为 WebM / MP4 视频。']],
-      ['import', '从图片、视频和 3D 模型制作', ['读取 PNG / JPG / GIF / BMP 图片、MP4 / WebM / MOV 视频或 OBJ / STL 3D 模型，即可转换为体素。图片还能根据颜色生成深度，很适合把像素画变成立体。']],
-      ['export', '导出与保存', ['可导出 OBJ（＋MTL）、STL（适合 3D 打印）、GLB（适合游戏引擎和 Web 3D）、PNG、WebM / MP4 视频以及 JSON。', '作品会自动保存在浏览器中，也可以命名保存多个项目。“分享”会把作品打包进 URL 发送（不会保存到服务器）。']],
+      ['import', '从图片、视频和 3D 模型制作', ['读取 PNG / JPG / GIF / BMP 图片、MP4 / WebM / MOV 视频或 OBJ / STL / GLB / VOX（MagicaVoxel）3D 模型，即可转换为体素。也可以把文件直接拖到页面上。图片还能根据颜色生成深度，很适合把像素画变成立体。']],
+      ['export', '导出与保存', ['可导出 OBJ（＋MTL）、STL（适合 3D 打印）、GLB（适合游戏引擎和 Web 3D）、VOX（MagicaVoxel）、PNG、WebM / MP4 视频以及 JSON。', '作品会自动保存在浏览器中，也可以命名保存多个项目。“分享”会把作品打包进 URL 发送（不会保存到服务器）。']],
     ],
     usesH: ['uses', '适用场景'],
     uses: [
@@ -272,7 +277,7 @@ const C = {
     keysH: ['keys', '键盘快捷键'],
     keys: [
       ['B', '画笔'], ['L', '直线'], ['R / Shift+R', '矩形 / 实心矩形'], ['C / Shift+C', '圆 / 实心圆'], ['Q', '椭圆'],
-      ['G / F', '填充 / 截面填充'], ['I', '吸管'], ['S', '选择范围'], ['E', '绘制 ⇄ 删除'], ['N', '✨ 下一步'],
+      ['G / F', '填充 / 截面填充'], ['I', '吸管'], ['S', '选择范围'], ['E', '绘制 ⇄ 删除'], ['N', '✨ 下一步'], ['T', '光线'], ['P', '照片'], ['W', '走进去'], ['X', '爆破'], ['V', '欣赏（隐藏面板）'],
       ['[ / ]', '画笔变小 / 变大'], ['↑ / ↓', '截面上移 / 下移'], ['← / →', '上一帧 / 下一帧'], ['Space', '播放 / 停止动画'],
       ['Ctrl+Z / Ctrl+Y', '撤销 / 重做'], ['Ctrl+V', '粘贴'], ['Ctrl+S', '保存'], ['Esc', '取消当前操作'],
     ],
@@ -286,13 +291,21 @@ const C = {
       ['可以在 Blender 或 Unity 中使用吗？', '可以。导出 OBJ（＋MTL）或 GLB 后，就能导入 Blender、Unity、Godot 等 3D 软件和游戏引擎。'],
       ['可以 3D 打印吗？', '可以。导出 STL，再用切片软件（Cura、PrusaSlicer 等）打开即可。'],
       ['可以把图片转换成体素吗？', '可以。读取 PNG / JPG / GIF / BMP 即可转换为体素，还能根据颜色生成深度。视频和 OBJ / STL 模型也能转换。'],
-      ['和 MagicaVoxel 有什么不同？', 'VoxoB 无需安装，在浏览器中就能运行，手机上也能用。一键自动生成和“下一步”让你不必逐个放置体素也能做出形状。'],
+      ['和 MagicaVoxel 有什么不同？', 'VoxoB 无需安装，在浏览器中就能运行，手机上也能用。一键自动生成和“下一步”让你不必逐个放置体素也能做出形状。支持打开和保存 .vox 文件，两者可以配合使用。'],
     ],
     by: '作者：Ike mfr（个人开发）',
   },
 };
 
 // short looping clips recorded by site/demos.mjs: [scene, section it belongs to, width, height, seconds]
+// pictures without words, made by site/tour.mjs, shared by every language
+const WD = {
+  ja: ['夕暮れから夜へ → 中を歩く → 爆破 → 巻き戻し。どれも編集画面の下のボタンひとつです。', '6つのジオラマを写真モードで撮影したもの。'],
+  en: ['Evening falls → walk in → blast → rewind. Each is one button under the 3D view.', 'The six dioramas, taken in photo mode.'],
+  es: ['Cae la tarde → entrar → explotar → rebobinar. Cada cosa es un botón bajo la vista 3D.', 'Los seis mundos, en modo foto.'],
+  pt: ['A tarde cai → entrar → explodir → rebobinar. Cada um é um botão abaixo da vista 3D.', 'Os seis mundos, no modo foto.'],
+  zh: ['从黄昏到夜晚 → 走进去 → 爆破 → 倒带。都只需按 3D 视图下方的一个按钮。', '用照片模式拍摄的六个场景。'],
+};
 const DEMOS = [['draw', 'start', 760, 470, 15], ['generate', 'generators', 674, 606, 12], ['convert', 'convert', 674, 606, 11], ['next', 'next', 760, 660, 13], ['style', 'next', 674, 606, 15], ['animate', 'animation', 674, 672, 7], ['export', 'export', 760, 600, 3]];
 const CAP = {
   ja: { convert: '「変換」で文字「VoxoB」を入力し、街を選んで変換。組み上がる過程がそのままアニメーションになります。', draw: '塗り矩形で1段ずつ重ね、ペンで仕上げる。2D 断面で描いた分が右の 3D にすぐ出ます。', generate: '「作る」タブのボタンを押すだけで、城・五重塔・街・家ができあがります。', next: '「✨ 次の一手」を押すたびに、地面・木・陰影など今の形に合う工程がひとつ足されます。', style: '「スタイル変換」で和風・夜・パステル・秋へ。形はそのまま、色だけが一度に変わります。', animate: '「アニメ生成」で弾む動きを付けて再生。', export: '「エクスポート」から OBJ・STL・GLB・PNG・動画・JSON を選んで保存。' },
@@ -306,13 +319,14 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const ICON = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23151820'/><path d='M50 20L80 38V72L50 90L20 72V38Z' fill='%2300d4f0'/><path d='M50 20V55L80 38' fill='%239050f0'/><path d='M20 38L50 55V90' fill='%23f03070'/></svg>`;
 const h2 = ([id, t]) => `<h2 id="${id}">${esc(t)}</h2>`;
 const fig = (lang, [n, , w, h]) => `<figure class="demo"><video poster="/media/${lang}/${n}.jpg" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${esc(CAP[lang][n])}"><source src="/media/${lang}/${n}.webm" type="video/webm"><source src="/media/${lang}/${n}.mp4" type="video/mp4"></video><figcaption>${esc(CAP[lang][n])}</figcaption></figure>`;
+const wd = (lang) => `<figure class="demo"><video poster="/media/tour.jpg" width="760" height="470" muted loop playsinline preload="none" aria-label="${esc(WD[lang][0])}"><source src="/media/tour.webm" type="video/webm"><source src="/media/tour.mp4" type="video/mp4"></video><figcaption>${esc(WD[lang][0])}</figcaption></figure><figure class="demo"><img src="/media/worlds.jpg" width="1520" height="804" loading="lazy" alt="${esc(WD[lang][1])}"><figcaption>${esc(WD[lang][1])}</figcaption></figure>`;
 for (const lang of LANGS) {
   const c = C[lang], url = `${BASE}${lang}/`;
   const gens = Object.values(GN[lang]).map((n) => `<li>${esc(half(n))}</li>`).join('');
   const toc = [c.stepsH, ...c.s.map(([id, h]) => [id, h]), c.usesH, c.keysH, c.faqH];
   const body = [
     `${h2(c.stepsH)}<ol class="steps">${c.steps.map(([t, d]) => `<li><b>${esc(t)}</b>${lang === 'ja' || lang === 'zh' ? '：' : ': '}${esc(d)}</li>`).join('')}</ol>`,
-    ...c.s.map(([id, h, ps]) => `${h2([id, h])}${ps ? ps.map((p) => `<p>${esc(p)}</p>`).join('') : `<ul class="gens">${gens}</ul>`}${DEMOS.filter((d) => d[1] === id).map((d) => fig(lang, d)).join('')}`),
+    ...c.s.map(([id, h, ps]) => `${h2([id, h])}${ps ? ps.map((p) => `<p>${esc(p)}</p>`).join('') : `<ul class="gens">${gens}</ul>`}${DEMOS.filter((d) => d[1] === id).map((d) => fig(lang, d)).join('')}${id === 'worlds' ? wd(lang) : ''}`),
     `${h2(c.usesH)}<ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>`,
     `${h2(c.keysH)}<table class="keys"><thead><tr><th>${esc(c.keyCols[0])}</th><th>${esc(c.keyCols[1])}</th></tr></thead><tbody>${c.keys.map(([k, a]) => `<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table>`,
     `${h2(c.faqH)}<dl>${c.faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl>`,
@@ -320,7 +334,7 @@ for (const lang of LANGS) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', '@id': `${url}#page`, url, name: c.title, description: c.desc, inLanguage: LOC[lang][0], dateModified: TODAY, primaryImageOfPage: `${BASE}og-image.png`,
+      { '@type': 'WebPage', '@id': `${url}#page`, url, name: c.title, description: c.desc, inLanguage: LOC[lang][0], dateModified: TODAY, primaryImageOfPage: `${BASE}media/share.jpg`,
         isPartOf: { '@type': 'WebSite', '@id': `${BASE}#site`, name: 'VoxoB', url: BASE },
         about: { '@type': 'WebApplication', '@id': `${BASE}#app`, name: 'VoxoB', url: BASE, applicationCategory: 'DesignApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
         author: { '@type': 'Person', name: 'Ike mfr' } },
@@ -351,12 +365,12 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(c.title)}">
 <meta property="og:description" content="${esc(c.desc)}">
-<meta property="og:image" content="${BASE}og-image.png">
+<meta property="og:image" content="${BASE}media/share.jpg">
 <meta property="article:modified_time" content="${TODAY}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(c.title)}">
 <meta name="twitter:description" content="${esc(c.desc)}">
-<meta name="twitter:image" content="${BASE}og-image.png">
+<meta name="twitter:image" content="${BASE}media/share.jpg">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>
 /* every text pair ≥ 7:1 (WCAG AAA), borders and focus ring ≥ 3:1; links are underlined so colour is never the only cue */
@@ -388,7 +402,7 @@ nav,footer{font-size:15px;color:var(--sub)}.langs{display:flex;flex-wrap:wrap;ga
 <h1>${esc(c.h1)}</h1>
 <p class="lead">${esc(c.lead)}</p>
 <a class="cta" href="/">${esc(c.open)}</a>
-<img src="/og-image.png" alt="${esc(c.alt)}" width="1200" height="630" fetchpriority="high">
+<img src="/media/share.jpg" alt="${esc(c.alt)}" width="1200" height="630" fetchpriority="high">
 <nav class="toc" aria-label="${esc(c.toc)}"><b>${esc(c.toc)}</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
 ${body}
 <p><a class="cta" href="/">${esc(c.open)}</a></p>

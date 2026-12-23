@@ -16,6 +16,7 @@
 
     // a good place to start: open ground on the side you are looking from, with a view of the model
     function spawn() {
+      const sp = window.VoxoBWorlds && VoxoBWorlds.spot(); if (sp) for (let y = H - 1; y > 0; y--) if (solid(Math.floor(sp[0]), y - 1, Math.floor(sp[1])) && !blocked(sp[0], y, sp[1])) { let roof = 0; for (let k = y; k < H; k++) if (solid(Math.floor(sp[0]), k, Math.floor(sp[1]))) roof = 1; if (roof) continue; P.p.set(sp[0], y, sp[1]); P.yaw = sp[2]; P.pitch = sp[3]; return }
       const f = new THREE.Vector3(cam.position.x - W / 2, 0, cam.position.z - D / 2).normalize(), mid = new THREE.Vector3(W / 2, 0, D / 2), R = Math.hypot(W, D) / 2, tops = []; let best = null;
       for (let z = 0; z < D; z += Math.max(1, D >> 5)) for (let x = 0; x < W; x += Math.max(1, W >> 5)) for (let y = 0, run = 0; y <= H; y++) { if (y < H && solid(x, y, z)) { run = 0; continue } if (++run < 3) continue; const g = y - 2; if (!solid(x, g - 1, z) || (g === 0 && !solid(x, 0, z) && occ.length)) { if (g !== 0) continue } tops.push([x + .5, g, z + .5]); break }
       const hs = tops.filter(q => q[1] > 0).map(q => q[1]).sort((a, b) => a - b), med = hs.length ? hs[hs.length >> 1] : 0;

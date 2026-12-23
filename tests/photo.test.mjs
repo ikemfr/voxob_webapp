@@ -14,4 +14,10 @@ ok(r.day.near[0] / r.day.near[2] > r.day.far[0] / r.day.far[2] * 1.04, `light bo
 ok(r.lit.reduce((a, b) => a + b) > r.dark.reduce((a, b) => a + b) * 1.25, `a lamp lights the floor at night (${r.dark.map(Math.round)} → ${r.lit.map(Math.round)})`); ok(r.back, 'the editor view is back as it was');
 const u = await p.evaluate(async () => { VoxoBPhoto.toggle(true); await new Promise((r) => setTimeout(r, 2500)); const n = VoxoBPhoto.P.n; const b = await new Promise((r) => { const t = c3.toDataURL('image/png').length; r(t) }); VoxoBPhoto.toggle(false); return [n, b, document.body.classList.contains('stage')] });
 ok(u[0] > 0 && u[1] > 5000 && !u[2], `it develops live while the view stands still (${u[0]} rays so far)`); ok(errs.length === 0, `no page errors (${errs.slice(0, 2)})`);
-await ctx.close(); await finish();
+await ctx.close();
+// older phones can only draw into 16-bit floats: the picture must stay the same
+{ const { p, ctx, errs } = await open('en', { width: 700, height: 500 }); const d = await p.evaluate(async () => {
+    gen('house'); VoxoBDock.setHour(16); const P = VoxoBPhoto.P, px = async () => { const i = await createImageBitmap(await VoxoBPhoto.save(200, 150, 6)), c = document.createElement('canvas'); c.width = 200; c.height = 150; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, 200, 150).data };
+    P.on = true; const a = await px(); P.retry('half'); const b = await px(); P.on = false; let s = 0, m = 0; for (let i = 0; i < a.length; i++) { s += Math.abs(a[i] - b[i]); m += a[i] } return { diff: s / a.length, mean: m / a.length, max: P.max } });
+  ok(d.mean > 60 && d.diff < 4 && d.max === 300, `16-bit float buffers give the same photo (they differ by ${d.diff.toFixed(2)} of 255)`); ok(errs.length === 0, `no page errors (${errs.slice(0, 2)})`); await ctx.close(); }
+await finish();

@@ -14,13 +14,13 @@
     const P = { on: false, n: 0, max: 600, exp: 1, dof: 0, floor: .25, gloss: .15, lamp: 1, look: 0, focus: null };
     const PU = {   // the sky's uniforms are shared with the live view
       uZen: LU.uZen, uHor: LU.uHor, uSunDir: LU.uSunDir, uSunCol: LU.uSunCol, uFloor: LU.uFloor, uStar: LU.uStar, uCloud: LU.uCloud, uTime: LU.uTime, uSkyCol: LU.uSkyCol, uGndCol: LU.uGndCol, uMid: LU.uMid, uFade: LU.uFade,
-      tV: { value: null }, tB: { value: null }, tL: { value: null }, uNL: { value: 0 }, uLW: { value: 1 }, uDim: { value: new THREE.Vector3(1, 1, 1) }, uRes: { value: new THREE.Vector2() }, uSeed: { value: 0 }, uN: { value: 1 }, tPrev: { value: null },
+      tV: { value: null }, tB: { value: null }, tL: { value: null }, uPk: { value: 256 }, uNL: { value: 0 }, uLW: { value: 1 }, uDim: { value: new THREE.Vector3(1, 1, 1) }, uRes: { value: new THREE.Vector2() }, uSeed: { value: 0 }, uN: { value: 1 }, tPrev: { value: null },
       uCam: { value: new THREE.Vector3() }, uR: { value: new THREE.Vector3() }, uU: { value: new THREE.Vector3() }, uF: { value: new THREE.Vector3() }, uLens: { value: 0 }, uFocus: { value: 10 }, uFG: { value: 0 }, uGloss: { value: 0 }, uLamp: { value: 1 }, uFA: { value: new THREE.Vector3(.5, .5, .5) }, uHasFloor: { value: 1 },
     };
     const TRACE = `
       precision highp int; precision highp sampler3D; varying vec2 vU;
       ${GLSL_SKY}
-      uniform sampler3D tV, tB; uniform sampler2D tL, tPrev; uniform float uNL, uLW, uSeed, uN, uLens, uFocus, uFG, uGloss, uLamp, uHasFloor; uniform vec3 uDim, uCam, uR, uU, uF, uSkyCol, uGndCol, uFA, uMid; uniform vec2 uRes, uFade;
+      uniform sampler3D tV, tB; uniform sampler2D tL, tPrev; uniform float uPk, uNL, uLW, uSeed, uN, uLens, uFocus, uFG, uGloss, uLamp, uHasFloor; uniform vec3 uDim, uCam, uR, uU, uF, uSkyCol, uGndCol, uFA, uMid; uniform vec2 uRes, uFade;
       uint rs; uint pcg() { rs = rs * 747796405u + 2891336453u; uint w = ((rs >> ((rs >> 28u) + 4u)) ^ rs) * 277803737u; return (w >> 22u) ^ w; } float rnd() { return float(pcg() >> 8u) / 16777216.; }
       // walk the grid from cell to cell; empty 8³ blocks are crossed in one step. Returns 0 nothing, 1 a surface, 2 a mirror-like glass surface
       int march(vec3 ro, vec3 rd, float tMax, bool shadow, inout vec3 thr, out float t, out vec3 n, out vec4 c) {
@@ -67,9 +67,12 @@
         } return min(L, vec3(5.)); }`;
     const quadV = 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0., 1.); }';
     const mk = (fs, u) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: quadV, fragmentShader: fs, depthTest: false, depthWrite: false });
-    let mTrace = null, mGuide, mDen, mShow, vol = null, volVer = -1, set = null, key = '', movedAt = 0, strips = 1, strip = 0, lastT = 0, busy = null, glOK = GL2;
+    let mTrace = null, mGuide, mDen, mShow, vol = null, volVer = -1, set = null, key = '', movedAt = 0, strips = 1, strip = 0, lastT = 0, busy = null, glOK = GL2, FT = 0;
+    // which float pictures this device can draw into: 32 bits, else 16 (older phones), else no photo mode
+    P.retry = (kind) => { P.half = kind === 'half'; FT = 0; for (const o of sets.values()) o.forEach(r => r.dispose()); sets.clear(); key = '' };
+    function floats() { if (FT || !GL2) return FT; const g = ren.getContext(); g.getExtension('EXT_color_buffer_float'); g.getExtension('EXT_color_buffer_half_float'); const old = ren.getRenderTarget(); for (const ty of P.half ? [THREE.HalfFloatType] : [THREE.FloatType, THREE.HalfFloatType]) { const r = new THREE.WebGLRenderTarget(2, 2, { type: ty, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false }); ren.setRenderTarget(r); const good = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; ren.setRenderTarget(old); r.dispose(); if (good) { FT = ty; break } } PU.uPk.value = FT === THREE.HalfFloatType ? 44 : 256; P.max = FT === THREE.HalfFloatType ? Math.min(P.max, 300) : P.max; return FT }
     function mats() {
-      if (mTrace) return;
+      if (mTrace) return; floats();
       mTrace = mk(`${TRACE}
         void main() { ivec2 px = ivec2(gl_FragCoord.xy); rs = uint(px.x) * 1973u + uint(px.y) * 9277u + uint(uSeed) * 26699u + 1u; pcg(); pcg();
           vec2 s = (gl_FragCoord.xy - .5 + vec2(rnd(), rnd())) / uRes * 2. - 1.; vec3 rd = uF + uR * s.x + uU * s.y, ro = uCam;
@@ -79,17 +82,20 @@
         void main() { rs = 1u; vec2 s = gl_FragCoord.xy / uRes * 2. - 1.; vec3 rd = normalize(uF + uR * s.x + uU * s.y), thr = vec3(1.), n; float t; vec4 c; int h = march(uCam, rd, 1e5, true, thr, t, n, c); vec3 a = c.rgb; float id = 0.;
           if (h == 1) { id = c.a > .9 ? 9. : 1. + dot(step(.5, abs(n)), vec3(0., 1., 2.)) * 2. + step(0., n.x + n.y + n.z); }
           if (uHasFloor > .5 && rd.y < 0. && uCam.y > 0.) { float tf = -uCam.y / rd.y; if (h == 0 || tf < t) { t = tf; id = floorK(uCam + rd * tf) > .02 ? 8. : 0.; a = pow(uFA, vec3(1. / 2.2)); } }
-          if (id == 0. || id == 9.) a = vec3(1.); gl_FragColor = vec4(id, t, floor(a.r * 255.) + floor(a.g * 255.) * 256., a.b); }`, PU);
-      mDen = mk(`varying vec2 vU; uniform sampler2D t0, tG; uniform vec2 uRes; uniform float uStep, uSig, uDemod, uFirst, uLast; uniform vec3 uCam, uR, uU, uF;
-        vec3 alb(vec4 g) { if (uDemod < .5) return vec3(1.); return pow(vec3(mod(g.z, 256.) / 255., floor(g.z / 256.) / 255., g.w), vec3(2.2)) + .02; }
+          if (id == 0. || id == 9.) a = vec3(1.); gl_FragColor = vec4(id, t, floor(a.r * (uPk - 1.)) + floor(a.g * (uPk - 1.)) * uPk, a.b); }`, PU);
+      mDen = mk(`varying vec2 vU; uniform sampler2D t0, tG; uniform vec2 uRes; uniform float uPk, uStep, uSig, uDemod, uFirst, uLast; uniform vec3 uCam, uR, uU, uF;
+        vec3 alb(vec4 g) { if (uDemod < .5) return vec3(1.); return pow(vec3(mod(g.z, uPk) / (uPk - 1.), floor(g.z / uPk) / (uPk - 1.), g.w), vec3(2.2)) + .02; }
         vec3 pos(vec2 px, float t) { vec2 s = px / uRes * 2. - 1.; return uCam + normalize(uF + uR * s.x + uU * s.y) * t; }
         vec3 get(ivec2 q, vec4 g) { vec3 c = texelFetch(t0, q, 0).rgb; return uFirst > .5 ? c / alb(g) : c; }
         void main() { ivec2 px = ivec2(gl_FragCoord.xy), mx = ivec2(uRes) - 1; vec4 g = texelFetch(tG, px, 0); vec3 c = get(px, g);
+          if (uFirst > .5 && g.x > .5 && g.x < 8.5) {   // a lone speck is brought into the range of its neighbours before it can spread
+            float lo = 1e9, hi = 0., se = 0., m = 0., l = dot(c, vec3(.3, .6, .1)); for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { ivec2 q = px + ivec2(i, j); if (i == 0 && j == 0 || q.x < 0 || q.y < 0 || q.x > mx.x || q.y > mx.y) continue; vec4 h = texelFetch(tG, q, 0); if (abs(h.x - g.x) > .5) continue; float v = dot(get(q, h), vec3(.3, .6, .1)); m++; lo = min(lo, v); if (v > hi) { se = hi; hi = v; } else se = max(se, v); }
+            if (m > 2.5) c *= clamp(l, lo, se) / max(l, 1e-5); }
           if (g.x > .5 && g.x < 8.5) { vec3 P = pos(gl_FragCoord.xy, g.y), n = g.x > 7.5 ? vec3(0., 1., 0.) : vec3(g.x < 2.5, g.x > 2.5 && g.x < 4.5, g.x > 4.5), s = c * .25; float w = .25, l0 = dot(c, vec3(.3, .6, .1));
             for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { if (i == 0 && j == 0) continue; ivec2 q = px + ivec2(i, j) * int(uStep); if (q.x < 0 || q.y < 0 || q.x > mx.x || q.y > mx.y) continue; vec4 h = texelFetch(tG, q, 0); if (abs(h.x - g.x) > .5) continue;
               vec3 v = get(q, h); float k = (i == 0 || j == 0) ? .125 : .0625, d = abs(dot(n, pos(vec2(q) + .5, h.y) - P)), l = dot(v, vec3(.3, .6, .1)); k *= exp(-d * 1.6 - abs(l - l0) / (uSig * (.25 + l0)));
               s += v * k; w += k; } c = s / w; }
-          gl_FragColor = vec4(uLast > .5 ? c * alb(g) : c, 1.); }`, { t0: { value: null }, tG: { value: null }, uRes: PU.uRes, uStep: { value: 1 }, uSig: { value: 1 }, uDemod: { value: 1 }, uFirst: { value: 0 }, uLast: { value: 0 }, uCam: PU.uCam, uR: PU.uR, uU: PU.uU, uF: PU.uF });
+          gl_FragColor = vec4(uLast > .5 ? c * alb(g) : c, 1.); }`, { t0: { value: null }, tG: { value: null }, uRes: PU.uRes, uPk: PU.uPk, uStep: { value: 1 }, uSig: { value: 1 }, uDemod: { value: 1 }, uFirst: { value: 0 }, uLast: { value: 0 }, uCam: PU.uCam, uR: PU.uR, uU: PU.uU, uF: PU.uF });
       mShow = mk(`varying vec2 vU; uniform sampler2D tA, tD; uniform float uMix, uExp, uLook; ${GLSL_OUT}
         void main() { vec3 c = mix(texture2D(tA, vU).rgb, texture2D(tD, vU).rgb, uMix) * uExp; float l = dot(c, vec3(.25, .65, .1)); vec2 q = vU - .5; float v = dot(q, q);
           if (uLook > .5 && uLook < 1.5) { c = mix(vec3(l), c, .92); c = c * (1. + .18 * c) / (1. + .28 * c * c) * 1.04; c = mix(c, c * vec3(1.07, 1.0, .9) + vec3(0., .004, .014), .8) * (1. - .75 * v); }
@@ -108,7 +114,7 @@
       vol = [t3(a, W, H, D, THREE.RGBAFormat), t3(br, bw, bh, bd, THREE.RedFormat), lt]; PU.tV.value = vol[0]; PU.tB.value = vol[1]; PU.tL.value = lt; PU.uNL.value = nl; PU.uLW.value = lw; PU.uDim.value.set(W, H, D);
     }
     const sets = new Map();
-    function targets(w, h) { const k = w + 'x' + h; let s = sets.get(k); if (!s) { if (sets.size > 2) { const [k0, o] = sets.entries().next().value; o.forEach(r => r.dispose()); sets.delete(k0) } const o = { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false }, d = { ...o, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+    function targets(w, h) { const k = w + 'x' + h; let s = sets.get(k); if (!s) { if (sets.size > 2) { const [k0, o] = sets.entries().next().value; o.forEach(r => r.dispose()); sets.delete(k0) } const o = { type: floats(), format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false }, d = { ...o, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
       s = [new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, d), new THREE.WebGLRenderTarget(w, h, d)]; s.w = w; s.h = h; sets.set(k, s) } return s }
     function camera(c) {
       c.updateMatrixWorld(); const e = c.matrixWorld.elements, th = Math.tan(c.fov * Math.PI / 360); PU.uCam.value.setFromMatrixPosition(c.matrixWorld); PU.uR.value.set(e[0], e[1], e[2]).multiplyScalar(th * c.aspect); PU.uU.value.set(e[4], e[5], e[6]).multiplyScalar(th); PU.uF.value.set(-e[8], -e[9], -e[10]);
@@ -128,7 +134,7 @@
     }
     function develop() {   // filter and put on the canvas
       const s = set, den = P.n < 260 ? Math.min(1, (260 - P.n) / 120) : 0, U = mDen.uniforms; let src = s[0];
-      if (den > 0) { const lens = P.dof > 0, it = lens ? 3 : 5; U.tG.value = s[2].texture; U.uDemod.value = lens ? 0 : 1; U.uSig.value = (lens ? 1.2 : 2.6) / Math.sqrt(P.n); for (let i = 0; i < it; i++) { U.t0.value = src.texture; U.uStep.value = [1, 2, 4, 8, 16][i]; U.uFirst.value = i === 0 ? 1 : 0; U.uLast.value = i === it - 1 ? 1 : 0; const d = s[3 + (i & 1)]; quad(mDen, d); src = d } }
+      if (den > 0) { const lens = P.dof > 0, it = lens ? 3 : 5; U.tG.value = s[2].texture; U.uDemod.value = lens ? 0 : 1; U.uSig.value = (lens ? 1.2 : 2.6) * (PU.uNL.value ? 1 + 2.5 * LU.uStar.value : 1) / Math.sqrt(P.n); /* many small lamps at night are the noisiest light */ for (let i = 0; i < it; i++) { U.t0.value = src.texture; U.uStep.value = [1, 2, 4, 8, 16][i]; U.uFirst.value = i === 0 ? 1 : 0; U.uLast.value = i === it - 1 ? 1 : 0; const d = s[3 + (i & 1)]; quad(mDen, d); src = d } }
       const m = mShow.uniforms; m.tA.value = s[0].texture; m.tD.value = src.texture; m.uMix.value = den; m.uExp.value = P.exp; m.uLook.value = P.look; show(mShow);
       if (GLOW.size) { flushMesh(); bloom(cam) }
     }
@@ -151,11 +157,11 @@
     function ui() {
       const s = $('phS'); s.innerHTML = ''; SL.forEach(([id, a, b, st, get, setv]) => { const l = document.createElement('label'); l.innerHTML = `<span>${t(id)}</span><input type="range" min="${a}" max="${b}" step="${st}" data-ph="${id}">`; const r = l.querySelector('input'); r.value = get(); r.oninput = () => { setv(+r.value); needR = true }; s.appendChild(l) });
       const k = $('phL'); k.innerHTML = ''; t('looks').forEach((n, i) => { const b = document.createElement('button'); b.textContent = n; b.classList.toggle('on', P.look === i); b.setAttribute('aria-pressed', String(P.look === i)); b.onclick = () => { P.look = i; P.fresh = true; needR = true; ui(); snd('click') }; k.appendChild(b) });
-      const z = $('phZ'), v = z.value; z.innerHTML = ''; SIZES.forEach(([n], i) => { const o = document.createElement('option'); o.value = i; o.textContent = i ? n : t('s0'); z.appendChild(o) }); z.value = v || '0'; z.setAttribute('aria-label', t('size')); $('phGo').textContent = busy ? t('stop') : '📸 ' + t('save'); $('phX').setAttribute('aria-label', t('close')); pad.setAttribute('aria-label', t('focus'));
+      const z = $('phZ'), v = z.value; z.innerHTML = ''; SIZES.forEach(([n, sw], i) => { if (sw > 3000 && matchMedia('(pointer: coarse)').matches) return; /* half a gigabyte of buffers: not on a phone */ const o = document.createElement('option'); o.value = i; o.textContent = i ? n : t('s0'); z.appendChild(o) }); z.value = v || '0'; z.setAttribute('aria-label', t('size')); $('phGo').textContent = busy ? t('stop') : '📸 ' + t('save'); $('phX').setAttribute('aria-label', t('close')); pad.setAttribute('aria-label', t('focus'));
     }
     P.ui = () => { if (busy) return; $('phP').style.width = Math.min(100, Math.sqrt(P.n / 400) * 100) + '%'; $('phN').textContent = P.n < 4 ? t('focus') : t('rays')(P.n) };
     function toggle(v) {
-      if (v === P.on) return; if (v && !glOK) { alert(t('no')); return } if (v && playing) togPlay(); if (v && LIGHT.q < 1) { LIGHT.q = 2; applyLight() }
+      if (v === P.on) return; if (v && !(glOK && floats())) { alert(t('no')); return } if (v && playing) togPlay(); if (v && LIGHT.q < 1) { LIGHT.q = 2; applyLight() }
       P.on = v; document.body.classList.toggle('photo', v); if (window.VoxoBSmooth) VoxoBSmooth.suspend(v); key = ''; P.n = 0; P.lo = null; needR = true; clearGhost(); if (window.VoxoBDock) VoxoBDock.sync();
       if (v) { P.focus = null; ui(); snd('gen') } else { snd('click'); sets.forEach(s => s.forEach(r => r.dispose())); sets.clear(); if (vol) { vol.forEach(x => x.dispose()); vol = null } }
       onR();

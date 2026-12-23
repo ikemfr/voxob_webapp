@@ -2,8 +2,8 @@
   // Light (hour of the day, glowing colours) · Photo · Walk · Blast · full view. Modes that take over the view hide everything else.
   (() => {
     const TXT = {
-      en: { light: 'Light', photo: 'Photo', walk: 'Walk in', blast: 'Blast', full: 'View only', exit: 'Back to editing', lt: 'LIGHT', morning: 'Morning', noon: 'Noon', evening: 'Evening', night: 'Night', studio: 'Studio', flow: 'Let time pass', gl: 'Make this colour shine', gl0: 'Shining:', more: 'More', gk: 'Glow', q: 'Quality', qs: ['Auto', 'High', 'Light', 'Flat'], tip: { light: 'Sun, night and glowing colours (T)', photo: 'Traces real light through the model (P)', walk: 'Step inside and walk around (G)', blast: 'Blow holes into it; you can always rewind (B)', full: 'Hide the panels (V)' } },
-      ja: { light: '光', photo: '写真', walk: '中に入る', blast: 'ドカン', full: '眺める', exit: '編集に戻る', lt: '光', morning: '朝', noon: '昼', evening: '夕', night: '夜', studio: 'スタジオ', flow: '時間を流す', gl: 'この色を光らせる', gl0: '光っている色:', more: '詳しく', gk: '光の強さ', q: '画質', qs: ['自動', 'きれい', '軽い', '影なし'], tip: { light: '太陽・夜・光る色（T）', photo: '本物の光の計算で撮る（P）', walk: '作品の中を歩く（G）', blast: '爆破する。いつでも巻き戻せる（B）', full: 'パネルを隠して眺める（V）' } },
+      en: { light: 'Light', photo: 'Photo', walk: 'Walk in', blast: 'Blast', full: 'View only', exit: 'Back to editing', lt: 'LIGHT', morning: 'Morning', noon: 'Noon', evening: 'Evening', night: 'Night', studio: 'Studio', flow: 'Let time pass', gl: 'Make this colour shine', gl0: 'Shining:', more: 'More', gk: 'Glow', q: 'Quality', qs: ['Auto', 'High', 'Light', 'Flat'], tip: { light: 'Sun, night and glowing colours (T)', photo: 'Traces real light through the model (P)', walk: 'Step inside and walk around (W)', blast: 'Blow holes into it; you can always rewind (X)', full: 'Hide the panels (V)' } },
+      ja: { light: '光', photo: '写真', walk: '中に入る', blast: 'ドカン', full: '眺める', exit: '編集に戻る', lt: '光', morning: '朝', noon: '昼', evening: '夕', night: '夜', studio: 'スタジオ', flow: '時間を流す', gl: 'この色を光らせる', gl0: '光っている色:', more: '詳しく', gk: '光の強さ', q: '画質', qs: ['自動', 'きれい', '軽い', '影なし'], tip: { light: '太陽・夜・光る色（T）', photo: '本物の光の計算で撮る（P）', walk: '作品の中を歩く（W）', blast: '爆破する。いつでも巻き戻せる（X）', full: 'パネルを隠して眺める（V）' } },
     };
     Object.keys(I18N).forEach(l => { if (I18N[l].DK) TXT[l] = I18N[l].DK }); const t = (k) => (TXT[lang] || TXT.en)[k] ?? TXT.en[k];
     const dock = document.createElement('div'); dock.id = 'dock'; dock.setAttribute('role', 'toolbar'); const ITEMS = [['light', '🌤'], ['photo', '📸'], ['walk', '🚶'], ['blast', '💣'], ['full', '⛶']];
@@ -39,7 +39,7 @@
       if (id === 'light') { pop.hidden = !pop.hidden; if (pop.hidden) flow = false; snd('click') } else { flow = false; if (id === 'photo') VoxoBPhoto.toggle(!VoxoBPhoto.on); else if (id === 'walk') VoxoBWalk.toggle(!VoxoBWalk.on); else if (id === 'blast') VoxoBBlast.toggle(!VoxoBBlast.on); else { b.toggle('full'); pop.hidden = true; clearGhost(); snd('click') } }
       sync(); if (id !== 'light') onR();
     }
-    const KEYS = { t: 'light', p: 'photo', g: 'walk', b: 'blast', v: 'full' };
+    const KEYS = { t: 'light', p: 'photo', w: 'walk', x: 'blast', v: 'full' };   // B, G and the other letters belong to the drawing tools
     addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type !== 'range') return; const b = document.body.classList; if (e.key === 'Escape' && b.contains('full')) { run('full'); return } const k = KEYS[e.key.toLowerCase()]; if (!k || document.querySelector('.mbg.on')) return; const m = ['photo', 'walk', 'blast'].find(x => b.contains(x)); if (m && m !== k) return; e.preventDefault(); e.stopImmediatePropagation(); run(k) });
 
     // ---------- the hint line steps aside once the view has been turned; tool messages always show ----------
