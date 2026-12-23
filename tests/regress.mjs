@@ -7,37 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
+import { browser, open, FP, URL0, ROOT, ok, finish } from './lib.mjs';
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null };
 const BENCH = process.argv.includes('--bench');
-const ROOT = process.cwd();
 // sections do not depend on each other: --only data,editing runs just those (tests/all.mjs runs them side by side)
 const ONLY = arg('--only') ? arg('--only').split(',') : null, want = (s) => !ONLY || ONLY.includes(s);
-let fails = 0;
-const ok = (cond, msg) => { if (!cond) { fails++; console.log('  ✗ ' + msg) } else console.log('  ✓ ' + msg) };
-
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-async function open(lang = 'en', vp = { width: 1280, height: 800 }) {
-  const ctx = await browser.newContext({ viewport: vp, acceptDownloads: true });
-  // three.js draws object ids from Math.random; give it its own stream so the seeded one only feeds the app
-  await ctx.route('https://cdnjs.cloudflare.com/**', async (r) => {
-    const src = process.env.THREE_JS ? fs.readFileSync(process.env.THREE_JS, 'utf8') : await (await r.fetch()).text();
-    r.fulfill({ body: src.replaceAll('4294967295*Math.random()', '4294967295*(window.__idRand||Math.random)()'), contentType: 'text/javascript' });
-  });
-  await ctx.route(/fonts\.googleapis|fonts\.gstatic|_vercel/, (r) => r.fulfill({ body: '' }));
-  await ctx.addInitScript((l) => {
-    localStorage.setItem('vs_lang', l); localStorage.setItem('vs_seen', '1');
-    let s = 12345, q = 99; window.__seed = (n) => { s = n }; window.__idRand = () => (q = (q * 16807) % 2147483647) / 2147483647; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
-    window.__dl = []; const ac = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) { window.__dl.push({ name: this.download, href: this.href }); return } return ac.call(this) };
-    URL.revokeObjectURL = () => {};
-    window.alert = (m) => (window.__alerts = (window.__alerts || []).concat(String(m))); window.confirm = () => true; window.prompt = (m, d) => d || 'test';
-  }, lang);
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForTimeout(800);
-  return { p, ctx, errs };
-}
-// a stable fingerprint of the current frame's voxels
-const FP = `(() => { const hex = (c) => c.length === 4 ? '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c.toLowerCase(); const v = V(); const ks = Object.keys(v).sort(); let h = 2166136261; for (const k of ks) { const s = k + hex(v[k].c) + (v[k].a || 255); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } } return ks.length + ':' + (h >>> 0).toString(16) })()`;
 
 const out = {};
 // ---------- 1. data: generators, actions, animation generators, Next move, styles ----------
@@ -47,7 +21,7 @@ if (want('data')) {
   const ids = await p.evaluate(() => GENS.map((g) => g.id));
   for (const id of ids) { await p.evaluate((id) => { __seed(7); gen(id) }, id); out['gen:' + id] = await p.evaluate(FP) }
   ok(ids.every((id) => +out['gen:' + id].split(':')[0] > 0), `${ids.length} generators all produce voxels`);
-  for (const a of await p.evaluate(() => ACTS)) { await p.evaluate(() => { __seed(7); gen('castle') }); await p.evaluate((a) => { __seed(7); doAct(a) }, a); out['act:' + a] = await p.evaluate(FP) }
+  for (const a of await p.evaluate(() => ACTS)) { await p.evaluate(() => { __seed(7); gen('house') }); await p.evaluate((a) => { __seed(7); doAct(a) }, a); out['act:' + a] = await p.evaluate(FP) }
   for (const a of await p.evaluate(() => AGENS.map((g) => g.id))) {
     await p.evaluate(() => { frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; __seed(7); gen('house') });
     await p.evaluate((a) => { __seed(7); animGen(a) }, a);
@@ -313,7 +287,7 @@ if (want('phone')) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.route('https://cdnjs.cloudflare.com/**', async (r) => r.fulfill({ body: process.env.THREE_JS ? fs.readFileSync(process.env.THREE_JS, 'utf8') : await (await r.fetch()).text(), contentType: 'text/javascript' }));
   await ctx.addInitScript(() => { localStorage.setItem('vs_seen', '1') });
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForTimeout(800);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(800);
   await p.locator('#bSmooth').tap(); await p.waitForTimeout(300);
   const a = await p.evaluate(() => [VoxoBSmooth.on, vG.visible].join());
   await p.locator('#hClr').tap(); await p.locator('#bSpin').tap(); await p.locator('#hU').tap(); await p.waitForTimeout(300);
@@ -351,13 +325,10 @@ if (BENCH) {
     await ctx.close();
   }
 }
-await browser.close();
-
 if (arg('--save')) fs.writeFileSync(arg('--save'), JSON.stringify(out, null, 1));
 if (arg('--compare')) {
   const base = JSON.parse(fs.readFileSync(arg('--compare'), 'utf8')); let diff = 0;
   for (const k of Object.keys(base)) if (!k.startsWith('bench:') && !k.startsWith('pick:') && (!ONLY || k in out) && base[k] !== out[k]) { diff++; console.log(`  ≠ ${k}: ${base[k]} → ${out[k]}`) }
   ok(diff === 0, `same voxels as the baseline for ${Object.keys(base).filter((k) => !k.startsWith('bench:')).length} checks`);
 }
-console.log(fails ? `\n${fails} failed` : '\nall passed');
-process.exit(fails ? 1 : 0);
+await finish();

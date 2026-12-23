@@ -18,7 +18,8 @@
     const GLOW = new Set();                                             // colours that shine, as '#rrggbb'
     const v3c = (a = 0, b = 0, c = 0) => ({ value: new THREE.Vector3(a, b, c) }), f1 = (v) => ({ value: v });
     const LU = { uSunDir: v3c(0, 1, 0), uSunCol: v3c(1, 1, 1), uSkyCol: v3c(.5, .5, .5), uGndCol: v3c(.3, .3, .3), uZen: v3c(), uHor: v3c(), uFloor: v3c(.5, .5, .5), uStar: f1(0), uCloud: f1(0), uTime: f1(0), uEdge: f1(.16),
-      uLG: f1(null), uLGo: v3c(), uLGs: v3c(1, 1, 1), uBlk: f1(1), uGlowK: f1(1.6), uGlowOnly: f1(0), uFlat: f1(0), uFog: f1(0), uMid: v3c(), uFade: { value: new THREE.Vector2(20, 60) }, uPool: f1(0) };
+      uLG: f1(null), uLGo: v3c(), uLGs: v3c(1, 1, 1), uBlk: f1(1), uGlowK: f1(1.6), uGlowOnly: f1(0), uFlat: f1(0), uFog: f1(0), uMid: v3c(), uFade: { value: new THREE.Vector2(20, 60) }, uPool: f1(0),
+      uPt: { value: new THREE.Vector4(0, 0, 0, 0) }, uPtC: v3c(1, .7, .4) };   // one moving light (a torch, the flash of a blast): position and strength, colour
     const LL = THREE.UniformsUtils.clone(THREE.UniformsLib.lights);
     const GLSL_SKY = `
       uniform vec3 uZen, uHor, uSunDir, uSunCol, uFloor; uniform float uStar, uCloud, uTime;
@@ -43,7 +44,7 @@
       float dith(vec2 p) { return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.; }`;
     const GLSL_LIT = `
       ${GL2 ? 'precision highp sampler3D; uniform sampler3D uLG;' : ''}
-      uniform vec3 uSkyCol, uGndCol, uLGo, uLGs; uniform float uBlk, uFlat;
+      uniform vec3 uSkyCol, uGndCol, uLGo, uLGs, uPtC; uniform vec4 uPt; uniform float uBlk, uFlat;
       #include <common>
       #include <packing>
       #include <lights_pars_begin>
@@ -54,20 +55,28 @@
         return g; }
       vec3 lightAt(vec3 p, vec3 n, float ao) {
         if (uFlat > .5) return vec3(.62 + .3 * n.y + .1 * n.z);
+        vec3 pt = vec3(0.); if (uPt.w > 0.) { vec3 d = uPt.xyz - p; float r2 = dot(d, d); pt = uPtC * uPt.w * (.25 + .75 * max(dot(n, d) / sqrt(r2 + .01), 0.)) / (1. + r2 * .06); }
         vec4 g = gridAt(p + n * .55); float nl = max(dot(n, uSunDir), 0.), sh = nl > 0. ? getShadowMask() : 1.;
-        return mix(uGndCol, uSkyCol, n.y * .5 + .5) * ao * g.a + uSunCol * nl * sh * mix(1., ao, .3) + g.rgb * uBlk * (.4 + .6 * ao);
+        return mix(uGndCol, uSkyCol, n.y * .5 + .5) * ao * g.a + uSunCol * nl * sh * mix(1., ao, .3) + g.rgb * uBlk * (.4 + .6 * ao) + pt * ao;
       }`;
     const VS_LIT = `
-      attribute vec4 aC; attribute vec4 aN; varying vec4 vC; varying vec4 vN; varying vec3 vP;
+      attribute vec4 aC; attribute vec4 aN; attribute float aG; varying vec4 vC;
+      #ifdef INSTV
+        attribute vec4 iC;
+      #endif
+      varying vec4 vN; varying vec3 vP;
       #include <common>
       #include <shadowmap_pars_vertex>
       void main() {
-        #ifdef SMOOTHV
+        vec4 lp = vec4(position, 1.);
+        #if defined(SMOOTHV)
           vC = vec4(color, aG); vN = vec4(normal, 1.); vec3 nn = normal;
+        #elif defined(INSTV)
+          lp = instanceMatrix * lp; vC = iC; vec3 nn = normalize(mat3(instanceMatrix) * normal + 1e-6); vN = vec4(nn, 1.);
         #else
           vC = aC; vN = aN; vec3 nn = aN.xyz;
         #endif
-        vec3 transformedNormal = normalMatrix * nn; vec4 worldPosition = modelMatrix * vec4(position, 1.); vP = worldPosition.xyz;
+        vec3 transformedNormal = normalMatrix * nn; vec4 worldPosition = modelMatrix * lp; vP = worldPosition.xyz;
         gl_Position = projectionMatrix * viewMatrix * worldPosition;
         #include <shadowmap_vertex>
       }`;
@@ -79,7 +88,7 @@
         if (uGlowOnly > .5) { gl_FragColor = vec4(alb * smoothstep(.3, .9, glow), 1.); return; }
         vec3 n = normalize(vN.xyz); vec3 c = alb * lightAt(vP, n, vN.w);
         c = mix(c, alb * uGlowK + .12 * uGlowK * alb.g, smoothstep(.3, .9, glow));
-        #ifndef SMOOTHV
+        #if !defined(SMOOTHV) && !defined(INSTV)
           vec3 f = fract(vP), e = min(f, 1. - f) + abs(n) * 2.; float w = max(fwidth(vP.x), max(fwidth(vP.y), fwidth(vP.z))); float d = min(e.x, min(e.y, e.z));
           c *= 1. - uEdge * (1. - smoothstep(.02, .035 + w * 1.2, d)) * (1. - smoothstep(.12, .5, w)) * (1. - .7 * glow);
         #endif
@@ -269,6 +278,7 @@
       BLOOM.blur = mk('uniform sampler2D t; uniform vec2 d; void main() { vec3 c = texture2D(t, vU).rgb * .227; c += (texture2D(t, vU + d * 1.385).rgb + texture2D(t, vU - d * 1.385).rgb) * .316; c += (texture2D(t, vU + d * 3.231).rgb + texture2D(t, vU - d * 3.231).rgb) * .0702; gl_FragColor = vec4(c, 1.); }', { t: f1(null), d: { value: new THREE.Vector2() } });
       BLOOM.add = mk('uniform sampler2D a, b; uniform float k; void main() { vec3 c = texture2D(a, vU).rgb * .5 + texture2D(b, vU).rgb * .95; c = c / (1. + dot(c, vec3(.5))); gl_FragColor = vec4(pow(c, vec3(1. / 1.6)) * k, 1.); }', { a: f1(null), b: f1(null), k: f1(1) }); BLOOM.add.blending = THREE.CustomBlending; BLOOM.add.blendSrc = THREE.OneFactor; BLOOM.add.blendDst = THREE.OneMinusSrcColorFactor; BLOOM.add.transparent = true;
       BLOOM.scn = new THREE.Scene(); BLOOM.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), BLOOM.blur); BLOOM.quad.frustumCulled = false; BLOOM.scn.add(BLOOM.quad); BLOOM.cam = new THREE.Camera() }
+    let fxHot = false;                                                  // something outside the model is glowing (sparks, fire)
     const ren0 = ren.render.bind(ren);
     function pass(mat, target, u) { for (const k in u) mat.uniforms[k].value = u[k]; BLOOM.quad.material = mat; ren.setRenderTarget(target); ren0(BLOOM.scn, BLOOM.cam) }
     function bloom(c) {
@@ -283,7 +293,7 @@
     ren.render = (s, c) => {
       if (s !== scn) return ren0(s, c);
       flushMesh(); if (LG.dirty && (occ.length < 160000 || performance.now() - LG.at > 110)) buildLG(); if (shDirty) fitSun();
-      needR = LG.dirty; ren0(s, c); if (LG.glow && BLOOM.on && LIGHT.q > 0 && LIGHT.glow > 0) bloom(c);
+      needR = LG.dirty; ren0(s, c); if ((LG.glow || fxHot) && BLOOM.on && LIGHT.q > 0 && LIGHT.glow > 0) bloom(c);
     };
 
     const ghostG = new THREE.Group(); scn.add(ghostG); let ghostMs = [];
@@ -298,4 +308,6 @@
     // glowing colours and the light travel with the project
     function lightMeta() { const o = {}; if (GLOW.size) o.gl = [...GLOW]; if (LIGHT.env !== 'sky' || LIGHT.t !== 15) o.lt = { e: LIGHT.env, t: Math.round(LIGHT.t * 100) / 100 }; return o }
     function applyMeta(d, light = true) { GLOW.clear(); (d.gl || []).forEach(c => GLOW.add(hex6(String(c)).toLowerCase())); if (light) { LIGHT.env = d.lt && d.lt.e === 'studio' ? 'studio' : 'sky'; LIGHT.t = d.lt && isFinite(d.lt.t) ? +d.lt.t : 15; applyLight(); if (window.onLight) onLight() } }
+    // a flat background for a while (video and thumbnail composing)
+    function plainView(v) { LIGHT.plain = v; applyLight() }
     applyLight();

@@ -5,7 +5,7 @@
   (() => {
     let on = false, built = null, dirtyS = true, lastEdit = 0;
     const sG = new THREE.Group(); scn.add(sG);
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .04 });
+    const mat = litMat({ defines: { SMOOTHV: '' }, vertexColors: true });
     try { on = localStorage.getItem('vs_smooth') === '1' } catch (e) { }
     // a smooth surface per frame's voxels, so playing an animation in the smooth view shows every frame (built once, then reused)
     let cache = new Map(), viaGo = false, urgent = false;
@@ -21,7 +21,7 @@
     function surface() {
       const v = V(), keys = Object.keys(v); if (!keys.length) return null;
       const PW = W + 2, PH = H + 2, PD = D + 2, N = PW * PH * PD, at = (x, y, z) => (x + 1) + PW * ((y + 1) + PH * (z + 1));
-      const occ = new Float32Array(N), col = new Map();
+      const occ = new Float32Array(N), col = new Map(), G = [];
       for (const k of keys) { const [x, y, z] = pv_(k); if (x < 0 || y < 0 || z < 0 || x >= W || y >= H || z >= D) continue; const i = at(x, y, z); occ[i] = 1; col.set(i, v[k].c) }
       // soften: a light 1-6-1 blur along each axis, with the surface at 0.4 — a lone voxel (0.42) and a one-voxel wall (0.75) still show
       let F = occ;
@@ -37,8 +37,8 @@
         const f = cornerOff.map(([a, b, c]) => F[at(x + a, y + b, z + c)]); let inside = 0; for (const q of f) if (q > iso) inside++;
         if (!inside || inside === 8) { idxOf.set(ck, -1); return -1 }
         let sx = 0, sy = 0, sz = 0, n = 0; for (const [a, b] of edges) { const fa = f[a], fb = f[b]; if ((fa > iso) === (fb > iso)) continue; const tt = (iso - fa) / (fb - fa), A = cornerOff[a], B = cornerOff[b]; sx += A[0] + (B[0] - A[0]) * tt; sy += A[1] + (B[1] - A[1]) * tt; sz += A[2] + (B[2] - A[2]) * tt; n++ }
-        let r = 0, g = 0, bl = 0, m = 0; for (const [a, b, c] of cornerOff) { const h = col.get(at(x + a, y + b, z + c)); if (h) { const q = parseInt(h.slice(1, 7), 16); r += (q >> 16) & 255; g += (q >> 8) & 255; bl += q & 255; m++ } }
-        const id = P.length / 3; P.push(x + .5 + sx / n, y + .5 + sy / n, z + .5 + sz / n); C.push(m ? r / m / 255 : .7, m ? g / m / 255 : .7, m ? bl / m / 255 : .7); idxOf.set(ck, id); return id;
+        let r = 0, g = 0, bl = 0, m = 0, gl = 0; for (const [a, b, c] of cornerOff) { const h = col.get(at(x + a, y + b, z + c)); if (h) { const q = rgbI(h); if (glowI.has(q)) gl++; r += (q >> 16) & 255; g += (q >> 8) & 255; bl += q & 255; m++ } }
+        const id = P.length / 3; P.push(x + .5 + sx / n, y + .5 + sy / n, z + .5 + sz / n); G.push(m ? gl / m : 0); C.push(m ? r / m / 255 : .7, m ? g / m / 255 : .7, m ? bl / m / 255 : .7); idxOf.set(ck, id); return id;
       };
       const I = [];
       // every voxel-centre edge the surface crosses gets a quad from the four cells around it
@@ -59,18 +59,18 @@
       // one light pass: rounds the joins between voxels, keeps the shape
       for (let it = 0; it < 1; it++) { const o = new Float32Array(pos.length); for (let i = 0; i < nb.length; i++) { let sx = 0, sy = 0, sz = 0; for (const j of nb[i]) { sx += pos[j * 3]; sy += pos[j * 3 + 1]; sz += pos[j * 3 + 2] } const n = nb[i].size || 1; o[i * 3] = pos[i * 3] * .5 + sx / n * .5; o[i * 3 + 1] = pos[i * 3 + 1] * .5 + sy / n * .5; o[i * 3 + 2] = pos[i * 3 + 2] * .5 + sz / n * .5 } pos = o }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(I); g.computeVertexNormals();
-      return { pos, nor: g.attributes.normal.array, col: Float32Array.from(C), idx: Uint32Array.from(I), geo: g };
+      return { pos, nor: g.attributes.normal.array, col: Float32Array.from(C), idx: Uint32Array.from(I), glow: Float32Array.from(G), geo: g };
     }
     function rebuild() {
       if (built) { sG.remove(built.mesh); if (![...cache.values()].includes(built)) built.geo.dispose(); built = null }
       dirtyS = false; urgent = false; const key = V();
       let b = cache.get(key);
-      if (!b) { const s = surface(); if (!s) return; s.geo.setAttribute('color', new THREE.BufferAttribute(s.col, 3)); s.geo.computeBoundingSphere(); b = { ...s, mesh: new THREE.Mesh(s.geo, mat) };
+      if (!b) { const s = surface(); if (!s) return; s.geo.setAttribute('color', new THREE.BufferAttribute(s.col, 3)); s.geo.setAttribute('aG', new THREE.BufferAttribute(s.glow, 1)); s.geo.computeBoundingSphere(); b = { ...s, mesh: new THREE.Mesh(s.geo, mat) }; b.mesh.castShadow = b.mesh.receiveShadow = true; b.mesh.layers.enable(1);
         cache.set(key, b); if (cache.size > 48) { const k0 = cache.keys().next().value; if (k0 !== key) drop(k0) } }
-      built = b; sG.add(built.mesh);
+      built = b; sG.add(built.mesh); shDirty = needR = true;
     }
-    function apply() { vG.visible = !on; sG.visible = on; $('bSmooth').classList.toggle('on', on); $('bSmooth').setAttribute('aria-pressed', String(on)) }
-    { const r0 = ren.render.bind(ren); ren.render = (s, c) => { if (on && dirtyS && (urgent || performance.now() - lastEdit > 140)) rebuild(); r0(s, c) } }
+    function apply() { vG.visible = !on; sG.visible = on; shDirty = needR = true; $('bSmooth').classList.toggle('on', on); $('bSmooth').setAttribute('aria-pressed', String(on)) }
+    { const r0 = ren.render.bind(ren); ren.render = (s, c) => { if (on && dirtyS && (urgent || performance.now() - lastEdit > 140)) rebuild(); r0(s, c); if (on && dirtyS) needR = true } }
     function setSmooth(v) { on = v; try { localStorage.setItem('vs_smooth', on ? '1' : '0') } catch (e) { } if (on) rebuild(); apply(); snd('click') }
 
     // turntable: the view turns slowly until the next drag
@@ -109,6 +109,8 @@
         let q = bo + 8; parts.forEach(a => { u8.set(new Uint8Array(a.buffer, a.byteOffset, a.byteLength), q); q += a.byteLength }); dlF(exFn() + '.glb', glb, 'model/gltf-binary'); hideExp() };
     }
     // for compositing (e.g. a Shorts wipe): show one or the other without changing the setting
-    function show(smooth) { if (smooth && (dirtyS || !built || cache.get(V()) !== built)) rebuild(); vG.visible = !smooth; sG.visible = smooth }
-    window.VoxoBSmooth = { get on() { return on }, set: setSmooth, surface, smoothExport, show };
+    function show(smooth) { if (smooth && (dirtyS || !built || cache.get(V()) !== built)) rebuild(); if (sG.visible !== !!smooth) shDirty = true; vG.visible = !smooth; sG.visible = !!smooth }
+    // set the smooth view aside while another mode needs the cubes, and bring it back afterwards
+    let aside = false; function suspend(v) { if (v ? !on : !aside) return; aside = v; on = !v; if (on) rebuild(); apply() }
+    window.VoxoBSmooth = { suspend, get on() { return on }, set: setSmooth, surface, smoothExport, show };
   })();

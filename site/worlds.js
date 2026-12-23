@@ -159,13 +159,11 @@
       return r;
     }
     // stand back far enough for the whole model, whatever the shape of the view
-    function frameWorld([th, ph, k, hy] = [1.05, 1.17, 1.7, .32]) { cT = th; cP = ph; const M = Math.max(W, D, H * .9); cD = M * k * Math.max(1, .92 / Math.max(.35, cam.aspect)); cTgt.set(W / 2, H * hy, D / 2); uCam() }
+    function frameWorld([th, ph, k, hy] = [1.05, 1.17, 1.7, .32]) { cT = th; cP = ph; const M = Math.max(W, D, H * .9); cD = M * k * Math.max(1, 1.04 / Math.max(.35, cam.aspect)); cTgt.set(W / 2, H * hy, D / 2); uCam() }
 
-    // the row of worlds at the top of the Generate panel
-    const _bg = buildGen; buildGen = function () {
-      _bg(); const g = $('gnG'), box = document.createElement('div'); box.className = 'wdg'; const h = document.createElement('div'); h.className = 'gch'; h.textContent = t().cat; h.title = t().hint; g.prepend(box); g.prepend(h);
-      Object.keys(WORLDS).forEach(id => { const b = document.createElement('button'); b.className = 'gb wd'; b.dataset.world = id; b.dataset.tip = t().hint; b.innerHTML = `<span class="gi">${IC[id]}</span>${t().n[id]}`; b.onclick = () => world(id); box.appendChild(b) });
-    };
-    buildGen();
+    // their own section, first on the Make tab
+    const ps = document.createElement('div'); ps.className = 'ps'; ps.innerHTML = '<div class="pt" id="ptWd"></div><div class="wdg" id="wdG"></div>'; $('ptGn').closest('.ps').before(ps);
+    function relabel() { $('ptWd').textContent = t().cat; const box = $('wdG'); box.innerHTML = ''; Object.keys(WORLDS).forEach(id => { const b = document.createElement('button'); b.className = 'gb wd'; b.dataset.world = id; b.dataset.tip = t().hint; b.innerHTML = `<span class="gi">${IC[id]}</span>${t().n[id]}`; b.onclick = () => { world(id); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') }; box.appendChild(b) }) }
+    const _sl = setLang; setLang = function (l) { _sl(l); relabel() }; relabel();
     window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, frameWorld };
   })();

@@ -8,7 +8,7 @@
       const last = VoxoBConvert.last; if (!last) throw new Error('convert first');
       const fx = opts.fx || {}, OW = 1080, OH = 1920, FPS = opts.fps || 30, out = document.createElement('canvas'); out.width = OW; out.height = OH; const ox = out.getContext('2d');
       const pr = ren.getPixelRatio(), keep = { w: c3.width, h: c3.height, sw: c3.style.width, sh: c3.style.height, aspect: cam.aspect, cT, cP, cD, tgt: cTgt.clone(), frame: curFrame, grid: gG ? gG.visible : false };
-      if (playing) togPlay(); ren.setPixelRatio(1); ren.setSize(1080, 1080, false); cam.aspect = 1; cam.updateProjectionMatrix(); if (gG) gG.visible = false;
+      if (playing) togPlay(); ren.setPixelRatio(1); ren.setSize(1080, 1080, false); cam.aspect = 1; cam.updateProjectionMatrix(); plainView(true); if (gG) gG.visible = false;
       const sc = last.srcCanvas, F = last.frames.length, dims = last.dims, big = Math.max(dims.W, dims.H, dims.D);
       const T = { hook: 1.3, move: 2.0, build: 6.2, smooth: fx.smooth ? 8.6 : null, end: 11.6, total: 13.6 };
       const cues = [{ t: 0, k: 'hit' }, { t: T.hook, k: 'glitch' }, { t: T.hook + .05, k: 'whoosh' }, { t: T.move, k: 'riser', d: T.build - T.move }, { t: T.build, k: 'boom' }, { t: T.end, k: 'chime' }];
@@ -64,21 +64,21 @@
         if (fl > 0) { ox.fillStyle = `rgba(255,255,255,${fl})`; ox.fillRect(0, 0, OW, OH) }
       };
       try { const n = Math.ceil(T.total * FPS); for (let f = 0; f < n; f++) { draw(f / FPS); await opts.onFrame(out, f, n) } return { frames: n, fps: FPS, cues: cues.sort((a, b) => a.t - b.t), duration: T.total } }
-      finally { if (window.VoxoBSmooth) VoxoBSmooth.show(VoxoBSmooth.on); if (gG) gG.visible = keep.grid; ren.setPixelRatio(pr); ren.setSize(keep.w / pr, keep.h / pr, false); c3.style.width = keep.sw; c3.style.height = keep.sh; cam.aspect = keep.aspect; cam.updateProjectionMatrix(); cT = keep.cT; cP = keep.cP; cD = keep.cD; cTgt.copy(keep.tgt); goFrame(keep.frame); uCam() }
+      finally { if (window.VoxoBSmooth) VoxoBSmooth.show(VoxoBSmooth.on); plainView(false); if (gG) gG.visible = keep.grid; ren.setPixelRatio(pr); ren.setSize(keep.w / pr, keep.h / pr, false); c3.style.width = keep.sw; c3.style.height = keep.sh; cam.aspect = keep.aspect; cam.updateProjectionMatrix(); cT = keep.cT; cP = keep.cP; cD = keep.cD; cTgt.copy(keep.tgt); goFrame(keep.frame); uCam() }
     }
     // a 1280×720 thumbnail: the source, an arrow, the 3D result and a headline
     function thumb(fx = {}) {
       const last = VoxoBConvert.last, c = document.createElement('canvas'); c.width = 1280; c.height = 720; const x = c.getContext('2d'), dims = last.dims, big = Math.max(dims.W, dims.H, dims.D);
       const g = x.createLinearGradient(0, 0, 1280, 720); g.addColorStop(0, fx.bg1 || '#2a1f5c'); g.addColorStop(1, fx.bg2 || '#07070d'); x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
       const pr = ren.getPixelRatio(), keep = { w: c3.width, h: c3.height, sw: c3.style.width, sh: c3.style.height, aspect: cam.aspect, cT, cP, cD, tgt: cTgt.clone() }, gw = gG ? gG.visible : false;
-      ren.setPixelRatio(1); ren.setSize(720, 720, false); cam.aspect = 1; cam.updateProjectionMatrix(); if (gG) gG.visible = false; goFrame(frames.length - 1);
+      ren.setPixelRatio(1); ren.setSize(720, 720, false); cam.aspect = 1; cam.updateProjectionMatrix(); plainView(true); if (gG) gG.visible = false; goFrame(frames.length - 1);
       cT = Math.PI / 4 + .35; cP = Math.PI / 2.6; cD = big * 1.55; cTgt.set(dims.W / 2, dims.H * .45, dims.D / 2); uCam(); if (window.VoxoBSmooth) VoxoBSmooth.show(!!fx.smooth); ren.render(scn, cam);
       x.save(); x.translate(250, 400); x.rotate(-.08); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 30; x.beginPath(); x.roundRect(-190, -190, 380, 380, 28); x.fill(); x.shadowBlur = 0; const s = last.srcCanvas, k = Math.min(330 / s.width, 330 / s.height); x.drawImage(s, -s.width * k / 2, -s.height * k / 2, s.width * k, s.height * k); x.restore();
       x.drawImage(c3, 540, 0, 720, 720);
       x.fillStyle = '#ffe14d'; x.beginPath(); x.moveTo(470, 330); x.lineTo(560, 400); x.lineTo(470, 470); x.closePath(); x.fill();
       const t = (s2, y, size, fill) => { x.font = `900 ${size}px ${fx.font || JP}`; x.textAlign = 'left'; x.lineJoin = 'round'; x.lineWidth = 16; x.strokeStyle = '#111'; x.strokeText(s2, 40, y); x.fillStyle = fill; x.fillText(s2, 40, y) };
       t(fx.thumb1 || '', 110, 92, '#fff'); t(fx.thumb2 || '', 690, 84, '#ffe14d');
-      if (window.VoxoBSmooth) VoxoBSmooth.show(VoxoBSmooth.on); if (gG) gG.visible = gw; ren.setPixelRatio(pr); ren.setSize(keep.w / pr, keep.h / pr, false); c3.style.width = keep.sw; c3.style.height = keep.sh; cam.aspect = keep.aspect; cam.updateProjectionMatrix(); cT = keep.cT; cP = keep.cP; cD = keep.cD; cTgt.copy(keep.tgt); uCam();
+      if (window.VoxoBSmooth) VoxoBSmooth.show(VoxoBSmooth.on); plainView(false); if (gG) gG.visible = gw; ren.setPixelRatio(pr); ren.setSize(keep.w / pr, keep.h / pr, false); c3.style.width = keep.sw; c3.style.height = keep.sh; cam.aspect = keep.aspect; cam.updateProjectionMatrix(); cT = keep.cT; cP = keep.cP; cD = keep.cD; cTgt.copy(keep.tgt); uCam();
       return c;
     }
     window.VoxoBFx = { fxShorts, thumb };

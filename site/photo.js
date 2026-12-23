@@ -156,8 +156,8 @@
     P.ui = () => { if (busy) return; $('phP').style.width = Math.min(100, Math.sqrt(P.n / 400) * 100) + '%'; $('phN').textContent = P.n < 4 ? t('focus') : t('rays')(P.n) };
     function toggle(v) {
       if (v === P.on) return; if (v && !glOK) { alert(t('no')); return } if (v && playing) togPlay(); if (v && LIGHT.q < 1) { LIGHT.q = 2; applyLight() }
-      P.on = v; document.body.classList.toggle('photo', v); key = ''; P.n = 0; P.lo = null; needR = true; clearGhost(); if (window.VoxoBDock) VoxoBDock.sync();
-      if (v) { P.focus = null; if (window.VoxoBSmooth && VoxoBSmooth.on) VoxoBSmooth.set(false); ui(); snd('gen') } else { snd('click'); sets.forEach(s => s.forEach(r => r.dispose())); sets.clear(); if (vol) { vol.forEach(x => x.dispose()); vol = null } }
+      P.on = v; document.body.classList.toggle('photo', v); if (window.VoxoBSmooth) VoxoBSmooth.suspend(v); key = ''; P.n = 0; P.lo = null; needR = true; clearGhost(); if (window.VoxoBDock) VoxoBDock.sync();
+      if (v) { P.focus = null; ui(); snd('gen') } else { snd('click'); sets.forEach(s => s.forEach(r => r.dispose())); sets.clear(); if (vol) { vol.forEach(x => x.dispose()); vol = null } }
       onR();
     }
     $('phX').onclick = () => busy ? busy.stop() : toggle(false);

@@ -46,4 +46,6 @@
         default: tone(880, now, .03, .03 * v, 'triangle', 1, false);
       }
     };
+    // the building blocks, for effects made elsewhere (blast, footsteps); null while muted
+    snd.au = () => { if (!(vol > 0) || !init()) return null; if (ctx.state === 'suspended') ctx.resume(); return { ctx, tone, noise, v: Math.min(1, vol) * .9 } };
   })();
