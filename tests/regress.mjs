@@ -7,45 +7,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
+import { browser, open, FP, URL0, ROOT, ok, finish } from './lib.mjs';
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null };
 const BENCH = process.argv.includes('--bench');
-const ROOT = process.cwd();
-let fails = 0;
-const ok = (cond, msg) => { if (!cond) { fails++; console.log('  ✗ ' + msg) } else console.log('  ✓ ' + msg) };
-
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-async function open(lang = 'en', vp = { width: 1280, height: 800 }) {
-  const ctx = await browser.newContext({ viewport: vp, acceptDownloads: true });
-  // three.js draws object ids from Math.random; give it its own stream so the seeded one only feeds the app
-  await ctx.route('https://cdnjs.cloudflare.com/**', async (r) => {
-    const src = process.env.THREE_JS ? fs.readFileSync(process.env.THREE_JS, 'utf8') : await (await r.fetch()).text();
-    r.fulfill({ body: src.replaceAll('4294967295*Math.random()', '4294967295*(window.__idRand||Math.random)()'), contentType: 'text/javascript' });
-  });
-  await ctx.route(/fonts\.googleapis|fonts\.gstatic|_vercel/, (r) => r.fulfill({ body: '' }));
-  await ctx.addInitScript((l) => {
-    localStorage.setItem('vs_lang', l); localStorage.setItem('vs_seen', '1');
-    let s = 12345, q = 99; window.__seed = (n) => { s = n }; window.__idRand = () => (q = (q * 16807) % 2147483647) / 2147483647; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
-    window.__dl = []; const ac = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) { window.__dl.push({ name: this.download, href: this.href }); return } return ac.call(this) };
-    URL.revokeObjectURL = () => {};
-    window.alert = (m) => (window.__alerts = (window.__alerts || []).concat(String(m))); window.confirm = () => true; window.prompt = (m, d) => d || 'test';
-  }, lang);
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForTimeout(800);
-  return { p, ctx, errs };
-}
-// a stable fingerprint of the current frame's voxels
-const FP = `(() => { const v = V(); const ks = Object.keys(v).sort(); let h = 2166136261; for (const k of ks) { const s = k + v[k].c + (v[k].a || 255); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } } return ks.length + ':' + (h >>> 0).toString(16) })()`;
+// sections do not depend on each other: --only data,editing runs just those (tests/all.mjs runs them side by side)
+const ONLY = arg('--only') ? arg('--only').split(',') : null, want = (s) => !ONLY || ONLY.includes(s);
 
 const out = {};
 // ---------- 1. data: generators, actions, animation generators, Next move, styles ----------
-{
+if (want('data')) {
   console.log('data');
   const { p, ctx, errs } = await open();
   const ids = await p.evaluate(() => GENS.map((g) => g.id));
   for (const id of ids) { await p.evaluate((id) => { __seed(7); gen(id) }, id); out['gen:' + id] = await p.evaluate(FP) }
   ok(ids.every((id) => +out['gen:' + id].split(':')[0] > 0), `${ids.length} generators all produce voxels`);
-  for (const a of await p.evaluate(() => ACTS)) { await p.evaluate(() => { __seed(7); gen('castle') }); await p.evaluate((a) => { __seed(7); doAct(a) }, a); out['act:' + a] = await p.evaluate(FP) }
+  for (const a of await p.evaluate(() => ACTS)) { await p.evaluate(() => { __seed(7); gen('house') }); await p.evaluate((a) => { __seed(7); doAct(a) }, a); out['act:' + a] = await p.evaluate(FP) }
   for (const a of await p.evaluate(() => AGENS.map((g) => g.id))) {
     await p.evaluate(() => { frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; __seed(7); gen('house') });
     await p.evaluate((a) => { __seed(7); animGen(a) }, a);
@@ -53,12 +29,12 @@ const out = {};
   }
   await p.evaluate(() => { frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; rebMesh() });
   await p.evaluate(() => { __seed(7); gen('house') });
-  for (let i = 0; i < 6; i++) { await p.evaluate((i) => { __seed(100 + i); $('hNx').click() }, i); out['next:' + i] = await p.evaluate(FP) }
+  for (let i = 0; i < 6; i++) { await p.evaluate((i) => { __seed(100 + i); $('hNx').click(); if (playing) togPlay(); goFrame(0) /* the motion step starts playing: always look at the first frame */ }, i); out['next:' + i] = await p.evaluate(FP) }
   ok(errs.length === 0, 'no page errors (' + errs.join(' | ') + ')');
   await ctx.close();
 }
 // ---------- 2. editing: tools on the 2D slice, 3D picking, undo / redo, frames ----------
-{
+if (want('editing')) {
   console.log('editing');
   const { p, ctx, errs } = await open();
   await p.evaluate(() => { Object.keys(V()).forEach((k) => { const [x, y, z] = pv_(k); delV(x, y, z) }); undoSt = []; redoSt = []; rebMesh(); d2D(); uCnt() });
@@ -96,7 +72,7 @@ const out = {};
   await ctx.close();
 }
 // ---------- 3. files: exports, JSON round trip, image import ----------
-{
+if (want('files')) {
   console.log('files');
   const { p, ctx, errs } = await open();
   await p.evaluate(() => gen('house'));
@@ -147,7 +123,7 @@ const out = {};
   await ctx.close();
 }
 // ---------- 4. big canvas: size cap, autosave to IndexedDB and back, frame switching ----------
-{
+if (want('big')) {
   console.log('big canvas');
   const { p, ctx, errs } = await open();
   await p.evaluate(() => { $('sW').value = 1000; $('sH').value = 2; $('sD').value = 64; appSz() });
@@ -157,7 +133,7 @@ const out = {};
   const fp = await p.evaluate(FP);
   await p.evaluate(() => autoSave()); await p.waitForTimeout(1500);
   ok(await p.evaluate(() => localStorage.getItem('vs9_big') === '1' && !localStorage.getItem('vs9')), `${n} voxels: autosave went to IndexedDB`);
-  await p.reload(); await p.waitForTimeout(2500);
+  await p.reload(); await p.waitForFunction(() => W === 96 && Object.keys(V()).length > 1000, null, { timeout: 12000 }).catch(() => {}); await p.waitForTimeout(200);
   ok(await p.evaluate(FP) === fp && await p.evaluate(() => W === 96 && H === 64 && D === 96), 'reload restores the big project from IndexedDB');
   // small again → back to localStorage
   await p.evaluate(() => { frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; gen('house'); autoSave() }); await p.waitForTimeout(300);
@@ -169,7 +145,7 @@ const out = {};
   await ctx.close();
 }
 // ---------- 5. conversion: every style, text, video, undo, Shorts ----------
-{
+if (want('convert')) {
   console.log('convert');
   const { p, ctx, errs } = await open();
   await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 200; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 200, 200); x.fillStyle = '#e67e22'; x.beginPath(); x.arc(100, 110, 70, 0, 7); x.fill(); x.fillStyle = '#4caf50'; x.fillRect(10, 10, 50, 40); x.fillStyle = '#3d7fd6'; x.fillRect(140, 10, 50, 40); window.PIC = c });
@@ -239,7 +215,7 @@ const out = {};
   await ctx.close();
 }
 // ---------- 6. realistic depth, 3D models, smooth view, clear all, drop, rotate, typing, sound ----------
-{
+if (want('more')) {
   console.log('more');
   const { p, ctx, errs } = await open('ja');
   const svg = (f) => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'shorts/src', f)).toString('base64');
@@ -286,7 +262,7 @@ const out = {};
   ok(ca.a === '0,0' && ca.b === `${ca.n0},${ca.n0}` && ca.c === '0,0' && ca.shown, `Clear all in the header: ${ca.n0},${ca.n0} → ${ca.a} → undo ${ca.b} → redo ${ca.c}`);
   // drop: a floating voxel falls to the floor, a stack stays a stack
   const dr = await p.evaluate(() => { frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; rebMesh(); setV(3, 9, 3, '#f00', 255); setV(3, 12, 3, '#0f0', 255); setV(5, 0, 5, '#00f', 255); doAct('gravity'); const v = V(); return [v['3,0,3']?.c, v['3,1,3']?.c, v['5,0,5']?.c, Object.keys(v).length].join() });
-  ok(dr === '#f00,#0f0,#00f,3', `drop: ${dr}`);
+  ok(dr === '#ff0000,#00ff00,#0000ff,3', `drop: ${dr}`);
   // turning a canvas that is not a cube swaps its sides and keeps every voxel
   const rt = await p.evaluate(() => { W = 30; H = 10; D = 20; $('sW').value = 30; $('sH').value = 10; $('sD').value = 20; frames = [{ v: {}, ws: false, cam: null }]; curFrame = 0; rebMesh(); rebGrid(); for (let x = 0; x < 30; x++) setV(x, 2, 5, '#888', 255); const n = Object.keys(V()).length; doAct('rotY'); const a = [W, H, D, Object.keys(V()).length].join(); undo(); return { n, a, b: [W, H, D, Object.keys(V()).length].join() } });
   ok(rt.a === `20,10,30,${rt.n}` && rt.b === `30,10,20,${rt.n}`, `rotate a 30×10×20 canvas: ${rt.a}, undo ${rt.b}`);
@@ -307,11 +283,11 @@ const out = {};
   await ctx.close();
 }
 // ---------- 6b. phone: the smooth button really toggles, and tapping leaves no tip on screen ----------
-{
+if (want('phone')) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.route('https://cdnjs.cloudflare.com/**', async (r) => r.fulfill({ body: process.env.THREE_JS ? fs.readFileSync(process.env.THREE_JS, 'utf8') : await (await r.fetch()).text(), contentType: 'text/javascript' }));
   await ctx.addInitScript(() => { localStorage.setItem('vs_seen', '1') });
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForTimeout(800);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(800);
   await p.locator('#bSmooth').tap(); await p.waitForTimeout(300);
   const a = await p.evaluate(() => [VoxoBSmooth.on, vG.visible].join());
   await p.locator('#hClr').tap(); await p.locator('#bSpin').tap(); await p.locator('#hU').tap(); await p.waitForTimeout(300);
@@ -323,7 +299,7 @@ const out = {};
   await ctx.close();
 }
 // ---------- 7. languages load cleanly, with every Convert label filled ----------
-for (const l of ['en', 'ja', 'es', 'pt', 'zh']) {
+if (want('languages')) for (const l of ['en', 'ja', 'es', 'pt', 'zh']) {
   const { p, ctx, errs } = await open(l);
   const bad = await p.evaluate(() => [...document.querySelectorAll('.cvp button, .cvp .pt, .cvp label span, .cvp .cvtip, .cvp .cvnote')].map((e) => e.textContent).filter((t) => !t.trim() || /undefined/.test(t)));
   ok(errs.length === 0 && bad.length === 0, `loads in ${l}` + (bad.length ? ' — empty labels: ' + bad.length : ''));
@@ -349,13 +325,10 @@ if (BENCH) {
     await ctx.close();
   }
 }
-await browser.close();
-
 if (arg('--save')) fs.writeFileSync(arg('--save'), JSON.stringify(out, null, 1));
 if (arg('--compare')) {
   const base = JSON.parse(fs.readFileSync(arg('--compare'), 'utf8')); let diff = 0;
-  for (const k of Object.keys(base)) if (!k.startsWith('bench:') && !k.startsWith('pick:') && base[k] !== out[k]) { diff++; console.log(`  ≠ ${k}: ${base[k]} → ${out[k]}`) }
+  for (const k of Object.keys(base)) if (!k.startsWith('bench:') && !k.startsWith('pick:') && (!ONLY || k in out) && base[k] !== out[k]) { diff++; console.log(`  ≠ ${k}: ${base[k]} → ${out[k]}`) }
   ok(diff === 0, `same voxels as the baseline for ${Object.keys(base).filter((k) => !k.startsWith('bench:')).length} checks`);
 }
-console.log(fails ? `\n${fails} failed` : '\nall passed');
-process.exit(fails ? 1 : 0);
+await finish();

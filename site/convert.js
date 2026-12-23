@@ -309,7 +309,7 @@
       busy(true, t('shortsBusy')); if (playing) togPlay();
       const OW = 1080, OH = 1920, FPS = opts.fps || 30, out = document.createElement('canvas'); out.width = OW; out.height = OH; const ox = out.getContext('2d');
       const pr = ren.getPixelRatio(), keep = { w: c3.width, h: c3.height, sw: c3.style.width, sh: c3.style.height, aspect: cam.aspect, cT, cP, cD, tgt: cTgt.clone(), frame: curFrame, bg: ren.getClearColor(new THREE.Color()).getHex(), grid: gG ? gG.visible : false };
-      ren.setPixelRatio(1); ren.setSize(1080, 1080, false); cam.aspect = 1; cam.updateProjectionMatrix(); if (gG) gG.visible = false;   // no floor grid or slice plane in the video
+      ren.setPixelRatio(1); ren.setSize(1080, 1080, false); cam.aspect = 1; cam.updateProjectionMatrix(); plainView(true); if (gG) gG.visible = false;   // no floor grid or slice plane in the video
       const BG = '#' + keep.bg.toString(16).padStart(6, '0'), sc = last.srcCanvas, F = last.frames.length, dims = last.dims, big = Math.max(dims.W, dims.H, dims.D);
       const T_SRC = 2.2, T_PROC = F > 1 ? 4.6 : 1.2, T_TURN = 6, T_END = 1.6, total = T_SRC + T_PROC + T_TURN + T_END;
       const label = (txt, y) => { ox.font = '800 64px system-ui, sans-serif'; ox.textAlign = 'center'; ox.fillStyle = 'rgba(0,0,0,.45)'; const w = ox.measureText(txt).width + 64; ox.fillRect(OW / 2 - w / 2, y - 56, w, 84); ox.fillStyle = '#fff'; ox.fillText(txt, OW / 2, y) };
@@ -342,7 +342,7 @@
         const blob = new Blob(parts, { type: mime.split(';')[0] }), a = document.createElement('a'), u = URL.createObjectURL(blob);
         a.href = u; a.download = `voxob-shorts-${last.style}.${mime.startsWith('video/mp4') ? 'mp4' : 'webm'}`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
       } finally {
-        if (gG) gG.visible = keep.grid; ren.setPixelRatio(pr); ren.setSize(keep.w / pr, keep.h / pr, false); c3.style.width = keep.sw; c3.style.height = keep.sh; cam.aspect = keep.aspect; cam.updateProjectionMatrix();
+        plainView(false); if (gG) gG.visible = keep.grid; ren.setPixelRatio(pr); ren.setSize(keep.w / pr, keep.h / pr, false); c3.style.width = keep.sw; c3.style.height = keep.sh; cam.aspect = keep.aspect; cam.updateProjectionMatrix();
         cT = keep.cT; cP = keep.cP; cD = keep.cD; cTgt.copy(keep.tgt); goFrame(keep.frame); uCam(); if (typeof onR === 'function') onR();
         busy(false, ''); snd('gen');
       }

@@ -32,13 +32,14 @@ const CURSOR = () => {
 
 const wait = (p, ms) => p.waitForTimeout(ms);
 async function clickEl(p, loc, pause = 900) {
+  await loc.scrollIntoViewIfNeeded(); // the generators sit below the dioramas and Convert
   const b = await loc.boundingBox(); if (!b) throw new Error('not visible: ' + loc);
   await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 14 }); await wait(p, 150);
   await p.mouse.down(); await wait(p, 90); await p.mouse.up(); await wait(p, pause);
 }
 const tab = (p, id) => clickEl(p, p.locator(`.rtabs [data-tab=${id}]`), 500);
 // generator / animation buttons by id: their labels differ per language, so find them through the app's own tables
-const genBtn = (p, id) => p.locator('#rp .gb').filter({ hasText: new RegExp(`${String(GN_LABEL[id]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first();
+const genBtn = (p, id) => p.locator('#rp .gb:not(.wd)').filter({ hasText: new RegExp(`${String(GN_LABEL[id]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first();
 let GN_LABEL = {};
 
 // each scene: what it does, and the part of the 1280×720 window worth showing [x, y, w, h]
@@ -47,7 +48,7 @@ const VIEW_RIGHT = [605, 48, 675, 606];
 const SCENES = {
   // one click builds a whole model
   generate: { crop: VIEW_RIGHT, run: async (p) => {
-    await tab(p, 'make');
+    await tab(p, 'make'); await p.evaluate(() => $('ptGn').scrollIntoView({ block: 'start', behavior: 'smooth' })); await wait(p, 900);
     for (const id of ['castle', 'pagoda', 'city', 'house']) await clickEl(p, genBtn(p, id), 1300);
   } },
   // ✨ Next move adds one fitting step at a time
