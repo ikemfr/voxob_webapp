@@ -5963,6 +5963,8 @@
         for (let x = 0; x < 60; x++) for (let z = 0; z < 60; z++) { const r = Math.hypot(x - c, z - c); if (r > 29.3) continue; const rr = r + (S.fbm(x, z, .13) - .5) * 9, flat = Math.hypot((x - 29.5) / 1.35, z - 20) < 11.5; let h = rr > 23.5 ? 0 : 2 + Math.round(Math.min(5, (23.5 - rr) * .55)); if (flat && h > 3) h = 7;
           S.put(x, 0, z, rr < 26 ? '#d9c48f' : r > 27.5 ? '#2f7d9b' : '#6fb0b5'); if (!h) { S.put(x, 1, z, '#4fb3cf', 150); continue }
           for (let y = 1; y <= h; y++) S.put(x, y, z, y === h ? (h <= 2 ? pick(['#e2cf9b', '#d8c48c']) : pick(GRASS)) : y > h - 2 ? '#8b6a49' : pick(ROCK)) }
+        // the approach climbs by one step at most and is level from side to side, so it can always be walked
+        { const h = []; for (let z = 56; z >= 26; z--) { h[z] = h[z + 1] || 0; for (let x = 27; x <= 32; x++) if (S.top(x, z) > 1) h[z] = Math.max(h[z], S.top(x, z)) } for (let z = 27; z < 57; z++) if (h[z]) h[z] = Math.max(h[z], h[z - 1] - 1); for (let z = 26; z < 57; z++) for (let x = 27; x <= 32; x++) for (let y = S.top(x, z) + 1; y <= h[z]; y++) S.put(x, y, z, pick(ROCK)) }
         for (let z = 26; z < 57; z++) for (let x = 27; x <= 32; x++) { const y = S.top(x, z); if (y > 0) S.put(x, y, z, x === 27 || x === 32 ? '#aaa498' : pick(['#d2ccbe', '#c6bfb0', '#dbd5c8'])) }
         // torii
         const tz = 48, ty = S.top(29, tz) + 1; for (const x of [23, 35]) { S.box(x, ty - 4, tz, x + 1, ty + 9, tz + 1, '#d8432c'); S.box(x - 1, ty - 4, tz - 1, x + 2, ty, tz + 2, '#33333b') } S.box(22, ty + 6, tz, 37, ty + 6, tz + 1, '#d8432c'); S.box(20, ty + 9, tz, 39, ty + 10, tz + 1, '#d8432c'); S.box(19, ty + 11, tz - 1, 40, ty + 11, tz + 2, '#2c2c34'); for (const x of [18, 19, 40, 41]) S.box(x, ty + 12, tz - 1, x, ty + 12, tz + 2, '#2c2c34'); S.box(29, ty + 7, tz, 30, ty + 8, tz + 1, '#e2b44a');
@@ -5974,7 +5976,7 @@
         const lantern = (x, z) => { const y = S.top(x, z); if (y < 2) return; S.put(x, y + 1, z, '#a8a399'); S.put(x, y + 2, z, '#a8a399'); S.lamp(x, y + 3, z, '#ffc55e'); S.put(x, y + 4, z, '#8b867d') }; for (const z of [31, 36, 41, 52]) { lantern(25, z); lantern(34, z) }
         for (const [x, z, r] of [[12, 28, 5.6], [47, 27, 4.6], [11, 16, 4.6], [48, 14, 4.8], [15, 40, 5], [44, 39, 3.4]]) roundTree(S, x + ri(-1, 1), z + ri(-1, 1), r, PINK, '#5b4437'); for (const [x, z] of [[24, 8], [35, 7], [15, 9]]) pine(S, x, z, ri(9, 12));
         for (let i = 0; i < 90; i++) { const x = ri(6, 53), z = ri(6, 53), y = S.top(x, z), q = S.at(x, y, z); if (q && GRASS.includes(q.c)) S.put(x, y, z, pick(PINK)) } for (let i = 0; i < 9; i++) { const a = R() * 7, r = 24 + R() * 3; S.ball(c + Math.cos(a) * r, 1, c + Math.sin(a) * r, 1 + R() * 1.4, () => pick(ROCK)) }
-        return { S, t: 17.75, cam: [.98, 1.14, 1.5, .24], spot: [30, 46.5, 0, .1] };
+        return { S, t: 17.75, cam: [.98, 1.14, 1.5, .24], spot: [30, 45.5, 0, .1] };
       },
       keep() {
         const S = scene(64, 60, 64), c = 31.5, stone = shades(STONE), blue = ['#3f64a8', '#36589a', '#4a70b4'];
@@ -6477,7 +6479,9 @@
 
     // a good place to start: open ground on the side you are looking from, with a view of the model
     function spawn() {
-      const sp = window.VoxoBWorlds && VoxoBWorlds.spot(); if (sp) for (let y = H - 1; y > 0; y--) if (solid(Math.floor(sp[0]), y - 1, Math.floor(sp[1])) && !blocked(sp[0], y, sp[1])) { let roof = 0; for (let k = y; k < H; k++) if (solid(Math.floor(sp[0]), k, Math.floor(sp[1]))) roof = 1; if (roof) continue; P.p.set(sp[0], y, sp[1]); P.yaw = sp[2]; P.pitch = sp[3]; return }
+      // a world may name its best starting point; go on from there until no step blocks the view
+      const sp = window.VoxoBWorlds && VoxoBWorlds.spot(), top = (x, z) => { for (let y = H - 1; y >= 0; y--) if (solid(Math.floor(x), y, Math.floor(z))) return y + 1; return 0 };
+      if (sp) for (let k = 0; k < 9; k++) { const dx = -Math.sin(sp[2]), dz = -Math.cos(sp[2]), x = sp[0] + dx * k, z = sp[1] + dz * k, y = top(x, z); if (!y || blocked(x, y, z) || [1, 2, 3, 4].some(j => top(x + dx * j, z + dz * j) > y)) continue; P.p.set(x, y, z); P.yaw = sp[2]; P.pitch = sp[3]; return }
       const f = new THREE.Vector3(cam.position.x - W / 2, 0, cam.position.z - D / 2).normalize(), mid = new THREE.Vector3(W / 2, 0, D / 2), R = Math.hypot(W, D) / 2, tops = []; let best = null;
       for (let z = 0; z < D; z += Math.max(1, D >> 5)) for (let x = 0; x < W; x += Math.max(1, W >> 5)) for (let y = 0, run = 0; y <= H; y++) { if (y < H && solid(x, y, z)) { run = 0; continue } if (++run < 3) continue; const g = y - 2; if (!solid(x, g - 1, z) || (g === 0 && !solid(x, 0, z) && occ.length)) { if (g !== 0) continue } tops.push([x + .5, g, z + .5]); break }
       const hs = tops.filter(q => q[1] > 0).map(q => q[1]).sort((a, b) => a - b), med = hs.length ? hs[hs.length >> 1] : 0;
@@ -6517,7 +6521,7 @@
     const bomb = () => { const d = dirOf(); VoxoBBlast.throwBomb(eye().addScaledVector(d, .8), d) };
 
     function tick(now) {
-      if (!P.on) return; requestAnimationFrame(tick); const dt = Math.min(.05, (now - lt) / 1000 || .016); lt = now; P.intro += dt; if (!from) { for (let a = dt; a > 0; a -= .0167) step(Math.min(a, .0167)) } place();
+      if (!P.on) return; requestAnimationFrame(tick); const dt = Math.max(0, Math.min(.05, (now - lt) / 1000)) /* the first frame may carry a time from before the start */; lt = now; P.intro += dt; if (!from) { for (let a = dt; a > 0; a -= .0167) step(Math.min(a, .0167)) } place();
       const h = P.hit = coarse.matches ? null : target(); box.visible = !!h; if (h) box.position.set(h.ex.x + .5, h.ex.y + .5, h.ex.z + .5); if ((act.dig || act.put) && now - act.t > 170) { act.t = now; act.dig ? dig(h) : put(h) } ren.render(scn, cam);
     }
 
