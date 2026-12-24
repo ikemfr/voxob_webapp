@@ -1,5 +1,6 @@
-// Pictures for the buttons, made by the app itself: every generator (media/gen.webp, transparent) and every diorama (media/wd.webp).
-// usage: node site/thumbs.mjs [gen] [wd]   (from the repo root)
+// Pictures for the buttons, made by the app itself: every generator (media/gen.webp, transparent), every diorama (media/wd.webp),
+// the famous places of the map (media/at.webp) and the way into the map (media/atlas.webp).
+// usage: node site/thumbs.mjs [gen] [wd] [at]   (from the repo root)
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { open, browser } from '../tests/lib.mjs';
 const want = process.argv.slice(2), on = (k) => !want.length || want.includes(k), tmp = fs.mkdtempSync('/tmp/thumbs-');
 const CELL = 128, COLS = 8;
@@ -26,4 +27,21 @@ async function worlds() {
     for (let i = 0; i < list.length; i++) { let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }; const r = VoxoBWorlds.world(list[i], true); g3d = false; rebGrid(); LIGHT.q = 2; ren.setPixelRatio(1); ren.setSize(w * 3, h * 3, false); cam.aspect = w / h; cam.updateProjectionMatrix(); VoxoBWorlds.frameWorld(r.cam); LIGHT.t = r.t; applyLight(); cD *= .74; uCam(); if (gG) gG.visible = false; shDirty = true; ren.render(scn, cam); o.drawImage(c3, i * w, 0, w, h); await new Promise((r) => setTimeout(r)) } return out.toDataURL('image/png') }, { list, w, h });
   fs.writeFileSync(`${tmp}/wd.png`, Buffer.from(url.split(',')[1], 'base64')); execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=80,method=6)', `${tmp}/wd.png`, 'media/wd.webp']); await ctx.close(); console.log('wd', fs.statSync('media/wd.webp').size);
 }
-await Promise.all([on('gen') && gens(), on('wd') && worlds()]); await browser.close(); fs.rmSync(tmp, { recursive: true }); process.exit(0);
+async function places() {
+  const all = await (async () => { const { p, ctx } = await open('en', { width: 500, height: 400 }), r = await p.evaluate(() => VoxoBAtlas.ids); await ctx.close(); return r })(), COL = 6, w = 260, h = 180, got = {}, list = ['atlas', ...all];
+  // photographed off the page itself, so that the light and the glow are the real ones
+  const run = async () => {
+    const { p, ctx } = await open('en', { width: 1080, height: 495 }); await p.addStyleTag({ content: 'body *{visibility:hidden!important} #tc{visibility:visible!important}' });
+    while (list.length) {
+      const id = list.shift(), hero = id === 'atlas'; await p.setViewportSize(hero ? { width: 1080, height: 495 } : { width: 624, height: 432 });
+      await p.evaluate(async ({ id, hero }) => { document.body.classList.add('full'); dispatchEvent(new Event('resize')); const k = hero ? 'tokyo' : id, P = VoxoBAtlas.places[k][4] || {}; let cut = null; if (P.a) cut = (await VoxoBAtlasCore.load('names.json', 'json')).a.find((r) => r[1] === P.a)[10]; const r = await VoxoBAtlas.build(VoxoBAtlas.frameOf(k), { n: hero ? 192 : 128, st: P.st || 'nat', cut }); VoxoBWorlds.put(r, true); g3d = false; rebGrid(); LIGHT.q = 2; VoxoBWorlds.frameWorld(r.cam); cD *= hero ? .5 : id === 'skytree' ? .74 : P.w || P.a ? .56 : .6; if (hero) { cP = 1.1; cT = Math.PI / 2 - .75; cTgt.set(W * .47, 12, D * .52) } uCam(); shDirty = true; needR = true }, { id, hero });
+      await p.waitForTimeout(1600); await p.screenshot({ path: `${tmp}/at-${id}.png` }); got[id] = 1;
+    } await ctx.close();
+  };
+  await Promise.all([run(), run(), run()]);
+  execFileSync('python3', ['-c', `import sys;from PIL import Image
+d,c,w,h=sys.argv[1],int(sys.argv[2]),${w},${h};ids=sys.argv[3:];im=Image.new('RGB',(c*w,-(-len(ids)//c)*h))
+for i,n in enumerate(ids): im.paste(Image.open(f'{d}/at-{n}.png').convert('RGB').resize((w,h),3),(i%c*w,i//c*h))
+im.save('media/at.webp',quality=80,method=6);Image.open(f'{d}/at-atlas.png').convert('RGB').resize((720,330),3).save('media/atlas.webp',quality=80,method=6)`, tmp, String(COL), ...all]); console.log('at', fs.statSync('media/at.webp').size, fs.statSync('media/atlas.webp').size);
+}
+await Promise.all([on('gen') && gens(), on('wd') && worlds(), on('at') && places()]); await browser.close(); fs.rmSync(tmp, { recursive: true }); process.exit(0);

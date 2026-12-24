@@ -1483,6 +1483,37 @@
     @media (max-width: 385px) { body.ui2 #hd { gap: 4px } body.ui2 #hd .hb { min-width: 34px; padding: 0 5px } body.ui2 #hd .grp { padding: 3px } body.ui2 #hd .grp:has(> h1) { display: none } #dock button { width: 58px } body.ui2 #tL { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
     @media (prefers-reduced-motion: reduce) { body.ui2 *, body.ui2 *::after { transition-duration: .01s !important } .mo9 i, .mo9 { animation: none !important } }
 /*</site:ui.css>*/
+/*<site:atlas.css>*/
+    /* ===== the map: pick a real place, get it in voxels ===== */
+    #atM { position: fixed; inset: 0; z-index: 2600; display: none; background: #7fc4d8; color: var(--tx); font-family: inherit } #atM.on { display: block; animation: atIn .28s ease both } @keyframes atIn { from { opacity: 0; transform: scale(1.02) } }
+    #atM canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none } #atM canvas:active { cursor: grabbing } #atM canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--ac) }
+    #atM [hidden] { display: none !important } #atM button { font-family: inherit; cursor: pointer; color: inherit; border: 0 } #atM button:focus-visible, #atM input:focus-visible, #atM summary:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px }
+    #atM .atcard, #atM .atq, #atM .atx, #atM .atzoom, #atM #atR { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); border: 1px solid var(--line); box-shadow: var(--sh) }
+    #atM .attop { position: absolute; left: 14px; top: 14px; right: 382px; display: flex; gap: 10px; justify-content: space-between; pointer-events: none } #atM .attop > * { pointer-events: auto }
+    #atM .atq { position: relative; display: flex; align-items: center; gap: 8px; width: min(380px, 100%); height: 46px; padding: 0 14px; border-radius: 23px } #atM .atq .ic svg { width: 19px; height: 19px; display: block; opacity: .8 } #atM #atQ { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: 700 14px/1 inherit; font-family: inherit } #atM #atQ::placeholder { color: var(--t2); opacity: 1 } #atM #atQ::-webkit-search-cancel-button { opacity: .5 } #atM .atq:focus-within { outline: 3px solid var(--ac); outline-offset: 1px } #atM #atQ:focus-visible { outline: 0 }
+    #atM #atR { display: none; position: absolute; left: 0; right: 0; top: 54px; border-radius: 18px; padding: 6px; max-height: 60vh; overflow: auto; background: var(--b2) } #atM #atR.on { display: block } #atM #atR button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 12px; background: none; font-size: 13.5px; font-weight: 700; text-align: left } #atM #atR button:hover, #atM #atR button.on { background: var(--fill2) } #atM #atR small { font-size: 11px; color: var(--t2); font-weight: 600; white-space: nowrap } #atM #atR p { margin: 10px 12px; font-size: 12.5px; color: var(--t2) }
+    #atM .atx { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none } #atM .atx svg, #atM .atzoom svg { width: 20px; height: 20px; display: block }
+    #atM .atzoom { position: absolute; left: 14px; bottom: 18px; border-radius: 16px; overflow: hidden; display: grid } #atM .atzoom button { width: 44px; height: 44px; display: grid; place-items: center; background: none } #atM .atzoom button:hover { background: var(--fill2) }
+    #atM .atcard { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 354px; box-sizing: border-box; padding: 14px; border-radius: 24px; display: flex; flex-direction: column; gap: 11px; overflow: hidden }
+    .atps, .atqk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px } #atM .atps { flex: 1; min-height: 120px; overflow-y: auto; align-content: start; margin: -4px; padding: 4px; scrollbar-width: thin }
+    .atp { position: relative; height: 84px; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--fill2); color: #fff; font: 800 12px/1.2 inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: flex-end; transition: transform .12s } .atp:active { transform: scale(.97) } .atp .gi { position: absolute; inset: 0; background: url(media/at.webp) calc(var(--x) * 20%) calc(var(--y) * 50%) / 600% 300%; transition: transform .35s } .atp:hover .gi { transform: scale(1.07) } .atp .wn { position: relative; width: 100%; padding: 20px 10px 7px; background: linear-gradient(transparent, rgba(0, 0, 0, .66)); text-shadow: 0 1px 3px rgba(0, 0, 0, .5) } .atp.on { box-shadow: 0 0 0 3px var(--ac) } .atp.busy .gi { animation: atBusy 1s ease-in-out infinite alternate } @keyframes atBusy { to { opacity: .3 } }
+    #atM .atst, #atM .atseg { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: var(--fill) } #atM .atst button, #atM .atseg button { flex: 1; min-height: 38px; padding: 0 4px; border-radius: 10px; background: none; font-size: 12px; font-weight: 700; display: grid; place-items: center; line-height: 1.15 } #atM .atst button.on, #atM .atseg button.on { background: var(--onb); color: var(--ont) } #atM .atseg svg { width: 20px; height: 20px }
+    #atM .atbl { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 13px; border-radius: 12px; background: var(--fill2); font-size: 12.5px; font-weight: 800; text-align: left } #atM .atbl svg { width: 18px; height: 18px; flex: none } #atM .atbl.yes { background: color-mix(in srgb, var(--ac) 22%, transparent); cursor: default; opacity: 1; color: inherit }
+    #atM .atcut { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; min-height: 34px }
+    #atM .atmore { border-top: 1px solid var(--line); padding-top: 6px } #atM .atmore summary { min-height: 34px; display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--t2); border-radius: 8px } #atM .atmore summary::-webkit-details-marker { display: none } #atM .atmore summary::after { content: ''; width: 7px; height: 7px; margin: 0 6px 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) } #atM .atmore[open] summary::after { transform: translateY(4px) rotate(-135deg) } #atM .atrow { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 8px; min-height: 48px; font-size: 12px; font-weight: 700 } #atM .atrow b { min-width: 38px; text-align: right; font-size: 13px }
+    #atM .atgo { position: relative; overflow: hidden; min-height: 54px; border-radius: 17px; background: var(--ac); color: var(--act); font-size: 16px; font-weight: 800; flex: none; transition: transform .12s, filter .15s } #atM .atgo:hover { filter: brightness(1.06) } #atM .atgo:active { transform: scale(.98) } #atM .atgo.busy { display: flex; justify-content: space-between; align-items: center; padding: 0 18px; font-size: 13.5px; background: linear-gradient(90deg, var(--ac) calc(var(--p, 0) * 100%), color-mix(in srgb, var(--ac) 55%, #fff) 0) } #atM .atgo.busy small { font-size: 12px; font-weight: 800; text-decoration: underline }
+    #atM .atnote { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--t2) }
+    /* the way in, on the Make tab */
+    body.ui2 .atopen { position: relative; display: flex; align-items: flex-end; width: 100%; height: 118px; padding: 0; overflow: hidden; border: 0; border-radius: 16px; cursor: pointer; color: #fff; text-align: left; font-family: inherit; background: var(--fill2) } .atopen .gi { position: absolute; inset: 0; background: url(media/atlas.webp) 50% 40% / cover; transition: transform .4s } .atopen:hover .gi { transform: scale(1.05) } .atopen .tx { position: relative; width: 100%; padding: 30px 13px 11px; background: linear-gradient(transparent, rgba(8, 10, 18, .8)) } .atopen b { display: block; font-size: 15px; font-weight: 800 } .atopen small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.45; opacity: .92 } .atqk { margin-top: 7px; display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: -4px; padding: 4px } .atqk .atp { flex: 0 0 104px; height: 76px; scroll-snap-align: start; font-size: 11px } .atqk .atp .wn { padding: 16px 8px 6px }
+    /* whose data the model on the canvas is made from */
+    #crd { position: absolute; z-index: 5; left: calc(var(--fl, 0px) + 18px); bottom: 46px; max-width: 300px; padding: 0; border: 0; background: none; color: #fff; font: 600 10px/1.45 inherit; font-family: inherit; text-align: left; text-shadow: 0 0 4px rgba(0, 0, 0, .85), 0 1px 2px rgba(0, 0, 0, .8); cursor: pointer; opacity: .9 } #crd[hidden] { display: none }
+    @media (max-width: 900px) {
+      #atM .attop { right: 10px; left: 10px; top: calc(10px + env(safe-area-inset-top)); gap: 8px } #atM .atq { width: auto; flex: 1 } #atM #atQ { font-size: 16px } #atM .atzoom { display: none }
+      #atM .atcard { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-height: 62vh; padding: 12px; gap: 9px; border-radius: 22px } #atM .atps { display: flex; flex: none; min-height: 0; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none } #atM .atps .atp { flex: 0 0 112px; height: 74px; scroll-snap-align: start; font-size: 11px } #atM .atst button { min-height: 42px } #atM .atnote { font-size: 10px }
+      #crd { left: 14px; bottom: auto; top: 108px; max-width: 64vw }
+    }
+    @media (prefers-reduced-motion: reduce) { #atM.on, .atp.busy .gi { animation: none } }
+/*</site:atlas.css>*/
 /*<site:convert.css>*/
     /* ===== VoxoB Convert panel ===== */
     .cvp .cvsrc, .cvp .cvgo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px }
@@ -1849,6 +1880,7 @@
   const LANG_NAMES = { en: 'English', ja: '日本語', es: 'Español', pt: 'Português', zh: '中文' };
   const I18N = {
     es: {
+        AT: { cat: '🗺 Lugares reales', open: 'Abrir el mapa', openS: 'Cualquier punto de la Tierra, y edificios reales en 446 municipios de Japón', title: 'Elige un lugar', find: 'País, ciudad, montaña…', none: 'Sin resultados', make: 'Hacerlo en vóxeles', stop: 'Parar', st: { nat: 'Natural', night: 'Noche', band: 'Alturas', white: 'Maqueta' }, size: 'Bloques', shape: 'Forma', ex: 'Altura', cut: 'Recortar la silueta de {0}', more: 'Tamaño y altura', km: '{0} × {1}', cell: '1 bloque = {0}', bld: 'Edificios: {0}', zoom: 'Acercar hasta ver los edificios', load: 'Cargando {0}%', net: 'No se pudieron cargar los datos del mapa. Revisa la conexión e inténtalo de nuevo.', priv: 'El mapa se carga de AWS y PLATEAU mientras esta ventana está abierta. Tus modelos nunca se envían.', made: '{0}: listo', in: 'Acercar', out: 'Alejar', close: 'Cerrar', here: 'Este lugar', map: 'Mapa. Arrastra para mover, rueda o pellizco para acercar; también flechas y + −.', kind: { c: 'País', s: 'Región', p: 'Ciudad', b: 'Edificios' } },
       WD: { cat: '🌍 Mundos', hint: 'Una escena entera de un toque, distinta cada vez. Ctrl+Z recupera tu modelo.', n: { shrine: 'Isla del santuario', keep: 'Castillo en la colina', neon: 'Ciudad de neón', volcano: 'Volcán', cabin: 'Cabaña nevada', skyisle: 'Isla flotante' } },
       PH: { on: 'Foto', tip: 'Modo foto (P): luz real a través del modelo.\nArrastra para mirar, toca algo para enfocarlo.', time: 'Hora', exp: 'Exposición', dof: 'Desenfoque', floor: 'Reflejo del suelo', gloss: 'Brillo', lamp: 'Lámparas', save: 'Guardar foto', size: 'Tamaño', s0: 'Como en pantalla', busy: (p) => `Revelando… ${p}%`, stop: 'Parar', close: 'Cerrar modo foto', no: 'Este navegador no puede usar el modo foto (necesita WebGL 2).', focus: 'Toca el modelo para enfocar', done: 'Foto guardada', rays: (n) => `${n} rayos por píxel`, look: 'Estilo', looks: ['Natural', 'Película', 'Maqueta', 'Mono', 'Sueño'] },
       BL: { hint: 'Toca para volarlo · mantén para una explosión mayor · arrastra para mirar', back: 'Rebobinar', close: 'Salir del modo explosión', broke: 'Rotos', no: 'Nada que rebobinar' },
@@ -1951,6 +1983,7 @@
       UI: { make: 'Crear', color: 'Color', anim: 'Movimiento', edit: 'Editar', file: 'Archivo', tools: 'Herramientas', menu: 'Ajustes', close: 'Cerrar', view: 'Vista' },
     },
     pt: {
+        AT: { cat: '🗺 Lugares reais', open: 'Abrir o mapa', openS: 'Qualquer ponto da Terra, e prédios reais em 446 municípios do Japão', title: 'Escolha um lugar', find: 'País, cidade, montanha…', none: 'Nada encontrado', make: 'Fazer em voxels', stop: 'Parar', st: { nat: 'Natural', night: 'Noite', band: 'Alturas', white: 'Maquete' }, size: 'Blocos', shape: 'Forma', ex: 'Altura', cut: 'Recortar a silhueta de {0}', more: 'Tamanho e altura', km: '{0} × {1}', cell: '1 bloco = {0}', bld: 'Prédios: {0}', zoom: 'Aproximar até ver os prédios', load: 'Carregando {0}%', net: 'Não foi possível carregar os dados do mapa. Verifique a conexão e tente de novo.', priv: 'O mapa vem da AWS e do PLATEAU enquanto esta janela está aberta. Seus modelos nunca são enviados.', made: '{0}: pronto', in: 'Aproximar', out: 'Afastar', close: 'Fechar', here: 'Este lugar', map: 'Mapa. Arraste para mover, role ou use a pinça para aproximar; setas e + − também funcionam.', kind: { c: 'País', s: 'Região', p: 'Cidade', b: 'Prédios' } },
       WD: { cat: '🌍 Mundos', hint: 'Uma cena inteira com um toque, diferente a cada vez. Ctrl+Z traz seu modelo de volta.', n: { shrine: 'Ilha do santuário', keep: 'Castelo na colina', neon: 'Cidade neon', volcano: 'Vulcão', cabin: 'Cabana na neve', skyisle: 'Ilha flutuante' } },
       PH: { on: 'Foto', tip: 'Modo foto (P): luz real pelo modelo.\nArraste para olhar, toque em algo para focar.', time: 'Hora', exp: 'Exposição', dof: 'Desfoque', floor: 'Reflexo do chão', gloss: 'Brilho', lamp: 'Luzes', save: 'Salvar foto', size: 'Tamanho', s0: 'Como na tela', busy: (p) => `Revelando… ${p}%`, stop: 'Parar', close: 'Fechar o modo foto', no: 'Este navegador não roda o modo foto (precisa de WebGL 2).', focus: 'Toque no modelo para focar', done: 'Foto salva', rays: (n) => `${n} raios por pixel`, look: 'Estilo', looks: ['Natural', 'Filme', 'Maquete', 'Mono', 'Sonho'] },
       BL: { hint: 'Toque para explodir · segure para uma explosão maior · arraste para olhar', back: 'Rebobinar', close: 'Sair do modo explosão', broke: 'Quebrados', no: 'Nada para rebobinar' },
@@ -2053,6 +2086,7 @@
       UI: { make: 'Criar', color: 'Cor', anim: 'Movimento', edit: 'Editar', file: 'Arquivo', tools: 'Ferramentas', menu: 'Ajustes', close: 'Fechar', view: 'Visualizar' },
     },
     zh: {
+        AT: { cat: '🗺 真实地图', open: '打开地图', openS: '地球上任何地方，日本446个市区带真实建筑', title: '选择地点', find: '搜索国家、城市、区', none: '没有找到', make: '变成体素', stop: '停止', st: { nat: '自然', night: '夜景', band: '分层', white: '白模' }, size: '精细度', shape: '形状', ex: '高度', cut: '按{0}的轮廓裁切', more: '精细度、形状、高度', km: '{0} × {1}', cell: '1块 = {0}', bld: '有建筑：{0}', zoom: '放大到能看见建筑', load: '加载中 {0}%', net: '无法加载地图数据，请检查网络后重试。', priv: '只有打开此窗口时才会从 AWS 和 PLATEAU 加载地图。您的作品不会被发送。', made: '{0}完成了', in: '放大', out: '缩小', close: '关闭', here: '这个地方', map: '地图。拖动移动，滚轮或双指缩放，也可用方向键和 + −。', kind: { c: '国家', s: '地区', p: '城市', b: '有建筑' } },
       WD: { cat: '🌍 场景', hint: '一键生成完整场景，每次都不同。按 Ctrl+Z 可恢复原来的作品。', n: { shrine: '神社之岛', keep: '山丘城堡', neon: '霓虹城市', volcano: '火山岛', cabin: '雪山小屋', skyisle: '天空之岛' } },
       PH: { on: '照片', tip: '照片模式（P）：真实光线穿过你的作品。\n拖动环视，点按对焦。', time: '时间', exp: '亮度', dof: '虚化', floor: '地面倒影', gloss: '光泽', lamp: '灯光', save: '保存照片', size: '尺寸', s0: '与画面相同', busy: (p) => `显影中… ${p}%`, stop: '停止', close: '关闭照片模式', no: '此浏览器无法使用照片模式（需要 WebGL 2）。', focus: '点按作品对焦', done: '照片已保存', rays: (n) => `每像素 ${n} 条光线`, look: '风格', looks: ['自然', '胶片', '微缩', '黑白', '梦幻'] },
       BL: { hint: '点按爆破 · 长按大爆炸 · 拖动环视', back: '倒带', close: '关闭爆破模式', broke: '已破坏', no: '没有可倒带的内容' },
@@ -2444,7 +2478,7 @@
     }
     function clearAll() {
       if (!frames.some(f => Object.keys(f.v).length)) { snd('click'); return }
-      const before = takeSnap(); if (playing) togPlay(); frames.forEach(f => f.v = {}); rebMesh(); d2D(); uCnt(); pUSnap(before); snd('clear');
+      const before = takeSnap(); if (playing) togPlay(); frames.forEach(f => { f.v = {}; delete f.cr }); rebMesh(); d2D(); uCnt(); pUSnap(before); snd('clear');
       if (window.vxToast) vxToast(T('cleared'), T('clearedS')); if (typeof autoSave === 'function') setTimeout(autoSave, 60);
     }
     function pU(a) { if (!a || !a.length) return; undoSt.push({ t: 'b', a, f: curFrame }); if (undoSt.length > 150) undoSt.shift(); redoSt = []; checkMem() }
@@ -4037,9 +4071,9 @@
     function packFrames(fr) {
       return fr.map(f => { const ks = Object.keys(f.v), n = ks.length, xyz = new Uint16Array(n * 3), ci = new Uint32Array(n), al = new Uint8Array(n), pal = [], pi = new Map();
         ks.forEach((k, i) => { const [x, y, z] = pv_(k), d = f.v[k]; xyz[i * 3] = x; xyz[i * 3 + 1] = y; xyz[i * 3 + 2] = z; let c = pi.get(d.c); if (c === undefined) { c = pal.length; pal.push(d.c); pi.set(d.c, c) } ci[i] = c; al[i] = d.a === undefined ? 255 : d.a });
-        return { ws: f.ws, cam: f.cam, xyz, ci, al, pal } });
+        return { ws: f.ws, cam: f.cam, cr: f.cr, xyz, ci, al, pal } });
     }
-    function unpackFrames(pf) { return pf.map(f => { const v = {}; for (let i = 0; i < f.ci.length; i++) v[vk(f.xyz[i * 3], f.xyz[i * 3 + 1], f.xyz[i * 3 + 2])] = { c: f.pal[f.ci[i]], a: f.al[i] }; return { v, ws: f.ws, cam: f.cam } }) }
+    function unpackFrames(pf) { return pf.map(f => { const v = {}; for (let i = 0; i < f.ci.length; i++) v[vk(f.xyz[i * 3], f.xyz[i * 3 + 1], f.xyz[i * 3 + 2])] = { c: f.pal[f.ci[i]], a: f.al[i] }; return { v, ws: f.ws, cam: f.cam, cr: f.cr } }) }
     function totalVox() { return frames.reduce((n, f) => n + Object.keys(f.v).length, 0) }
     function autoSave() {
       const big = totalVox() > BIGSAVE;
@@ -4194,6 +4228,11 @@
     function dlF(n, c, m = 'text/plain') { const b = new Blob([c], { type: m }), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(u), 10000) }   // revoking at once can cancel the download
     // Export functions (OBJ, STL, GLB, JSON, PNG, Video) - same compact implementations as v8
     // ===== EXPORT: only the outer faces (a face touching another voxel is left out), wound outward =====
+    // who made the data a model was built from (real places, see site/atlasmap.js): it stays with the frames and goes into every exported file
+    function creditOf() { const f = frames.find(f => f.cr && f.cr.full); return f ? { full: String(f.cr.full).slice(0, 2000), short: String(f.cr.short || '').slice(0, 200), en: String(f.cr.en || '').slice(0, 200), must: !!f.cr.must } : null }
+    // pictures carry it too where the licence asks for it
+    function stampCr(cv) { const c = creditOf(); if (!c || !c.must) return cv; const x = cv.getContext('2d'), s = Math.max(10, Math.round(Math.min(cv.width, cv.height) * .017)); x.save(); x.font = `600 ${s}px ${getComputedStyle(document.body).fontFamily}`; x.textAlign = 'right'; x.lineJoin = 'round'; x.lineWidth = s * .28; x.strokeStyle = 'rgba(0,0,0,.45)'; x.fillStyle = 'rgba(255,255,255,.92)'; x.strokeText(c.short, cv.width - s, cv.height - s); x.fillText(c.short, cv.width - s, cv.height - s); x.restore(); return cv }
+    async function stampBlob(b) { const c = creditOf(); if (!b || !c || !c.must) return b; const im = await createImageBitmap(b), cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; cv.getContext('2d').drawImage(im, 0, 0); return new Promise(r => stampCr(cv).toBlob(r, 'image/png')) }
     // returns { n: face count, f: Int32Array [x, y, z, face index] per face, c: colour per face }
     function outerFaces() {
       const v = V(), keys = Object.keys(v), f = [], c = [];
@@ -4206,7 +4245,7 @@
     function xOBJ() {
       const fn = exFn(), F = outerFaces(), mats = new Map(), byMat = new Map();
       for (let i = 0; i < F.n; i++) { const col = F.c[i]; if (!mats.has(col)) { mats.set(col, 'm' + mats.size); byMat.set(col, []) } byMat.get(col).push(i) }
-      const out = ['# VoxoB\nmtllib ' + fn + '.mtl\n', FACES.map(([dx, dy, dz]) => `vn ${dx} ${dy} ${dz}\n`).join('')]; let vi = 1;
+      const cr = creditOf(), out = ['# VoxoB\n' + (cr ? '# ' + cr.full + '\n' : '') + 'mtllib ' + fn + '.mtl\n', FACES.map(([dx, dy, dz]) => `vn ${dx} ${dy} ${dz}\n`).join('')]; let vi = 1;
       for (const [col, list] of byMat) {
         out.push(`usemtl ${mats.get(col)}\n`); const part = [];
         for (const i of list) { const x = F.f[i * 4], y = F.f[i * 4 + 1], z = F.f[i * 4 + 2], fi = F.f[i * 4 + 3], cs = FACES[fi][3]; for (const [a, b, c] of cs) part.push(`v ${x + a} ${y + b} ${z + c}\n`); part.push(`f ${vi}//${fi + 1} ${vi + 1}//${fi + 1} ${vi + 2}//${fi + 1} ${vi + 3}//${fi + 1}\n`); vi += 4 }
@@ -4218,7 +4257,7 @@
     // binary STL: 50 bytes a triangle, about a fifth of the text format
     function xSTL() {
       const F = outerFaces(), buf = new ArrayBuffer(84 + F.n * 2 * 50), dv = new DataView(buf);
-      new Uint8Array(buf).set(new TextEncoder().encode('VoxoB binary STL'), 0); dv.setUint32(80, F.n * 2, true);
+      new Uint8Array(buf).set(new TextEncoder().encode('VoxoB binary STL' + (creditOf() ? '. ' + creditOf().en : '')).slice(0, 80), 0); dv.setUint32(80, F.n * 2, true);
       let o = 84;
       for (let i = 0; i < F.n; i++) {
         const x = F.f[i * 4], y = F.f[i * 4 + 1], z = F.f[i * 4 + 2], [dx, dy, dz, cs] = FACES[F.f[i * 4 + 3]];
@@ -4238,17 +4277,17 @@
       if (!F.n) { mn.fill(0); mx.fill(0) }
       const parts = [pa, na, ca, ia], views = []; let off = 0; parts.forEach(a => { views.push({ buffer: 0, byteOffset: off, byteLength: a.byteLength }); off += a.byteLength });
       views[3].target = 34963; views.slice(0, 3).forEach(v => v.target = 34962);
-      const g = { asset: { version: '2.0', generator: 'VoxoB' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2 }, indices: 3, mode: 4, material: 0 }] }], materials: [{ pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 1 } }],
+      const g = { asset: { version: '2.0', generator: 'VoxoB', ...(creditOf() ? { copyright: creditOf().full } : {}) }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2 }, indices: 3, mode: 4, material: 0 }] }], materials: [{ pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 1 } }],
         accessors: [{ bufferView: 0, componentType: 5126, count: nv, type: 'VEC3', max: mx, min: mn }, { bufferView: 1, componentType: 5126, count: nv, type: 'VEC3' }, { bufferView: 2, componentType: 5126, count: nv, type: 'VEC3' }, { bufferView: 3, componentType: 5125, count: ia.length, type: 'SCALAR' }],
         bufferViews: views, buffers: [{ byteLength: off }] };
-      const jb = new TextEncoder().encode((() => { const js = JSON.stringify(g); return js + ' '.repeat((4 - js.length % 4) % 4) })());
+      let jb = new TextEncoder().encode(JSON.stringify(g)); if (jb.length % 4) { const p = new Uint8Array(jb.length + 4 - jb.length % 4).fill(32); p.set(jb); jb = p }
       const tl = 12 + 8 + jb.length + 8 + off, glb = new ArrayBuffer(tl), dv = new DataView(glb), u8 = new Uint8Array(glb);
       dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, tl, true); dv.setUint32(12, jb.length, true); dv.setUint32(16, 0x4E4F534A, true); u8.set(jb, 20);
       const bo = 20 + jb.length; dv.setUint32(bo, off, true); dv.setUint32(bo + 4, 0x004E4942, true); let p = bo + 8; parts.forEach(a => { u8.set(new Uint8Array(a.buffer, a.byteOffset, a.byteLength), p); p += a.byteLength });
       dlF(exFn() + '.glb', glb, 'model/gltf-binary'); hideExp();
     }
     function xJSON() { dlF(exFn() + '.json', JSON.stringify({ W, H, D, frames, ...lightMeta() }), 'application/json'); hideExp() }
-    function xPNG() { const a = document.createElement('a'); a.download = exFn() + '.png'; a.href = VoxoBView.whole(() => { ren.render(scn, cam); return c3.toDataURL('image/png') }); a.click(); hideExp() }
+    function xPNG() { const a = document.createElement('a'); a.download = exFn() + '.png'; a.href = VoxoBView.whole(() => { ren.render(scn, cam); if (!creditOf()) return c3.toDataURL('image/png'); const k = document.createElement('canvas'); k.width = c3.width; k.height = c3.height; k.getContext('2d').drawImage(c3, 0, 0); return stampCr(k).toDataURL('image/png') }); a.click(); hideExp() }
     async function xVid(fmt) {
       hideExp(); 
       const playable = frames.filter(f => !f.ws); 
@@ -4282,7 +4321,7 @@
         // Save the rendered frame to an offscreen canvas
         const tempCv = document.createElement('canvas');
         tempCv.width = w; tempCv.height = h;
-        tempCv.getContext('2d').drawImage(c3, 0, 0);
+        tempCv.getContext('2d').drawImage(c3, 0, 0); stampCr(tempCv);
         preRendered.push(tempCv);
 
         // Update progress bar (0% to 50%)
@@ -4666,6 +4705,11 @@
           Copyright © 2010-2023 three.js authors<br>
           Released under the <a href="https://github.com/mrdoob/three.js/blob/master/LICENSE" target="_blank"
             style="color: var(--ac); text-decoration: none;">MIT License</a>.
+        </p>
+        <p id="abtMap" style="font-size: 10px; color: var(--t2); line-height: 1.5; margin-top: 8px;">
+          <b>Maps</b>: Natural Earth (public domain) ・ Terrain Tiles by Mapzen on AWS: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, © Kartverket (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), © Commonwealth of Australia (Geoscience Australia) 2017 (CC BY 4.0)<br>
+          <b>Buildings in Japan</b>: 出典：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 PLATEAUウェブサイト</a>を加工して作成 (CC BY 4.0, converted to voxels) ・ Draco decoder by Google (Apache 2.0)<br>
+          <span id="abtNow"></span>
         </p>
       </div>
     </div>
@@ -6107,9 +6151,11 @@
     };
 
     let spot = null;   // where walking starts, as long as this world is the model on the canvas
-    function world(id, quiet) {
-      const before = quiet ? null : takeSnap(), r = WORLDS[id](), S = r.S; if (playing) togPlay();
-      W = S.w; H = S.h; D = S.d; frames = [{ v: S.v, ws: false, cam: null }]; curFrame = 0; $('sW').value = W; $('sH').value = H; $('sD').value = D; $('scXx').value = $('scPx').value = W / 2; $('scYy').value = $('scPy').value = H / 2; $('scZz').value = $('scPz').value = D / 2; sIdx = 0;
+    const world = (id, quiet) => put(WORLDS[id](), quiet);
+    // r: { S: { w, h, d, v, glow }, t: the hour, cam, spot, credit } becomes the project
+    function put(r, quiet) {
+      const before = quiet ? null : takeSnap(), S = r.S; if (playing) togPlay();
+      W = S.w; H = S.h; D = S.d; frames = [{ v: S.v, ws: false, cam: null }]; if (r.credit) frames[0].cr = r.credit; curFrame = 0; $('sW').value = W; $('sH').value = H; $('sD').value = D; $('scXx').value = $('scPx').value = W / 2; $('scYy').value = $('scPy').value = H / 2; $('scZz').value = $('scPz').value = D / 2; sIdx = 0;
       GLOW.clear(); S.glow.forEach(c => GLOW.add(c)); LIGHT.env = 'sky'; LIGHT.t = r.t; applyLight(); if (window.onLight) onLight();
       spot = r.spot ? { v: S.v, at: r.spot } : null; rebMesh(); rebGrid(); uSL(); rs2(); d2D(); uCnt(); uFUI(); frameWorld(r.cam); if (before) { pUSnap(before); snd('gen'); setTimeout(autoSave, 80) }
       return r;
@@ -6121,9 +6167,178 @@
     const ps = document.createElement('div'); ps.className = 'ps'; ps.innerHTML = '<div class="pt" id="ptWd"></div><div class="wdg" id="wdG"></div>'; $('ptGn').closest('.ps').before(ps);
     function relabel() { $('ptWd').textContent = t().cat; const box = $('wdG'); box.innerHTML = ''; Object.keys(WORLDS).forEach(id => { const b = document.createElement('button'); b.className = 'gb wd'; b.dataset.world = id; b.dataset.tip = t().hint; b.innerHTML = `<span class="gi" style="--x:${Object.keys(WORLDS).indexOf(id)}"></span><span class="wn">${t().n[id]}</span>`; b.onclick = () => { world(id); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') }; box.appendChild(b) }) }
     const _sl = setLang; setLang = function (l) { _sl(l); relabel() }; relabel();
-    window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, frameWorld, spot: () => spot && spot.v === V() ? spot.at : null };
+    window.VoxoBWorlds = { ids: Object.keys(WORLDS), build: (id) => WORLDS[id](), world, put, frameWorld, spot: () => spot && spot.v === V() ? spot.at : null };
   })();
 /*</site:worlds.js>*/
+/*<site:atlas.js>*/
+  // ===== VoxoB Atlas: real places as voxel models =====
+  // Heights: Terrain Tiles on AWS, only where every source of a tile is public domain (SRTM, GMTED2010, 3DEP, ETOPO1) or
+  // CC BY 4.0 (Kartverket, Geoscience Australia); anywhere else the next coarser tile that qualifies is used.
+  // Lakes, rivers, towns, names, land cover: Natural Earth (public domain), in maps/. Buildings and land use in Japan:
+  // Project PLATEAU, MLIT (CC BY 4.0). The famous places are kept ready in maps/p/ (made by site/places.mjs).
+  // A place becomes a "sheet" first (ground, building heights and land use on a fine grid), then voxels.
+  const VoxoBAtlasCore = (() => {
+    const TB = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/', R = Math.PI / 180, EQ = 40075.017;
+    const lon2X = (lo) => (lo + 180) / 360, lat2Y = (la) => (1 - Math.asinh(Math.tan(la * R)) / Math.PI) / 2, X2lon = (X) => X * 360 - 180, Y2lat = (Y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * Y))) / R;
+    const kmOf = (s, Y) => s * EQ * Math.cos(Y2lat(Y) * R);
+    const cl = (v, a, b) => v < a ? a : v > b ? b : v, noise = (x, y, z = 0) => { let h = (x * 374761393 + y * 668265263 + z * 2147483647) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296 };
+    const file = {}; const load = (n, how) => file[n] || (file[n] = fetch('/maps/' + n).then(r => { if (!r.ok) throw Error(n + ' ' + r.status); return r[how]() }).catch(e => { delete file[n]; throw e }));
+
+    // ---------- pictures as numbers ----------
+    async function pixels(blob) {
+      const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); im.close && im.close(); return { w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data };
+    }
+    // several downloads at a time, with a count for the button
+    async function pool(list, n, fn, tick) { let i = 0, done = 0; await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) { const k = i++; await fn(list[k], k); tick && tick(++done, list.length) } })) }
+
+    // ---------- heights ----------
+    const PD = /^(srtm|gmted|etopo1|ned|greatlakes)/, BY = { kartverket: '© Kartverket (CC BY 4.0)', geoscience_au: '© Commonwealth of Australia (Geoscience Australia) 2017 (CC BY 4.0)' }, tiles = new Map();
+    function tile(z, x, y) {
+      const n = 2 ** z; x = ((x % n) + n) % n; y = cl(y, 0, n - 1); const key = z + '/' + x + '/' + y; let p = tiles.get(key); if (p) { tiles.delete(key); tiles.set(key, p); return p }
+      p = fetch(TB + key + '.png').then(async r => {
+        if (!r.ok) { if (z > 0 && r.status < 500) return tile(z - 1, x >> 1, y >> 1); throw Error('tile ' + r.status) }
+        const src = [...new Set((r.headers.get('x-amz-meta-x-imagery-sources') || '').split(',').map(s => s.trim().split('/')[0]).filter(Boolean))];
+        if (z > 8 && !(src.length && src.every(s => PD.test(s) || BY[s]))) return tile(z - 1, x >> 1, y >> 1);     // up to zoom 8 the whole world is SRTM, GMTED2010 and ETOPO1
+        const { d } = await pixels(await r.blob()), h = new Float32Array(65536); for (let i = 0, j = 0; i < 65536; i++, j += 4) h[i] = d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768;
+        return { z, x, y, h, by: src.filter(s => BY[s]) };
+      }).catch(e => { tiles.delete(key); throw e });
+      tiles.set(key, p); if (tiles.size > 160) tiles.delete(tiles.keys().next().value); return p;
+    }
+    const inTile = (T, X, Y) => { const n = 2 ** T.z, u = cl((X * n - T.x) * 256 - .5, 0, 254.999), v = cl((Y * n - T.y) * 256 - .5, 0, 254.999), i = u | 0, j = v | 0, a = u - i, b = v - j, o = j * 256 + i, h = T.h; return (h[o] * (1 - a) + h[o + 1] * a) * (1 - b) + (h[o + 256] * (1 - a) + h[o + 257] * a) * b };
+    // heights on a w × h grid over the box [X0, Y0, X1, Y1] of the world square
+    async function heights(bx, w, h, tick, zmax = 14) {
+      const cell = (bx[2] - bx[0]) / w, z = cl(Math.ceil(Math.log2(1 / (256 * cell))), 0, zmax), n = 2 ** z, T = new Map(), need = [], by = new Set();
+      for (let y = Math.floor(bx[1] * n); y <= Math.floor(bx[3] * n); y++) for (let x = Math.floor(bx[0] * n); x <= Math.floor(bx[2] * n); x++) if (y >= 0 && y < n) need.push([x, y]);
+      await pool(need, 8, async ([x, y]) => { const t = await tile(z, x, y); t.by.forEach(s => by.add(s)); T.set(x + ',' + y, t) }, tick);
+      const out = new Float32Array(w * h), ch = (bx[3] - bx[1]) / h;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let s = 0; for (const [a, b] of [[.25, .25], [.75, .25], [.25, .75], [.75, .75]]) { const X = bx[0] + (i + a) * cell, Y = cl(bx[1] + (j + b) * ch, 1e-6, 1 - 1e-6), tx = Math.floor(X * n), t = T.get(tx + ',' + Math.floor(Y * n)); s += t ? inTile(t, X - Math.floor(X), Y) : 0 } out[j * w + i] = s / 4 }
+      return { h: out, by: [...by] };
+    }
+
+    // ---------- Natural Earth outlines (see site/atlas.py) ----------
+    function unpack(buf, names) {
+      const b = new Uint8Array(buf), out = {}; let p = 0; const V = () => { let r = 0, s = 1, c; do { c = b[p++]; r += (c & 127) * s; s *= 128 } while (c & 128); return r % 2 ? -(r + 1) / 2 : r / 2 };
+      for (const nm of names) { const n = V(), L = out[nm] = []; for (let i = 0; i < n; i++) { const it = { tag: V(), r: [], b: [9, 9, -9, -9] }, m = V(); for (let k = 0; k < m; k++) { const c = V(), q = new Float32Array(c * 2); let x = 0, y = 0; for (let j = 0; j < c; j++) { x += V(); y += V(); const X = lon2X(x / 500), Y = lat2Y(cl(y / 500, -85.05, 85.05)); q[j * 2] = X; q[j * 2 + 1] = Y; if (X < it.b[0]) it.b[0] = X; if (X > it.b[2]) it.b[2] = X; if (Y < it.b[1]) it.b[1] = Y; if (Y > it.b[3]) it.b[3] = Y } it.r.push(q) } L.push(it) } }
+      return out;
+    }
+    let shp, sts; const shapes = () => shp || (shp = load('shapes.bin', 'arrayBuffer').then(b => unpack(b, ['land', 'lakes', 'rivers', 'urban'])).catch(e => { shp = null; throw e })), states = () => sts || (sts = load('states.bin', 'arrayBuffer').then(b => unpack(b, ['s'])).catch(e => { sts = null; throw e }));
+    // draws outlines that touch the box into a canvas; the box may stick out over the date line
+    function trace(x, items, bx, w, h) {
+      const kx = w / (bx[2] - bx[0]), ky = h / (bx[3] - bx[1]);
+      for (const it of items) for (const dx of [-1, 0, 1]) { if (it.b[0] + dx > bx[2] || it.b[2] + dx < bx[0] || it.b[1] > bx[3] || it.b[3] < bx[1]) continue; for (const q of it.r) for (let j = 0; j < q.length; j += 2) { const a = (q[j] + dx - bx[0]) * kx, b = (q[j + 1] - bx[1]) * ky; j ? x.lineTo(a, b) : x.moveTo(a, b) } }
+    }
+    function mask(w, h, draw, th = 110) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = x.strokeStyle = '#000'; draw(x); const d = x.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > th ? 1 : 0; return m }
+    const area = (items, bx, w, h, th) => mask(w, h, x => { x.beginPath(); trace(x, items, bx, w, h); x.fill('evenodd') }, th);
+
+    // ---------- PLATEAU: land use (vector tiles) and buildings (3D Tiles) ----------
+    function mvt(b) {
+      let p = 0; const V = () => { let r = 0, s = 1, c; do { c = b[p++]; r += (c & 127) * s; s *= 128 } while (c & 128); return r }, S = (n) => { const s = new TextDecoder().decode(b.subarray(p, p + n)); p += n; return s }, skip = (w) => { if (w === 2) { const n = V(); p += n } else if (w === 0) V(); else p += w === 1 ? 8 : 4 }, out = [];
+      while (p < b.length) {
+        const k = V(); if (k !== 26) { skip(k & 7); continue }
+        const end = V() + p, L = { keys: [], vals: [], f: [], ext: 4096 }; out.push(L);
+        while (p < end) {
+          const k = V(), f = k >> 3;
+          if (f === 3) L.keys.push(S(V())); else if (f === 5) L.ext = V();
+          else if (f === 4) { const e = V() + p; let v = null; while (p < e) { const k = V(); if ((k & 7) === 2) v = S(V()); else if ((k & 7) === 0) v = V(); else skip(k & 7) } L.vals.push(v) }
+          else if (f === 2) { const e = V() + p, F = { tags: [], type: 0, g: [] }; while (p < e) { const k = V(), f = k >> 3; if (f === 2 || f === 4) { const e = V() + p, a = f === 2 ? F.tags : F.g; while (p < e) a.push(V()) } else if (f === 3) F.type = V(); else skip(k & 7) } L.f.push(F) }
+          else skip(k & 7);
+        }
+      }
+      return out;
+    }
+    function path(x, F, k, ox, oy) { const g = F.g; let i = 0, a = 0, b = 0; const zz = (v) => v % 2 ? -(v + 1) / 2 : v / 2; while (i < g.length) { const c = g[i++], op = c & 7; let n = Math.floor(c / 8); if (op === 7) { x.closePath(); continue } while (n--) { a += zz(g[i++]); b += zz(g[i++]); op === 1 ? x.moveTo(ox + a * k, oy + b * k) : x.lineTo(ox + a * k, oy + b * k) } } }
+    // land classes: 0 plots, 1 water, 2 park, 3 wood, 4 field, 5 road, 6 railway, 7 paved
+    const LU = [[/^(水面|河川)/, 1], [/^(公共空地|公園|緑地)/, 2], [/^(山林|森林|その他自然地|その他の自然地)/, 3], [/^(田|畑|農地)/, 4], [/^道路/, 5], [/^(交通施設|鉄道)/, 6], [/^(住宅|低未利用|その他の空地|空地|不明)/, 0]], luOf = (s) => { for (const [r, c] of LU) if (r.test(s)) return c; return 7 };
+    const mvts = new Map();
+    function vtile(u) { let p = mvts.get(u); if (!p) { p = fetch(u).then(async r => r.ok ? mvt(new Uint8Array(await r.arrayBuffer())) : r.status === 404 ? [] : Promise.reject(Error('tile ' + r.status))).catch(e => { mvts.delete(u); throw e }); mvts.set(u, p); if (mvts.size > 90) mvts.delete(mvts.keys().next().value) } return p }
+    const cities = () => load('cities.json', 'json');
+    // the cities whose buildings can be loaded for a box
+    const citiesIn = (J, bx) => { const a = X2lon(bx[0]), c = X2lon(bx[2]), b = Y2lat(bx[3]), d = Y2lat(bx[1]); return J.c.filter(r => r[3] < c && r[5] > a && r[4] < d && r[6] > b).map(r => ({ r, k: Math.max(0, Math.min(c, r[5]) - Math.max(a, r[3])) * Math.max(0, Math.min(d, r[6]) - Math.max(b, r[4])) })).sort((p, q) => q.k - p.k).map(o => o.r) };
+    async function landUse(J, list, bx, G, tick) {
+      const w = kmOf(bx[2] - bx[0], (bx[1] + bx[3]) / 2), by = {}, jobs = [];
+      for (const r of list) for (const [col, kind] of [[11, 'lu'], [13, 'road'], [12, 'water']]) { if (!r[col]) continue; const z = kind === 'lu' && w < 1.4 ? 16 : 15, n = 2 ** z; for (let y = Math.floor(bx[1] * n); y <= Math.floor(bx[3] * n); y++) for (let x = Math.floor(bx[0] * n); x <= Math.floor(bx[2] * n); x++) jobs.push({ u: J.p + r[col].replace('{z}', z).replace('{x}', x).replace('{y}', y), z, x, y, kind }) }
+      await pool(jobs, 8, async (j) => { j.L = await vtile(j.u).catch(() => []) }, tick);
+      const kx = G / (bx[2] - bx[0]), P = Array.from({ length: 8 }, () => []);
+      for (const j of jobs) for (const L of j.L) { const n = 2 ** j.z, k = kx / n / L.ext, ox = (j.x / n - bx[0]) * kx, oy = (j.y / n - bx[1]) * kx, ci = L.keys.findIndex(s => /luse.class$/.test(s)); for (const F of L.f) { if (F.type !== 3) continue; let c = j.kind === 'road' ? 5 : j.kind === 'water' ? 1 : 7; if (j.kind === 'lu') for (let i = 0; i < F.tags.length; i += 2) if (F.tags[i] === ci) c = luOf(String(L.vals[F.tags[i + 1]])); P[c].push([F, k, ox, oy]) } }
+      const out = new Uint8Array(G * G); for (const c of [7, 0, 4, 3, 2, 6, 5, 1]) { if (!P[c].length) continue; const m = mask(G, G, x => P[c].forEach(([F, k, ox, oy]) => { x.beginPath(); path(x, F, k, ox, oy); x.fill('evenodd') }), 127); for (let i = 0; i < m.length; i++) if (m[i]) out[i] = c } return { l: out, any: P.some(p => p.length) };
+    }
+    let drc; const draco = () => drc || (drc = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/maps/draco/draco_wasm_wrapper.js'; s.onload = () => fetch('/maps/draco/draco_decoder.wasm').then(r => r.arrayBuffer()).then(b => { DracoDecoderModule({ wasmBinary: b, onModuleLoaded: (m) => ok({ m }) }) }).catch(no); s.onerror = () => no(Error('draco')); document.head.appendChild(s) }).catch(e => { drc = null; throw e }));
+    // b3dm → [{ pos, idx, bid, c }] and the use of each building
+    async function b3dm(buf) {
+      const dv = new DataView(buf), u8 = new Uint8Array(buf), I = (o) => dv.getUint32(o, true), dec = new TextDecoder(); if (I(0) !== 0x6D643362) return null;
+      const fj = I(12), fb = I(16), bj = I(20), bb = I(24), a = 28 + fj + fb, bs = dec.decode(u8.subarray(a, a + bj)), g = a + bj + bb, jl = I(g + 12), j = JSON.parse(dec.decode(u8.subarray(g + 20, g + 20 + jl))), bin = g + 28 + jl, arr = (k) => { const m = bs.match(new RegExp('"' + k + '":(\\[(?:"(?:[^"\\\\]|\\\\.)*"|[^\\]"])*\\])')); try { return m ? JSON.parse(m[1]) : [] } catch (e) { return [] } };
+      const ft = fj ? JSON.parse(dec.decode(u8.subarray(28, 28 + fj))) : {}, c = (j.extensions && j.extensions.CESIUM_RTC || {}).center || (Array.isArray(ft.RTC_CENTER) ? ft.RTC_CENTER : [0, 0, 0]), parts = [], view = (i) => { const v = j.bufferViews[i]; return [bin + (v.byteOffset || 0), v.byteLength] };
+      const acc = (i) => { const A = j.accessors[i], n = A.count * ({ SCALAR: 1, VEC2: 2, VEC3: 3 }[A.type]), [o] = view(A.bufferView), T = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }[A.componentType], s = o + (A.byteOffset || 0); return new T(buf.slice(s, s + n * T.BYTES_PER_ELEMENT)) };
+      for (const m of j.meshes) for (const pr of m.primitives) {
+        const e = pr.extensions && pr.extensions.KHR_draco_mesh_compression;
+        if (!e) { const pos = acc(pr.attributes.POSITION); parts.push({ pos, idx: pr.indices === undefined ? Uint32Array.from({ length: pos.length / 3 }, (_, i) => i) : acc(pr.indices), bid: pr.attributes._BATCHID === undefined ? new Uint8Array(pos.length / 3) : acc(pr.attributes._BATCHID) }); continue }
+        const D = (await draco()).m, [o, n] = view(e.bufferView), db = new D.DecoderBuffer(), de = new D.Decoder(), M = new D.Mesh(); db.Init(new Int8Array(buf, o, n), n); const st = de.DecodeBufferToMesh(db, M);
+        if (st.ok() && M.ptr) {
+          const np = M.num_points(), nf = M.num_faces(), get = (id, k) => { const at = de.GetAttributeByUniqueId(M, id), A = new D.DracoFloat32Array(); de.GetAttributeFloatForAllPoints(M, at, A); const r = new Float32Array(np * k); for (let i = 0; i < r.length; i++) r[i] = A.GetValue(i); D.destroy(A); return r }, idx = new Uint32Array(nf * 3), F = new D.DracoInt32Array();
+          for (let i = 0; i < nf; i++) { de.GetFaceFromMesh(M, i, F); idx[i * 3] = F.GetValue(0); idx[i * 3 + 1] = F.GetValue(1); idx[i * 3 + 2] = F.GetValue(2) } D.destroy(F);
+          parts.push({ pos: get(e.attributes.POSITION, 3), idx, bid: e.attributes._BATCHID === undefined ? new Float32Array(np) : get(e.attributes._BATCHID, 1) });
+        }
+        D.destroy(M); D.destroy(db); D.destroy(de);
+      }
+      return { c, parts, use: arr('bldg:usage'), ids: arr('gml_id') };
+    }
+    const useOf = (s) => !s ? 0 : /^(住宅|店舗等併用住宅|作業所併用住宅)/.test(s) ? 1 : /共同住宅/.test(s) ? 2 : /業務/.test(s) ? 3 : /商業/.test(s) ? 4 : /宿泊/.test(s) ? 5 : /官公庁|文教|厚生/.test(s) ? 6 : /工場|倉庫|供給|農林/.test(s) ? 7 : 0;
+    // fills the gaps between known values: averages them down until nothing is missing, then blends back up
+    function spread(v, w, n) {
+      if (n < 3) { let s = 0, k = 0; for (let i = 0; i < v.length; i++) { s += v[i] * w[i]; k += w[i] } return v.map((a, i) => w[i] ? a : k ? s / k : 0) }
+      const m = n + 1 >> 1, a = new Float32Array(m * m), b = new Float32Array(m * m); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x, o = (y >> 1) * m + (x >> 1); a[o] += v[i] * w[i]; b[o] += w[i] } for (let i = 0; i < a.length; i++) if (b[i]) { a[i] /= b[i]; b[i] = 1 }
+      const c = spread(a, b, m), out = new Float32Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x; if (w[i]) { out[i] = v[i]; continue } const u = cl(x / 2 - .25, 0, m - 1), t = cl(y / 2 - .25, 0, m - 1), p = Math.min(u | 0, m - 2), q = Math.min(t | 0, m - 2), f = u - p, g = t - q; out[i] = (c[q * m + p] * (1 - f) + c[q * m + p + 1] * f) * (1 - g) + (c[q * m + m + p] * (1 - f) + c[q * m + m + p + 1] * f) * g } return out;
+    }
+    async function buildings(J, list, bx, G, dem, tick, stop) {
+      const Y = (bx[1] + bx[3]) / 2, la = Y2lat(Y) * R, lo = X2lon((bx[0] + bx[2]) / 2) * R, e2 = .00669438002290, N = 6378137 / Math.sqrt(1 - e2 * Math.sin(la) ** 2), sl = Math.sin(la), cs = Math.cos(la), so = Math.sin(lo), co = Math.cos(lo), O = [N * cs * co, N * cs * so, N * (1 - e2) * sl];
+      const box = [X2lon(bx[0]) * R, Y2lat(bx[3]) * R, X2lon(bx[2]) * R, Y2lat(bx[1]) * R], hit = (r) => r[0] < box[2] && r[2] > box[0] && r[1] < box[3] && r[3] > box[1], jobs = [];
+      await pool(list.slice(0, 5).flatMap(r => [[r[9], 0], [r[10], 1]]).filter(a => a[0]), 6, async ([p, rank]) => { const u = J.p + p, s = await fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error('buildings ' + r.status))), walk = (t) => { if (t.boundingVolume.region && !hit(t.boundingVolume.region)) return; if (t.children && t.children.length) t.children.forEach(walk); else if (t.content) jobs.push({ u: u.replace(/[^/]*$/, '') + (t.content.uri || t.content.url), rank }) }; walk(s.root) });
+      let mb = 0, n = 0; const seen = new Set(), res = []; await pool(jobs, 5, async (j) => { if (stop()) return; const b = await fetch(j.u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error('buildings ' + r.status))); mb += b.byteLength / 1048576; const m = await b3dm(b); if (m) res.push({ m, rank: j.rank }); tick && tick(++n, jobs.length, mb) });
+      const top = new Float32Array(G * G).fill(-1e9), own = new Uint8Array(G * G), base = new Float32Array(G * G).fill(1e9), px = G / (kmOf(bx[2] - bx[0], Y) * 1000), id2 = (i) => Math.imul(i + 1, 2654435761) >>> 28;
+      res.sort((a, b) => a.rank - b.rank); let made = 0;
+      for (const { m, rank } of res) {
+        const skip = m.ids.map(s => rank > 0 && seen.has(s)); if (!rank) m.ids.forEach(s => seen.add(s));
+        for (const { pos, idx, bid } of m.parts) {
+          const np = pos.length / 3, q = new Float32Array(np * 3), lowest = new Map();
+          for (let i = 0; i < np; i++) {           // glTF is y-up, the globe is z-up; then to east, north and up around the middle
+            const x = pos[i * 3] + m.c[0] - O[0], y = -pos[i * 3 + 2] + m.c[1] - O[1], z = pos[i * 3 + 1] + m.c[2] - O[2], e = -so * x + co * y, nn = -sl * co * x - sl * so * y + cs * z, u = cs * co * x + cs * so * y + sl * z + (e * e + nn * nn) / 12756274;
+            q[i * 3] = e * px + G / 2; q[i * 3 + 1] = u; q[i * 3 + 2] = G / 2 - nn * px; const b = bid[i]; if (!(lowest.get(b) <= u)) lowest.set(b, u);
+          }
+          made += lowest.size;
+          for (let t = 0; t < idx.length; t += 3) {
+            const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3, id = bid[idx[t]]; if (skip[id]) continue;
+            const x0 = q[a], z0 = q[a + 2], x1 = q[b], z1 = q[b + 2], x2 = q[c], z2 = q[c + 2], ar = (x1 - x0) * (z2 - z0) - (x2 - x0) * (z1 - z0); if (Math.abs(ar) < 1e-6) continue;
+            const lx = Math.max(0, Math.ceil(Math.min(x0, x1, x2) - .5)), hx = Math.min(G - 1, Math.floor(Math.max(x0, x1, x2) - .5)), lz = Math.max(0, Math.ceil(Math.min(z0, z1, z2) - .5)), hz = Math.min(G - 1, Math.floor(Math.max(z0, z1, z2) - .5)), lw = lowest.get(id), code = useOf(m.use[id]) | id2(id * 7 + made) << 4;
+            for (let z = lz; z <= hz; z++) for (let x = lx; x <= hx; x++) { const X = x + .5, Z = z + .5, w1 = ((X - x0) * (z2 - z0) - (x2 - x0) * (Z - z0)) / ar, w2 = ((x1 - x0) * (Z - z0) - (X - x0) * (z1 - z0)) / ar; if (w1 < -1e-4 || w2 < -1e-4 || w1 + w2 > 1.0001) continue; const u = q[a + 1] * (1 - w1 - w2) + q[b + 1] * w1 + q[c + 1] * w2, o = z * G + x; if (u > top[o]) { top[o] = u; own[o] = code } if (lw < base[o]) base[o] = lw }
+          }
+        }
+      }
+      // the ground: the terrain, moved so that it meets the foot of every building
+      const w = new Float32Array(G * G), d = new Float32Array(G * G); let any = 0; for (let i = 0; i < w.length; i++) if (base[i] < 1e8) { w[i] = 1; d[i] = base[i] - dem[i]; any = 1 }
+      const f = any ? spread(d, w, G) : d, g = new Float32Array(G * G), b = new Float32Array(G * G); for (let i = 0; i < g.length; i++) { g[i] = dem[i] + f[i]; if (w[i]) b[i] = Math.max(0, top[i] - g[i]) } return { g, b, u: own, n: made, mb };
+    }
+
+    // ---------- a place on a fine grid ----------
+    const boxOf = (f) => [f.X - f.s / 2, f.Y - f.s * f.asp / 2, f.X + f.s / 2, f.Y + f.s * f.asp / 2];
+    // f: { X, Y, s, asp }, the middle and the width in parts of the world square, and height ÷ width
+    async function sheet(f, G, { city = null, tick = () => { }, stop = () => false } = {}) {
+      if (!city) { const bx = boxOf(f), w = f.asp <= 1 ? G : Math.round(G / f.asp), h = Math.round(w * f.asp), H = await heights(bx, w, h, (a, b) => tick(a / b)); return { w, h, bx, g: H.h, by: H.by } }
+      const s = Math.max(f.s, f.s * f.asp), bx = boxOf({ ...f, s, asp: 1 }), J = await cities(), T = await heights(bx, G, G, null, 13), sm = spreadBlur(T.h, G), L = await landUse(J, city, bx, G, (a, b) => tick(a / b * .25)); if (stop()) return null;
+      const B = await buildings(J, city, bx, G, sm, (a, b, mb) => tick(.25 + .75 * a / b, mb), stop); return { w: G, h: G, bx, g: B.g, b: B.b, u: B.u, l: L.l, by: T.by, city: city.map(r => r[2] + r[0]), n: B.n };
+    }
+    function spreadBlur(a, G) { const r = Math.max(1, Math.round(G / 40)); let s = a; for (let k = 0; k < 2; k++) for (const [dx, dy] of [[1, 0], [0, 1]]) { const o = new Float32Array(s.length); for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { let v = 0, n = 0; for (let i = -r; i <= r; i++) { const p = x + dx * i, q = y + dy * i; if (p >= 0 && q >= 0 && p < G && q < G) { v += s[q * G + p]; n++ } } o[y * G + x] = v / n } s = o } return s }
+    // ready-made sheets: a lossless picture, three bands one above the other (see site/places.mjs)
+    async function ready(id) {
+      const M = (await load('places.json', 'json'))[id], r = await fetch('/maps/p/' + id + '.webp'); if (!M || !r.ok) throw Error(id); const { w, h: hh, d } = await pixels(await r.blob()), h = hh / (M.c ? 3 : 1), n = w * h, g = new Float32Array(n), S = { w, h, bx: M.bx, g, by: M.by || [] };
+      for (let i = 0; i < n; i++) g[i] = (d[i * 4] * 256 + d[i * 4 + 1]) * M.q + M.lo; if (!M.c) return S;
+      S.b = new Float32Array(n); S.u = new Uint8Array(n); S.l = new Uint8Array(n); S.city = M.c; for (let i = 0; i < n; i++) { const j = (i + n) * 4, k = (i + n * 2) * 4; S.b[i] = (d[j] * 256 + d[j + 1]) * .1; S.u[i] = d[k]; S.l[i] = d[k + 1] } return S;
+    }
+    const near = (f, bx) => { const b = boxOf(f), e = f.s * .004; return b[0] >= bx[0] - e && b[1] >= bx[1] - e && b[2] <= bx[2] + e && b[3] <= bx[3] + e };
+
+    return { R, EQ, lon2X, lat2Y, X2lon, Y2lat, kmOf, cl, noise, load, pixels, pool, tile, inTile, heights, shapes, states, trace, mask, area, vtile, path, luOf, cities, citiesIn, landUse, boxOf, sheet, ready, near, BY, tiles };
+  })();
+/*</site:atlas.js>*/
 /*<site:photo.js>*/
   // ===== VoxoB Photo: a path tracer for voxels, in the browser =====
   // Light is followed ray by ray through the grid: soft sun shadows, light bouncing between coloured walls, lamps that really
@@ -6300,7 +6515,7 @@
       try {
         mats(); volume(); if (shDirty) fitSun(); if (w) { ren.setPixelRatio(1); ren.setSize(w, h, false); cam.aspect = w / h; if (w / h < as) cam.fov = 45 * Math.min(1.5, Math.pow(as / (w / h), .45)); cam.updateProjectionMatrix() } else { w = cvs[0]; h = cvs[1] } camera(cam); P.n = 0; strip = 0; let ks = Math.max(1, Math.round(w * h / 5e5)); let lt = performance.now();
         while (P.n < spp && !stop) { step(cam, w, h, ks); if (strip === 0 && (P.n < 8 || P.n % 6 === 0)) develop(); await new Promise(r => setTimeout(r, 0)); const n = performance.now(), d = n - lt; lt = n; if (strip === 0) ks = Math.max(1, Math.min(64, d > 90 ? Math.ceil(ks * 1.5) : d < 25 ? ks - 1 : ks)); $('phP').style.width = P.n / spp * 100 + '%'; $('phN').textContent = t('busy')(Math.round(P.n / spp * 100)) }
-        if (stop) return null; develop(); const blob = await new Promise(r => c3.toBlob(r, 'image/png')); return blob;
+        if (stop) return null; develop(); const blob = await new Promise(r => c3.toBlob(r, 'image/png')); return stampBlob(blob);
       } finally { busy = null; cam.fov = 45; cam.aspect = as; ren.setPixelRatio(pr); onR(); key = ''; P.n = 0; needR = true; ui() }
     }
     $('phGo').onclick = async () => { const [, w, h] = SIZES[+$('phZ').value], b = await save(w, h); if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = exFn() + '-photo.png'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4); snd('done'); if (window.vxToast) vxToast('📸 ' + t('done'), '') };
@@ -6797,7 +7012,7 @@
       wrench: ['M14.8 6.2a4.3 4.3 0 0 0-5.6 5.4L4 16.8 7.2 20l5.2-5.2a4.3 4.3 0 0 0 5.4-5.6L15 12l-2.5-.5L12 9z'], printer: ['M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6.5H7z'], pad: ['M7 8h10a4 4 0 0 1 4 4v2.5a2.8 2.8 0 0 1-5 1.7L15 15H9l-1 1.2a2.8 2.8 0 0 1-5-1.7V12a4 4 0 0 1 4-4zM8 10v3M6.5 11.5h3', 'f' + o(16.3, 11.5, 1.1)], book: ['M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20'], cup: ['M5 9h11v6a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12.5 3v2.5'],
       sound: ['M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM15.5 9.5a3.7 3.7 0 0 1 0 5M18 7a7.2 7.2 0 0 1 0 10'], wire: [CUBE], info: [o(12, 12, 8.5), 'M12 11v5.5', 'f' + o(12, 7.9, 1.2)], gear: ['M4 7h9M18.5 7H20M4 17h1.5M11 17h9', o(15.7, 7, 2.6), o(8.3, 17, 2.6)], trash: ['M4.5 7h15M10 4h4M6.5 7l.8 13h9.4l.8-13M10.3 11v5.5M13.7 11v5.5'], out: ['M12 3.5V15M7.3 10.5L12 15.2l4.7-4.7M4.5 15.5v4.5h15v-4.5'], x: ['M6 6l12 12M18 6L6 18'],
       panel: ['M4 5h16v14H4zM11 5v14M6.5 8.5h2M6.5 12h2'], image: ['M4 5h16v14H4z', o(9, 10, 1.7), 'M4 17l4.5-3.7 3.2 2.5L16 11l4 4.2'], tools: ['M14.8 6.2a4.3 4.3 0 0 0-5.6 5.4L4 16.8 7.2 20l5.2-5.2a4.3 4.3 0 0 0 5.4-5.6L15 12l-2.5-.5L12 9z'], dice: ['M5 5h14v14H5z', 'f' + o(9, 9, 1.3) + o(15, 9, 1.3) + o(12, 12, 1.3) + o(9, 15, 1.3) + o(15, 15, 1.3)], box: [CUBE, 'M8 5.3l7.8 4.5v3'], bulb: ['M9 17.5h6M10 20.5h4M8.7 14.8a6 6 0 1 1 6.6 0c-.3.5-.3 1.2-.3 2.7H9c0-1.5 0-2.2-.3-2.7z'],
-      sunrise: ['M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 4v4M9.7 6L12 3.7 14.3 6M4 11l1.7 1M20 11l-1.7 1'], sunset: ['M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.5v4M9.7 5.5L12 7.8l2.3-2.3M4 11l1.7 1M20 11l-1.7 1'], split: ['M5 5h14v14H5zM12 5v14', 'fM12 5h7v14h-7z'], plus: ['M12 5v14M5 12h14'], plusc: [o(12, 12, 8), 'M12 8.5v7M8.5 12h7'], minusc: [o(12, 12, 8), 'M8.5 12h7'], map: ['M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20'], pin: ['M12 21c-4.5-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2 6-6.5 11z', o(12, 10, 2.3)], eye: ['M2.5 12c5-8 14-8 19 0-5 8-14 8-19 0z', o(12, 12, 2.8)], more: ['f' + o(6, 12, 1.6) + o(12, 12, 1.6) + o(18, 12, 1.6)], search: [o(10.5, 10.5, 6), 'M15 15l5.5 5.5']
+      sunrise: ['M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 4v4M9.7 6L12 3.7 14.3 6M4 11l1.7 1M20 11l-1.7 1'], sunset: ['M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.5v4M9.7 5.5L12 7.8l2.3-2.3M4 11l1.7 1M20 11l-1.7 1'], split: ['M5 5h14v14H5zM12 5v14', 'fM12 5h7v14h-7z'], plus: ['M12 5v14M5 12h14'], minus: ['M5 12h14'], plusc: [o(12, 12, 8), 'M12 8.5v7M8.5 12h7'], minusc: [o(12, 12, 8), 'M8.5 12h7'], map: ['M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20'], pin: ['M12 21c-4.5-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2 6-6.5 11z', o(12, 10, 2.3)], eye: ['M2.5 12c5-8 14-8 19 0-5 8-14 8-19 0z', o(12, 12, 2.8)], more: ['f' + o(6, 12, 1.6) + o(12, 12, 1.6) + o(18, 12, 1.6)], search: [o(10.5, 10.5, 6), 'M15 15l5.5 5.5']
     };
     const M = { '🛠': 'tools', '🖼': 'image', '⚙': 'gear', '↩': 'undo', '↪': 'redo', '✨': 'spark', '◧': 'panel', '🗑': 'trash', '⬇': 'out', '✕': 'x', '🧱': 'add', '🔨': 'erase', '🎨': 'palette', '✏': 'pencil', '╱': 'line', '▢': 'rect', '▣': 'rectf', '○': 'circle', '●': 'circlef', '⬭': 'oval', '⬬': 'ovalf', '🪣': 'bucket', '▤': 'slab', '🌫': 'spray', '〰': 'wave', '▦': 'grid', '◀': 'back', '▶': 'play', '■': 'stop', '⏹': 'stop', '📷': 'camera', '🎥': 'cam2', '🔄': 'turn', '⟳': 'turn', '📸': 'camera', '⏪': 'rewind', '🕊': 'wings', '🔦': 'torch', '⛏': 'pick', '💣': 'bomb', '⤒': 'jump', '🌤': 'sun', '☀': 'sun', '🚶': 'walk', '⛶': 'full', '🎲': 'dice', '🎞': 'film', '✂': 'cut', '📁': 'folder', '📂': 'folder', '🌍': 'globe', '🔤': 'text', '🧊': 'cube', '📐': 'ruler', '🏙': 'city', '🐾': 'paw', '🏯': 'tower', '⛰': 'peak', '🗿': 'relief', '⏳': 'glass', '📱': 'phone', '👾': 'invader', '🍬': 'candy', '🌙': 'moon', '🍁': 'leaf', '⬛': 'half', '↻': 'spinY', '⇄': 'swapH', '⇅': 'swapV', '▲': 'up', '▼': 'down', '◻': 'hollow', '⬚': 'select', '📋': 'copy', '🔗': 'link', '📌': 'paste', '💾': 'save', '📑': 'copy', '🔧': 'wrench', '📦': 'box', '🖨': 'printer', '🎮': 'pad', '🎬': 'clap', '📖': 'book', '☕': 'cup', '🔊': 'sound', '◫': 'wire', 'ℹ': 'info', '🌅': 'sunrise', '🌇': 'sunset', '💡': 'bulb', '◑': 'split', '◐': 'split', '🗺': 'map', '📍': 'pin', '👁': 'eye', '⋯': 'more', '🔍': 'search', '＋': 'plus', '⊕': 'plusc', '⊖': 'minusc', '➕': 'plusc', '➖': 'minusc', '🔀': 'dice' };
     const near = { acG: { '◀': 'left', '▶': 'right', '▣': 'shell', '⬇': 'down' } };   // the same sign means something else there
@@ -6817,6 +7032,286 @@
     window.VoxoBIcons = { svg, names: Object.keys(P), scan };
   })();
 /*</site:icons.js>*/
+/*<site:atlasmap.js>*/
+  // ===== VoxoB Atlas, second half: a sheet of a real place becomes voxels, and the window where a place is picked =====
+  (() => {
+    const A = VoxoBAtlasCore, { cl, noise, kmOf, X2lon, Y2lat, lon2X, lat2Y, boxOf } = A;
+    const L = {
+      en: { cat: '🗺 Real places', open: 'Open the map', openS: 'Any spot on Earth, any street block in 446 Japanese cities', title: 'Pick a place', find: 'Country, city, mountain…', none: 'Nothing found', make: 'Make it in voxels', stop: 'Stop', st: { nat: 'Natural', night: 'Night', band: 'Heights', white: 'Model' }, size: 'Blocks', shape: 'Shape', ex: 'Height', cut: 'Cut out the shape of {0}', more: 'Size and height', km: '{0} × {1}', cell: '1 block = {0}', bld: 'Buildings: {0}', zoom: 'Zoom in to the buildings', load: 'Loading {0}%', net: 'The map data could not be loaded. Check the connection and try again.', priv: 'Map tiles come from AWS and PLATEAU while this window is open. Your models are never sent.', made: '{0} is ready', in: 'Zoom in', out: 'Zoom out', close: 'Close', here: 'This place', map: 'Map. Drag to move, scroll or pinch to zoom, arrow keys and + − also work.', kind: { c: 'Country', s: 'Region', p: 'City', b: 'Buildings' } },
+      ja: { cat: '🗺 実在の地図', open: '地図をひらく', openS: '地球のどこでも。日本の446の市区は本物の建物つき', title: '場所をえらぶ', find: '国・都市・区の名前で探す', none: '見つかりませんでした', make: 'ボクセルにする', stop: 'やめる', st: { nat: '自然', night: '夜景', band: '色分け', white: '白い模型' }, size: '細かさ', shape: 'かたち', ex: '高さ', cut: '{0}の形で切り抜く', more: '細かさ・かたち・高さ', km: '{0} × {1}', cell: '1ブロック = {0}', bld: '建物あり：{0}', zoom: '建物が見えるまで寄る', load: '読み込み中 {0}%', net: '地図データを読み込めませんでした。通信を確かめて、もう一度お試しください。', priv: '地図はこの画面を開いている間だけ AWS と PLATEAU から読み込みます。作品は送りません。', made: '{0}ができました', in: '拡大', out: '縮小', close: '閉じる', here: 'この場所', map: '地図。ドラッグで移動、ホイールかピンチで拡大。矢印キーと + − も使えます。', kind: { c: '国', s: '地域', p: '都市', b: '建物あり' } },
+    };
+    Object.keys(I18N).forEach(l => { if (I18N[l].AT) L[l] = I18N[l].AT });
+    const t = () => L[lang] || L.en, F = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]), LI = () => Math.max(0, ['en', 'ja', 'es', 'pt', 'zh'].indexOf(lang));
+    // the famous places: [latitude, longitude, width in km, names in en ja es pt zh, more]. b: with buildings, a: outline to cut out
+    const PLACES = {
+      fuji: [35.3606, 138.7274, 38, ['Mt. Fuji', '富士山', 'Monte Fuji', 'Monte Fuji', '富士山']], tokyo: [35.6817, 139.7625, 1.15, ['Tokyo Station', '東京駅・丸の内', 'Estación de Tokio', 'Estação de Tóquio', '东京站'], { b: 1 }],
+      japan: [37.6, 137.2, 2100, ['Japan', '日本列島', 'Japón', 'Japão', '日本列岛'], { a: 'Japan', ex: 1 }], shinjuku: [35.6905, 139.6945, 1.15, ['Shinjuku', '新宿', 'Shinjuku', 'Shinjuku', '新宿'], { b: 1, st: 'night' }],
+      canyon: [36.16, -112.14, 34, ['Grand Canyon', 'グランドキャニオン', 'Gran Cañón', 'Grand Canyon', '大峡谷']], tower: [35.6590, 139.7462, 1.0, ['Tokyo Tower', '東京タワー', 'Torre de Tokio', 'Torre de Tóquio', '东京塔'], { b: 1 }], nagoya: [35.1850, 136.9000, 1.1, ['Nagoya Castle', '名古屋城', 'Castillo de Nagoya', 'Castelo de Nagoia', '名古屋城'], { b: 1 }],
+      everest: [27.988, 86.925, 30, ['Mt. Everest', 'エベレスト', 'Everest', 'Everest', '珠穆朗玛峰']], osaka: [34.6868, 135.5262, 1.1, ['Osaka Castle', '大阪城', 'Castillo de Osaka', 'Castelo de Osaka', '大阪城'], { b: 1 }],
+      hawaii: [19.6, -155.5, 170, ['Hawaii Island', 'ハワイ島', 'Isla de Hawái', 'Ilha do Havaí', '夏威夷岛']], skytree: [35.7101, 139.8085, 1.15, ['Tokyo Skytree', '東京スカイツリー', 'Tokyo Skytree', 'Tokyo Skytree', '东京晴空塔'], { b: 1, st: 'night' }],
+      sakura: [31.585, 130.657, 22, ['Sakurajima', '桜島', 'Sakurajima', 'Sakurajima', '樱岛']], yokohama: [35.4562, 139.6335, 1.2, ['Yokohama Bay', '横浜みなとみらい', 'Yokohama', 'Yokohama', '横滨港未来'], { b: 1, st: 'night' }],
+      italy: [41.9, 12.6, 1250, ['Italy', 'イタリア', 'Italia', 'Itália', '意大利'], { a: 'Italy' }], shibuya: [35.6595, 139.7010, 1.1, ['Shibuya', '渋谷', 'Shibuya', 'Shibuya', '涩谷'], { b: 1 }],
+      hokkaido: [43.45, 142.8, 620, ['Hokkaido', '北海道', 'Hokkaido', 'Hokkaido', '北海道'], { a: 'Hokkaidō' }],
+      alps: [45.95, 7.75, 70, ['Matterhorn & Alps', 'マッターホルンとアルプス', 'Cervino y Alpes', 'Matterhorn e Alpes', '马特洪峰与阿尔卑斯']], world: [0, 0, 0, ['The world', '世界地図', 'El mundo', 'O mundo', '世界地图'], { w: 1 }],
+    };
+    const nameOf = (id) => PLACES[id][3][LI()] || PLACES[id][3][0], sizeOf = (km, la) => km / (A.EQ * Math.cos(la * A.R));
+    const frameOf = (id) => { const [la, lo, km, , o = {}] = PLACES[id]; return o.w ? { X: .5, Y: .43, s: 1, asp: .62 } : { X: lon2X(lo), Y: lat2Y(la), s: sizeOf(km, la), asp: 1 } };
+
+    // ---------- colours ----------
+    const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k], hx = (c) => '#' + c.map(v => (cl(Math.round(v / 9) * 9, 0, 255) | 256).toString(16).slice(1)).join(''), dim = (c, k) => c.map(v => v * k), ramp = (R, k) => { k = cl(k, 0, 1) * (R.length - 1); const i = Math.min(R.length - 2, k | 0); return mix(R[i], R[i + 1], k - i) };
+    const SEA = ['#8fdfe0', '#4fb9d3', '#2f8fc0', '#2269a4', '#1a4c86'].map(rgb), ROCK = rgb('#8b8378'), SNOW = rgb('#f3f6fb'), SAND = rgb('#e8d6a4'), ICE = rgb('#e6eff6'), SOIL = rgb('#6d4c35'), STRATA = ['#8f7c66', '#7c6a57', '#a08c72', '#6f5f50', '#93806b'].map(rgb), BAND = ['#2f8f6b', '#74b562', '#c4cf6d', '#f0d777', '#e8a857', '#cf7446', '#9c4a3a', '#f6efe6'].map(rgb);
+    // Natural Earth's land cover is printed pale; as blocks it needs the depth back
+    function cover(c) { const l = c[0] * .3 + c[1] * .59 + c[2] * .11, w = Math.min(...c); if (w > 224 && c[2] >= c[0] - 6) return { c: ICE, ice: 1, dry: 0 }; const dry = cl((c[0] - c[1] + 12) / 34, 0, 1), k = 1.9; return { c: [l + (c[0] - l) * k + 2, l + (c[1] - l) * k - 6, l + (c[2] - l) * k - 8].map(v => cl(v, 0, 255) * (.78 + .1 * dry) - 8), ice: 0, dry } }
+    let covP; const coverMap = () => covP || (covP = fetch('/maps/cover.webp').then(r => r.blob()).then(A.pixels).catch(e => { covP = null; throw e }));
+    const coverAt = (P, X, Y) => { const u = (((X % 1) + 1) % 1) * P.w - .5, v = cl((90 - Y2lat(Y)) / 180 * P.h - .5, 0, P.h - 1.001), i = Math.floor(u), j = v | 0, a = u - i, b = v - j, o = (x, y) => (y * P.w + ((x % P.w) + P.w) % P.w) * 4, r = [0, 0, 0]; for (const [x, y, w] of [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]]) { const q = o(x, y); for (let k = 0; k < 3; k++) r[k] += P.d[q + k] * w } return r };
+    const snowline = (la) => { const T = [[0, 4900], [20, 5300], [28, 5100], [35, 2900], [46, 2700], [60, 1300], [70, 600], [80, 60], [90, 0]]; la = Math.abs(la); for (let i = 1; i < T.length; i++) if (la <= T[i][0]) return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (la - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return 0 };
+
+    // ---------- a sheet becomes voxels ----------
+    // connected water lies flat: every pond, moat and lake gets one level
+    function level(m, lev, w, h) { const seen = new Uint8Array(w * h); for (let s = 0; s < m.length; s++) { if (!m[s] || seen[s]) continue; const q = [s]; seen[s] = 1; for (let i = 0; i < q.length; i++) { const o = q[i], x = o % w; for (const p of [x ? o - 1 : -1, x < w - 1 ? o + 1 : -1, o - w, o + w]) if (p >= 0 && p < m.length && m[p] && !seen[p]) { seen[p] = 1; q.push(p) } } const v = q.map(o => lev[o]).sort((a, b) => a - b)[Math.floor(q.length * .15)]; q.forEach(o => { lev[o] = v }) } }
+    // a river drawn on a small-scale map runs beside its valley: walk along it, always looking for the lowest way
+    function river(line, ht, w, h, r, out) {
+      const low = (x, y, r) => { let b = -1, v = 1e9; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = Math.round(x) + i, Y = Math.round(y) + j; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const q = ht[Y * w + X] + Math.hypot(i, j) * .5; if (q < v) { v = q; b = Y * w + X } } return b };
+      let prev = -1, px = 0, py = 0;
+      for (let i = 0; i < line.length; i += 2) {
+        const x = line[i], y = line[i + 1]; if (i && i < line.length - 2 && Math.hypot(x - px, y - py) < r * 2.2) continue; px = x; py = y; if (x < -r || y < -r || x > w + r || y > h + r) { prev = -1; continue }
+        const b = low(x, y, r); if (b < 0) { prev = -1; continue } if (prev >= 0 && prev !== b) {
+          const tx = b % w, ty = b / w | 0, fx = prev % w, fy = prev / w | 0, m = r + 3, x0 = Math.max(0, Math.min(tx, fx) - m), x1 = Math.min(w - 1, Math.max(tx, fx) + m), y0 = Math.max(0, Math.min(ty, fy) - m), y1 = Math.min(h - 1, Math.max(ty, fy) + m), cost = new Map([[prev, 0]]), from = new Map(), open = [[0, prev]]; let lo = 1e9, hi = -1e9; for (let Y = y0; Y <= y1; Y++) for (let X = x0; X <= x1; X++) { const q = ht[Y * w + X]; lo = Math.min(lo, q); hi = Math.max(hi, q) } const sp = Math.max(1, hi - lo);
+          while (open.length) { let k = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[k][0]) k = i; const [c, o] = open.splice(k, 1)[0]; if (o === b) break; if (c > cost.get(o)) continue; const X = o % w, Y = o / w | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = X + dx, ny = Y + dy; if (nx < x0 || ny < y0 || nx > x1 || ny > y1) continue; const p = ny * w + nx, d = c + .05 + ((ht[p] - lo) / sp) ** 1.5 * 6; if (!(cost.get(p) <= d)) { cost.set(p, d); from.set(p, o); open.push([d, p]) } } }
+          for (let o = b, g = 0; o !== undefined && g++ < 4000; o = from.get(o)) out[o] = 1;
+        } prev = b;
+      }
+    }
+    // a cut-out fills the canvas: the frame closes in on the outline
+    async function tighten(f, tag) { const q = (await A.states()).s.find(i => i.tag === tag); if (!q) return f; const g = 240, bx = boxOf(f), m = A.area([q], bx, g, g, 60); let a = g, b = -1, c = g, d = -1; for (let i = 0; i < m.length; i++) if (m[i]) { const x = i % g, y = i / g | 0; a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y) } if (b < a) return f; const w = (b - a + 3) / g, h = (d - c + 3) / g; return { X: bx[0] + (a + b + 1) / 2 / g * f.s, Y: bx[1] + (c + d + 1) / 2 / g * f.s * f.asp, s: f.s * w, asp: cl(f.asp * h / w, .1, 10) } }
+    async function voxels(S, f, o) {
+      const cutting = o.cut !== undefined && o.cut !== null; if (cutting) { f = await tighten(f, o.cut); o = { ...o, n: Math.min(256, Math.round(o.n * 1.6)) } }
+      const nx = Math.max(8, f.asp <= 1 ? o.n : Math.round(o.n / f.asp)), nz = Math.max(8, Math.round(nx * f.asp)), N = nx * nz, bx = boxOf(f), la = Y2lat(f.Y), cm = kmOf(f.s, f.Y) * 1000 / nx, night = o.st === 'night', at = (x, z) => z * nx + x;
+      const kx = S.w / (S.bx[2] - S.bx[0]), kz = S.h / (S.bx[3] - S.bx[1]), sx = (x) => (bx[0] + x / nx * f.s - S.bx[0]) * kx, sz = (z) => (bx[1] + z / nz * f.s * f.asp - S.bx[1]) * kz, sub = [1 / 6, .5, 5 / 6];
+      const bil = (a, u, v) => { u = cl(u - .5, 0, S.w - 1.001); v = cl(v - .5, 0, S.h - 1.001); const i = u | 0, j = v | 0, p = u - i, q = v - j, k = j * S.w + i; return (a[k] * (1 - p) + a[k + 1] * p) * (1 - q) + (a[k + S.w] * (1 - p) + a[k + S.w + 1] * p) * q };
+      const G = new Float32Array(N), max = new Float32Array(N), lev = new Int16Array(N), bh = new Int16Array(N), use = new Uint8Array(N), land = new Uint8Array(N), wet = new Uint8Array(N), out = new Uint8Array(N);
+      for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) { let s = 0, m = -1e9; for (const b of sub) for (const a of sub) { const v = bil(S.g, sx(x + a), sz(z + b)); s += v; m = Math.max(m, v) } G[at(x, z)] = s / 9; max[at(x, z)] = m }
+      if (cutting) { const q = (await A.states()).s.find(i => i.tag === o.cut); if (q) { const m = A.area([q], bx, nx, nz, 96); for (let i = 0; i < N; i++) out[i] = m[i] ? 0 : 1; if (out.every(v => v)) out.fill(0) } }
+      const glow = new Set(), col = new Array(N), v = {}, put = (x, y, z, c) => { v[vk(x, y, z)] = { c, a: 255 } }, edge = (x, z) => x < 0 || z < 0 || x >= nx || z >= nz || out[at(x, z)], n4 = [[1, 0], [-1, 0], [0, 1], [0, -1]]; let side, H, auto = 1;
+
+      if (!S.b) {
+        const [P, sh] = await Promise.all([coverMap(), A.shapes()]), LM = A.area(sh.land, bx, nx, nz), r = Math.min(nx, Math.ceil(2500 / cm)), sea = new Uint8Array(N); for (let i = 0; i < N; i++) { const h = G[i] + .3 * (max[i] - G[i]); G[i] = G[i] > 0 ? h : G[i] }
+        // below zero is sea, unless the outline of the land says that this lies well inland (the Netherlands, Death Valley)
+        const inner = LM.slice(); for (let k = 0; k < Math.min(r, 12); k++) { const p = inner.slice(); for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) if (p[at(x, z)] && n4.some(([a, b]) => x + a >= 0 && z + b >= 0 && x + a < nx && z + b < nz && !p[at(x + a, z + b)])) inner[at(x, z)] = 0 }
+        for (let i = 0; i < N; i++) sea[i] = G[i] <= .3 && !inner[i] && !cutting ? 1 : 0;
+        const lakes = A.area(sh.lakes, bx, nx, nz), town = cm < 30000 ? A.area(sh.urban, bx, nx, nz, 90) : new Uint8Array(N), riv = new Uint8Array(N), rank = cm > 25000 ? -1 : cm > 9000 ? 2 : cm > 4000 ? 4 : cm > 1500 ? 6 : cm > 90 ? 10 : -1;
+        for (const it of sh.rivers) { if (it.tag > rank) continue; for (const dx of [-1, 0, 1]) { if (it.b[0] + dx > bx[2] || it.b[2] + dx < bx[0] || it.b[1] > bx[3] || it.b[3] < bx[1]) continue; for (const q of it.r) { const p = new Float32Array(q.length); for (let j = 0; j < q.length; j += 2) { p[j] = (q[j] + dx - bx[0]) / f.s * nx; p[j + 1] = (q[j + 1] - bx[1]) / (f.s * f.asp) * nz } river(p, G, nx, nz, Math.max(1, Math.min(7, Math.round(1400 / cm))), riv) } } }
+        let lo = 1e9, hi = -1e9, deep = 0, anySea = false; for (let i = 0; i < N; i++) { if (out[i]) continue; if (sea[i]) { anySea = true; deep = Math.max(deep, -G[i]) } else { lo = Math.min(lo, G[i]); hi = Math.max(hi, G[i]) } } if (lo > hi) lo = hi = 0; if (anySea) lo = Math.min(0, Math.max(lo, -60));
+        if (cutting) lo = Math.max(lo, 0); const B = cutting ? Math.max(3, Math.round(o.n * .03)) : Math.max(5, Math.round(o.n * .055)), rel = hi - lo, want = o.n * (.05 + .2 * Math.min(1, rel / 2600) ** .7) * cl(1 - .38 * Math.log10(cm * nx / 4e4), .34, 1); auto = Math.max(1, want / Math.max(.5, rel / cm)); if (rel / cm > o.n * .42) auto = o.n * .42 / (rel / cm); const vs = auto * o.ex / cm;
+        for (let i = 0; i < N; i++) { lev[i] = sea[i] ? B : B + Math.min(230 - B, Math.max(anySea ? 1 : 0, Math.round((G[i] - lo) * vs))); wet[i] = sea[i] ? 1 : 0; if (lakes[i] && !sea[i]) wet[i] = 2 }
+        // still water is dead level in the measurements, which finds the lakes the small-scale map leaves out
+        const calm = new Uint8Array(N), seen = new Uint8Array(N); for (let z = 1; z < nz - 1; z++) for (let x = 1; x < nx - 1; x++) { const i = at(x, z); if (wet[i] || G[i] < 1) continue; let ok = 1; for (let b = -1; b < 2 && ok; b++) for (let a = -1; a < 2; a++) if (Math.abs(G[at(x + a, z + b)] - G[i]) > .04) { ok = 0; break } calm[i] = ok }
+        for (let s = 0; s < N; s++) { if (!calm[s] || seen[s]) continue; const q = [s]; seen[s] = 1; for (let k = 0; k < q.length; k++) for (const [a, b] of n4) { const p = q[k] + a + b * nx; if (p >= 0 && p < N && calm[p] && !seen[p]) { seen[p] = 1; q.push(p) } } if (q.length < Math.max(3, 3e5 / cm / cm)) continue; for (const c of q) for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) { const p = c + a + b * nx; if (!wet[p] && Math.abs(G[p] - G[c]) < .7) wet[p] = 2 } }
+        const lk = wet.map(w => w === 2 ? 1 : 0); level(lk, lev, nx, nz); for (let i = 0; i < N; i++) if (riv[i] && !wet[i]) wet[i] = 3;
+        if (o.st === 'band') { const st = Math.max(1, Math.round((hi - lo) * vs / 13)); for (let i = 0; i < N; i++) if (!wet[i]) lev[i] = B + Math.max(anySea ? 1 : 0, Math.round((lev[i] - B) / st) * st) }
+        const sl = snowline(la), tl = Math.min(sl - 500, Math.abs(la) < 25 ? 3000 : 4000);
+        for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) {
+          const i = at(x, z), n = noise(x, z, 7), e = G[i], w = wet[i]; let c;
+          if (w === 1) { const k = Math.log(1 + Math.max(0, -e) / 9) / Math.log(1 + 6000 / 9); c = o.st === 'white' ? mix(rgb('#a9cfe0'), rgb('#7fb0cc'), k) : ramp(SEA, (e > -1.5 ? n4.some(([a, b]) => !edge(x + a, z + b) && !sea[at(x + a, z + b)]) ? .22 : .42 : k * 1.05) + (n - .5) * .08); if (LM[i] && la * la > 3600 && !night) { c = coverAt(P, bx[0] + (x + .5) / nx * f.s, bx[1] + (z + .5) / nz * f.s * f.asp); c = Math.min(...c) > 235 ? ICE : ramp(SEA, 0) } }
+          else if (w) c = o.st === 'white' ? rgb('#a9cfe0') : mix(rgb('#4fa8d2'), rgb('#3f94c4'), n);
+          else if (o.st === 'white') c = mix(rgb('#f6f3ec'), rgb('#e9e4da'), n * .7);
+          else if (o.st === 'band') c = ramp(BAND, (lev[i] - B) / Math.max(1, (hi - lo) * vs));
+          else {
+            const q = cover(coverAt(P, bx[0] + (x + .5) / nx * f.s, bx[1] + (z + .5) / nz * f.s * f.asp)); c = q.c; let st = 0; for (const [a, b] of n4) if (!edge(x + a, z + b)) st = Math.max(st, Math.abs(lev[at(x + a, z + b)] - lev[i])); const steep = cl((st - 1) / 3, 0, 1), green = !q.ice && q.dry < .5;
+            if (q.dry > .15) { const b = Math.sin(e / 47 + noise(x >> 3, z >> 3, 2) * .8); c = mix(c, b > .3 ? rgb('#cf8d5e') : b < -.4 ? rgb('#a85436') : rgb('#e0b885'), Math.min(1, .25 * q.dry + 2.2 * steep * cl(q.dry * 3, 0, 1))) }
+            if (green && n < .3) c = dim(c, .87); else if (green && n > .8) c = mix(c, rgb('#b8c46a'), .18);
+            if (!q.ice) { const al = cl((e - tl) / 700, 0, 1); c = mix(c, n < .5 ? ROCK : rgb('#7a6a5c'), Math.max(steep * (green ? .7 : 0), al * .92)); if (e > sl + q.dry * 1100 + (n - .5) * 500 && (st < 2 || n > .62)) c = SNOW }
+            if (anySea && lev[i] <= B + 1 && cm < 4000 && !q.ice && la * la < 3300 && n4.some(([a, b]) => !edge(x + a, z + b) && sea[at(x + a, z + b)])) c = SAND;
+            if (town[i]) c = n < .62 ? rgb('#cbc6bb') : n < .84 ? rgb('#bdb8ae') : n < .92 ? rgb('#dcd8ce') : rgb('#a9aeb4'); else c = dim(c, .95 + noise(x, z, 3) * .1);
+          }
+          if (night) { const L0 = c; c = w ? mix(dim(L0, .4), rgb('#143a6e'), .6) : mix(dim(L0, .46), rgb('#1d2c50'), .35); if (town[i] && n < .82) { c = n < .3 ? rgb('#ffe7b0') : n < .6 ? rgb('#ffc765') : rgb('#ff9f43') } }
+          col[i] = hx(c); if (night && town[i] && !w && n < .82) glow.add(col[i]);
+        }
+        if (night || cm > 1500) { const J = await A.load('names.json', 'json'), X0 = bx[0], sc = nx / f.s; for (const p of J.p) { if (p[7] < cm / 40 && !p[8]) continue; const X = lon2X(p[6]); for (const dx of [-1, 0, 1]) { const x = Math.floor((X + dx - X0) * sc), z = Math.floor((lat2Y(p[5]) - bx[1]) * sc); if (x < 0 || z < 0 || x >= nx || z >= nz) continue; const i = at(x, z); if (out[i] || wet[i] === 1) continue; if (night) { const r = Math.max(0, Math.min(3, Math.round(Math.sqrt(p[7] / 2500) * 40000 / Math.max(cm, 9000)))); for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) { if (a * a + b * b > r * r + .5 || edge(x + a, z + b) || wet[at(x + a, z + b)] || noise(x + a, z + b, 5) < .25 && (a || b)) continue; const c = hx(rgb(a || b ? '#ffc765' : '#ffe7b0')); col[at(x + a, z + b)] = c; glow.add(c) } } else if (o.st === 'nat' && !town[i]) col[i] = hx(rgb('#c3bdb2')) } } }
+        const flr = lev.map((l, i) => wet[i] === 1 ? l - cl(Math.round(-G[i] / Math.max(150, deep) * (B - 3)), 1, B - 3) : l - (wet[i] ? 1 : 0));
+        side = (x, y, z, i) => { const d = lev[i] - y, w = wet[i]; if (w && y > flr[i]) return y === lev[i] ? col[i] : hx(night ? dim(rgb('#1d4a74'), .75) : o.st === 'white' ? rgb('#8fbdd4') : ramp(SEA, .35 + d / B * .7)); if (o.st === 'white') return hx(rgb(y % 4 < 2 ? '#e4ded3' : '#dad3c6')); if (o.st === 'band') return hx(dim(ramp(BAND, (y - B) / Math.max(1, (hi - lo) * vs)), .93)); let c = d < 3 ? SOIL : STRATA[Math.floor((y + Math.sin(x * .13 + z * .11) * 1.6 + 40) / 2.4) % 5]; if (w === 1 && y === flr[i]) c = SAND; return hx(night ? dim(c, .45) : c) };
+      } else {
+        for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) {
+          const i = at(x, z), hs = [], cnt = new Uint8Array(8); for (const b of sub) for (const a of sub) { const k = cl(sz(z + b) | 0, 0, S.h - 1) * S.w + cl(sx(x + a) | 0, 0, S.w - 1); cnt[S.l[k]]++; if (S.b[k] > 1.6) hs.push([S.b[k], S.u[k]]) }
+          let c = 0; for (let k = 0; k < 8; k++) if (cnt[k] > cnt[c]) c = k; if (cnt[1] >= 4) c = 1; else if (cnt[5] >= 4) c = 5; land[i] = c; if (hs.length >= 5) { hs.sort((a, b) => a[0] - b[0]); const m = hs[Math.floor(hs.length * .6)]; G[i] = Math.min(G[i], max[i]); bh[i] = -1; use[i] = m[1]; max[i] = m[0] } wet[i] = c === 1 && hs.length < 5 ? 1 : 0;
+        }
+        let lo = 1e9, hi = -1e9, tall = 0; const q = Float32Array.from(G).sort(); lo = q[Math.floor(N * .01)]; for (let i = 0; i < N; i++) { hi = Math.max(hi, G[i]); if (bh[i]) tall = Math.max(tall, G[i] - lo + max[i]) } let vs = o.ex / cm; const B = Math.max(4, Math.round(o.n * .035)); if (tall * vs + B > 236) vs = (236 - B) / tall; auto = vs * cm / o.ex;
+        for (let i = 0; i < N; i++) { lev[i] = B + cl(Math.round((G[i] - lo) * vs), 0, 200); bh[i] = bh[i] ? Math.max(1, Math.round(max[i] * vs)) : 0 }
+        level(wet, lev, nx, nz); for (let i = 0; i < N; i++) if (wet[i]) lev[i] = Math.max(1, lev[i] - Math.max(1, Math.round(1.5 * vs)));
+        const GR = ['#e3ddd0', '#5fb0d6', '#8bb56c', '#5f9455', '#a9bd62', '#575d69', '#8d8678', '#cfc9bd'].map(rgb), tree = new Set(), top = (x, z) => { const i = at(x, z), n = noise(x, z, 7), k = land[i]; let c = GR[k]; if (o.st === 'white') c = k === 1 ? rgb('#a9cfe0') : k === 5 ? rgb('#dcd7cc') : rgb('#efebe2'); else if (o.st === 'band') c = k === 1 ? rgb('#8cc4dd') : k === 5 ? rgb('#c9ccd2') : rgb('#e4e2dc'); if (k !== 5) c = dim(c, .94 + n * .12); if (night) { c = k === 1 ? rgb('#1b4a80') : mix(dim(c, .42), rgb('#222e55'), .4); if (k === 5 && n > .93) { c = rgb('#ffd98a'); glow.add(hx(c)) } } return hx(c) };
+        for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) { const i = at(x, z); col[i] = top(x, z); if (!bh[i] && !wet[i] && (land[i] === 2 || land[i] === 3) && o.st !== 'band' && noise(x, z, 11) < (land[i] === 3 ? .42 : .2)) tree.add(i) }
+        const WALL = { 1: ['#f0e6d6', '#e4d3b9', '#ddd8cf', '#f5f1e8', '#cdb79a'], 2: ['#ece6db', '#dcd3c4', '#cdbfab', '#f2eee6', '#c7a98f'], 3: ['#8fb4cf', '#7ea5c3', '#a7c1d2', '#c4ccd3', '#6f96b5'], 4: ['#f0dcae', '#e6ab7c', '#d8917c', '#a5c6c2', '#e8e4dc'], 5: ['#e9d9bd', '#d6bfa0', '#c9ced6'], 6: ['#ebe1cb', '#dccaa9', '#d1d7d3'], 7: ['#bdc4c9', '#aab4bc', '#ccc6b8'], 0: ['#d9d5cd', '#c9c6c0', '#e2ded5', '#bfc4c9'] }, ROOF = ['#8c4e3c', '#5f6875', '#43536a', '#7e5d48', '#a0644a', '#6d7d6a'];
+        const HOT = [rgb('#6fb4c9'), rgb('#a6cf8f'), rgb('#f2d977'), rgb('#ee9d58'), rgb('#d95b4c'), rgb('#93305a')], lit = ['#ffe2a0', '#ffd07a', '#cfe6ff'], big = Math.max(40, tall * .8);
+        const body = (x, y, z, i, roof) => {
+          const u = use[i] & 15, w = use[i] >> 4, hm = max[i], h = y - lev[i], W0 = WALL[u] || WALL[0]; let c = rgb(W0[w % W0.length]); if (o.st === 'white') return hx(dim(rgb('#fbf8f1'), roof ? 1 : h % 2 ? .97 : .93)); if (o.st === 'band') return hx(dim(ramp(HOT, Math.sqrt(hm / big)), roof ? 1 : h % 2 ? .95 : .88));
+          if (roof) { c = hm < 11 && u !== 3 ? rgb(ROOF[w % 6]) : mix(c, rgb('#a9adb0'), .6); c = dim(c, .95 + noise(x, z, 3) * .1); return hx(night ? mix(dim(c, .42), rgb('#222e55'), .35) : c) }
+          const glass = u === 3 && hm > 28 || hm > 90, win = glass ? (x + z) % 3 !== 0 : h % 2 === 1 && (x + z) % 2 === 0;
+          if (night) { if (win && noise(x + (w << 5), y, z) < (glass ? .5 : .42)) { const l = lit[glass && w % 3 === 0 ? 2 : w % 2]; glow.add(l); return l } return hx(mix(dim(c, .42), rgb('#222e55'), .4)) }
+          return hx(win ? (glass ? mix(c, rgb('#4f7fa6'), .45 + (y % 3 === 0 ? .25 : 0)) : mix(c, rgb('#54708a'), .62)) : c);
+        };
+        side = (x, y, z, i) => { if (y > lev[i]) return body(x, y, z, i, y === lev[i] + bh[i]); if (y === lev[i]) return col[i]; const d = lev[i] - y; if (o.st === 'white') return hx(rgb(y % 4 < 2 ? '#e4ded3' : '#dad3c6')); const c = wet[i] && d < 2 ? rgb('#3f8fbd') : d < 2 ? rgb('#8a7560') : STRATA[Math.floor((y + Math.sin(x * .13 + z * .11) + 40) / 2.2) % 5]; return hx(night ? dim(c, .42) : c) };
+        // trees in parks and woods stand for the green area; they are not surveyed one by one
+        const tv = Math.max(1, Math.round(6 * vs)); for (const i of tree) { const x = i % nx, z = i / nx | 0, y0 = lev[i] + 1, g = hx(o.st === 'white' ? rgb('#e6e6d8') : night ? rgb('#1c3a38') : mix(rgb('#4b8a4a'), rgb('#6fa352'), noise(x, z, 4))); for (let y = y0; y < y0 + tv; y++) put(x, y, z, g) }
+      }
+      // only what can be seen from outside: the top, the drops to the neighbours, the sides and the bottom
+      const T = (x, z) => edge(x, z) ? -1 : lev[at(x, z)] + bh[at(x, z)]; H = 0;
+      for (let z = 0; z < nz; z++) for (let x = 0; x < nx; x++) { if (out[at(x, z)]) continue; const i = at(x, z), y1 = lev[i] + bh[i], y0 = Math.min(y1, T(x + 1, z) + 1, T(x - 1, z) + 1, T(x, z + 1) + 1, T(x, z - 1) + 1); H = Math.max(H, y1); for (let y = Math.max(0, y0); y <= y1; y++) put(x, y, z, side(x, y, z, i)); if (y1 > lev[i] && y0 > lev[i] && !v[vk(x, lev[i], z)]) put(x, lev[i], z, col[i]); if (y0 > 0) put(x, 0, z, side(x, 0, z, i)); if (!bh[i] && !v[vk(x, y1, z)]) put(x, y1, z, col[i]); else if (!bh[i]) v[vk(x, y1, z)].c = col[i] }
+      const city = !!S.b, tilt = Math.max(nx, nz);
+      return { S: { w: nx, h: cl(H + 7, 8, 256), d: nz, v, glow }, t: night ? 20.4 : city ? 15.4 : 15, cam: [Math.PI / 2 - .5, o.look || (city ? .95 : cutting ? .8 : .98), 1.24, cl(H / Math.max(1, H + 7) * .28, .1, .3)], ex: auto * o.ex, cm, credit: credit(S) };
+    }
+    // who made the data: on screen, inside every exported file, and on exported pictures where the licence asks for it
+    function credit(S) {
+      const by = (S.by || []).map(k => A.BY[k]).filter(Boolean), c = S.city, e = ['Terrain: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey, ETOPO1 (NOAA), Terrain Tiles by Mapzen', ...by.map(b => 'Terrain ' + b), 'Natural Earth'];
+      if (c) e.unshift(`出典：国土交通省 PLATEAUウェブサイト（https://www.mlit.go.jp/plateau/）の3D都市モデル（${c.join('・')}）を加工して作成 / Project PLATEAU, MLIT Japan, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), converted to voxels`);
+      return { full: e.join(' | '), short: c ? '国土交通省 PLATEAU（CC BY 4.0）を加工' + (by.length ? ' ' + by.join(' ') : '') : by.length ? by.join(' ') : 'USGS · NASA · NOAA · Natural Earth', en: c ? 'Buildings: Project PLATEAU (MLIT Japan), CC BY 4.0, modified' : 'Map data: USGS, NASA, NOAA, Natural Earth' + (by.length ? '; ' + by.join('; ') : ''), must: !!(c || by.length) };
+    }
+
+    // ---------- the map ----------
+    const win = document.createElement('div'); win.id = 'atM'; win.setAttribute('role', 'dialog'); win.setAttribute('aria-modal', 'true');
+    win.innerHTML = `<canvas id="atC" tabindex="0"></canvas><div class="attop"><div class="atq"><span class="ic">${VoxoBIcons.svg('search')}</span><input id="atQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="atR"><div id="atR" role="listbox"></div></div><button class="atx" id="atX"></button></div><div class="atzoom"><button id="atI">${VoxoBIcons.svg('plus')}</button><button id="atO">${VoxoBIcons.svg('minus')}</button></div>
+      <div class="atcard" id="atP"><div class="atps" id="atPs"></div><div class="atst" id="atSt" role="group"></div><button class="atbl" id="atB"></button><label class="ck atcut" id="atCl"><input type="checkbox" id="atCut"><span></span></label>
+      <details class="atmore" id="atD"><summary></summary><div class="atrow"><span id="atNl"></span><div class="atseg" id="atN"></div></div><div class="atrow"><span id="atAl"></span><div class="atseg" id="atA"></div></div><div class="atrow"><span id="atEl"></span><input type="range" id="atE" min="-10" max="10" value="0"><b id="atEv"></b></div></details>
+      <button class="atgo" id="atGo"></button><p class="atnote" id="atNo"></p></div>`;
+    document.body.appendChild(win);
+    const cv = $('atC'), g = cv.getContext('2d'), wide = matchMedia('(min-width: 901px)');
+    let on = false, X = lon2X(138.73), Y = lat2Y(35.36), K = 4e6, asp = 1, n = 128, st = 'nat', exv = 0, cut = null, pick = null, busy = null, free = { x: 0, y: 0, w: 1, h: 1 }, names = null, J = null, ready = null, vw = 1, vh = 1, raf = 0, from = null;
+    const fit = () => Math.min(free.w, free.h) * (wide.matches ? .7 : .82), size = () => { const F = fit(); return asp <= 1 ? [F, F * asp] : [F / asp, F] }, frame = () => ({ X, Y, s: size()[0] / K, asp }), width = () => kmOf(frame().s, Y);
+    const kmT = (k) => { const m = k < 1 ? Math.round(k * 1000) + ' m' : (k < 10 ? k.toFixed(1) : Math.round(k).toLocaleString(lang)) + ' km'; return m };
+    function clampView() { const F = size(); K = cl(K, Math.max(F[0], 180), F[0] / sizeOf(.35, Y2lat(Y))); X -= Math.floor(X); Y = cl(Y, .02, .98) }
+    function show(f, a) { if (a !== undefined) asp = a; X = f.X; Y = f.Y; K = size()[0] / f.s; clampView(); draw() }
+
+    // one map tile: heights as light and colour
+    const pics = new Map(), WATER = ['#a9e3e8', '#7ccbe0', '#58abd0', '#3b86b8', '#2b689b', '#21507f'].map(rgb);
+    function pic(z, x, y) {
+      const key = z + '/' + x + '/' + y; let p = pics.get(key); if (p) return p; p = { cv: null, z, x, y }; pics.set(key, p); if (pics.size > 260) pics.delete(pics.keys().next().value);
+      p.job = Promise.all([A.tile(z, x, y), coverMap()]).then(([T, P]) => {
+        const c = document.createElement('canvas'); c.width = c.height = 256; const im = new ImageData(256, 256), k = 2 ** z, H = new Float32Array(257 * 257), cw = Array.from({ length: 17 * 17 }, (_, i) => cover(coverAt(P, (x + (i % 17) / 16) / k, (y + (i / 17 | 0) / 16) / k)).c), la = Y2lat((y + .5) / k), m = kmOf(1 / k / 256, (y + .5) / k) * 1000, zf = (1 + Math.max(0, 11 - z) * .75) / m, sl = snowline(la);
+        for (let j = 0; j < 257; j++) for (let i = 0; i < 257; i++) H[j * 257 + i] = A.inTile(T, (x + i / 256) / k, (y + j / 256) / k);
+        for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+          const o = j * 257 + i, h = H[o], q = (j * 256 + i) * 4; let c; const dx = (H[o + 1] - h) * zf, dy = (H[o + 257] - h) * zf;
+          if (h <= 0) { c = ramp(WATER, Math.log(1 - h / 20) / Math.log(300)); const s = cl(1 + (dx + dy) * .12, .9, 1.1); c = c.map(v => v * s) }
+          else { const u = i / 16, v = j / 16, a = u | 0, b = v | 0, f = u - a, e = v - b, w = b * 17 + a; c = mix(mix(cw[w], cw[w + 1], f), mix(cw[w + 17], cw[w + 18], f), e); c = mix(c, [236, 236, 226], .3); if (h > sl) c = mix(c, [250, 251, 253], cl((h - sl) / 500, 0, 1)); const s = (1 - (dx + dy) * .75) / Math.sqrt(1 + dx * dx + dy * dy); c = c.map(v => v * cl(.34 + .68 * s, .35, 1.22)) }
+          im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
+        }
+        c.getContext('2d').putImageData(im, 0, 0); p.cv = c; draw();
+      }).catch(() => { p.bad = 1; setTimeout(() => pics.delete(key), 4000) }); return p;
+    }
+    // land use as a street map, close up, where PLATEAU has it
+    const plans = new Map(), PLAN = ['#e9e2d6', '#8fcfe8', '#b7dd9f', '#8fc387', '#d5dfa4', '#ffffff', '#c9c4d4', '#ddd6cb'];
+    function plan(z, x, y) {
+      const key = z + '/' + x + '/' + y; let p = plans.get(key); if (p) return p; p = { cv: null }; plans.set(key, p); if (plans.size > 200) plans.delete(plans.keys().next().value);
+      const n = 2 ** z, e = 1e-8, list = A.citiesIn(J, [x / n + e, y / n + e, (x + 1) / n - e, (y + 1) / n - e]).slice(0, 4), u = (s) => J.p + s.replace('{z}', z).replace('{x}', x).replace('{y}', y); if (!list.length) return p;
+      Promise.all(list.map(r => Promise.all([r[11] ? A.vtile(u(r[11])).catch(() => []) : [], r[13] && z === 15 ? A.vtile(u(r[13])).catch(() => []) : []]))).then(R => {
+        const S = 320, B = Array.from({ length: 8 }, () => []), c = document.createElement('canvas'), q = c.getContext('2d'); c.width = c.height = S; if (!R.some(([a, b]) => a.length || b.length)) return;
+        for (const [lu, rd] of R) { for (const L of lu) { const ci = L.keys.findIndex(s => /luse.class$/.test(s)); for (const F of L.f) { if (F.type !== 3) continue; let c = 7; for (let i = 0; i < F.tags.length; i += 2) if (F.tags[i] === ci) c = A.luOf(String(L.vals[F.tags[i + 1]])); B[c].push([F, S / L.ext]) } } for (const L of rd) for (const F of L.f) if (F.type === 3) B[5].push([F, S / L.ext]) }
+        for (const k of [7, 0, 4, 3, 2, 6, 5, 1]) { q.fillStyle = q.strokeStyle = PLAN[k]; q.lineWidth = .8; for (const [F, e] of B[k]) { q.beginPath(); A.path(q, F, e, 0, 0); q.fill('evenodd'); q.stroke() } } p.cv = c; draw();
+      }); return p;
+    }
+    function draw() { if (on && !raf) raf = requestAnimationFrame(paint) }
+    function paint() {
+      raf = 0; if (!on) return; const dpr = Math.min(2, devicePixelRatio || 1), cx = free.x + free.w / 2, cy = free.y + free.h / 2, F = size(), w = width();
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#7fc4d8'; g.fillRect(0, 0, vw, vh); g.imageSmoothingQuality = 'high';
+      const z = cl(Math.round(Math.log2(K / 256) + .2), 0, 14), k = 2 ** z, s = K / k, sx = (a) => cx + (a - X) * K, sy = (b) => cy + (b - Y) * K, x0 = Math.floor((X - cx / K) * k), x1 = Math.floor((X + (vw - cx) / K) * k), y0 = Math.max(0, Math.floor((Y - cy / K) * k)), y1 = Math.min(k - 1, Math.floor((Y + (vh - cy) / K) * k)), todo = [];
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) todo.push([x, y, Math.hypot((x + .5) / k - X, (y + .5) / k - Y)]); todo.sort((a, b) => a[2] - b[2]);
+      for (const [x, y] of todo) { const m = ((x % k) + k) % k, p = pic(z, m, y), a = Math.floor(sx(x / k)), b = Math.floor(sy(y / k)), e = Math.ceil(s) + 1; if (p.cv) { g.drawImage(p.cv, a, b, e, e); continue } for (let d = 1; d <= 6 && z - d >= 0; d++) { const q = pics.get((z - d) + '/' + (m >> d) + '/' + (y >> d)); if (q && q.cv) { const f = 256 / 2 ** d; g.drawImage(q.cv, (m & 2 ** d - 1) * f, (y & 2 ** d - 1) * f, f, f, a, b, e, e); break } } }
+      const bxV = [X - cx / K, Y - cy / K, X + (vw - cx) / K, Y + (vh - cy) / K], jp = J && Y > .37 && Y < .44 && X > .83 && X < .91;
+      if (jp && w < 2.6) { const z = w < 1.4 ? 16 : 15, k = 2 ** z, e = K / k; for (let y = Math.floor(bxV[1] * k); y <= Math.floor(bxV[3] * k); y++) for (let x = Math.floor(bxV[0] * k); x <= Math.floor(bxV[2] * k); x++) { const p = plan(z, x, y); if (p.cv) g.drawImage(p.cv, sx(x / k), sy(y / k), e + .5, e + .5) } }
+      // names, the biggest first, never one over another
+      const used = [], label = (s, a, b, big, dot) => { const f = big ? 13.5 : 12; g.font = `${big ? 800 : 700} ${f}px ${getComputedStyle(document.body).fontFamily}`; const tw = g.measureText(s).width, bx = [a - tw / 2 - 5, b - 10, a + tw / 2 + 5, b + 10]; if (used.some(u => u[0] < bx[2] && u[2] > bx[0] && u[1] < bx[3] && u[3] > bx[1])) return false; used.push(bx); if (dot) { g.fillStyle = '#fff'; g.strokeStyle = '#1b2233'; g.lineWidth = 2; g.beginPath(); g.arc(a, b - 15, 3, 0, 7); g.fill(); g.stroke() } g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = 'rgba(255,255,255,.88)'; g.strokeText(s, a - tw / 2, b + f * .35); g.fillStyle = '#1b2233'; g.fillText(s, a - tw / 2, b + f * .35); return true }, li = LI(), nm = (r, o) => r[o + li] || r[o];
+      if (names) { let c = 0; const inn = (x, y) => x > 20 && x < vw - 20 && y > 20 && y < vh - 10;
+        if (w > 1100) for (const r of names.a) { if (r[0] !== 'c') break; const wd = (r[8] - r[6]) / 360 * K; if (wd < 44) continue; let a = sx(lon2X((r[6] + r[8]) / 2)); const b = sy(lat2Y((r[7] + r[9]) / 2)); if (a < 0) a += K; if (inn(a, b) && label(nm(r, 1), a, b, wd > 150)) if (++c > 40) break }
+        else for (const r of names.p) { const a = sx(lon2X(r[6])), b = sy(lat2Y(r[5])); if (inn(a, b) && label(nm(r, 0), a, b + 15, c < 3, 1) && ++c > (vw > 900 ? 26 : 14)) break } }
+      if (jp && w < 60) { let c = 0; for (const r of A.citiesIn(J, bxV)) { const a = sx(lon2X((r[3] + r[5]) / 2)), b = sy(lat2Y((r[4] + r[6]) / 2)); if (a > 0 && b > 0 && a < vw && b < vh && label(li === 1 || li === 4 ? r[0] : r[1] || r[0], a, b) && ++c > 24) break } }
+      // the frame: what is inside becomes the model
+      const a = cx - F[0] / 2, b = cy - F[1] / 2; g.fillStyle = 'rgba(12,15,24,.46)'; g.beginPath(); g.rect(0, 0, vw, vh); g.roundRect ? g.roundRect(a, b, F[0], F[1], 14) : g.rect(a, b, F[0], F[1]); g.fill('evenodd');
+      if (cut && $('atCut').checked && sts) { const q = sts.find(i => i.tag === cut[10]); if (q) { g.save(); g.beginPath(); g.rect(a, b, F[0], F[1]); g.clip(); g.beginPath(); g.rect(a, b, F[0], F[1]); g.save(); g.translate(a, b); A.trace(g, [q], boxOf(frame()), F[0], F[1]); g.restore(); g.fillStyle = 'rgba(12,15,24,.5)'; g.fill('evenodd'); g.restore() } }
+      g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.roundRect ? g.roundRect(a, b, F[0], F[1], 14) : g.rect(a, b, F[0], F[1]); g.stroke(); g.lineWidth = 5; g.lineCap = 'round'; g.strokeStyle = '#ffd23f';
+      for (const [ex, ey, dx, dy] of [[a, b, 1, 1], [a + F[0], b, -1, 1], [a, b + F[1], 1, -1], [a + F[0], b + F[1], -1, -1]]) { g.beginPath(); g.moveTo(ex, ey + dy * 34); g.lineTo(ex, ey + dy * 14); g.quadraticCurveTo(ex, ey, ex + dx * 14, ey); g.lineTo(ex + dx * 34, ey); g.stroke() }
+      const s1 = F_(w); g.font = `800 13px ${getComputedStyle(document.body).fontFamily}`; const tw = g.measureText(s1).width; g.fillStyle = 'rgba(16,19,29,.82)'; g.beginPath(); g.roundRect ? g.roundRect(cx - tw / 2 - 12, b + F[1] - 15, tw + 24, 30, 15) : g.rect(cx - tw / 2 - 12, b + F[1] - 15, tw + 24, 30); g.fill(); g.fillStyle = '#fff'; g.fillText(s1, cx - tw / 2, b + F[1] + 5);
+      state();
+    }
+    const F_ = (w) => F(t().km, kmT(w), kmT(w * asp)) + ' ・ ' + F(t().cell, kmT(w * Math.max(1, asp) / n)); let sts = null;
+
+    // ---------- the card ----------
+    const withB = () => { const w = width() * Math.max(1, asp); return J && w <= 3.2 ? A.citiesIn(J, boxOf(frame())) : [] };
+    function state() {
+      const w = width(), c = withB(), li = LI(), here = J && w > 3.2 && w < 400 && A.citiesIn(J, [X, Y, X, Y].map((v, i) => v + (i < 2 ? -1e-7 : 1e-7))).length, b = $('atB'); b.hidden = !(c.length || here); if (c.length) b.innerHTML = VoxoBIcons.svg('city') + `<span>${F(t().bld, c.slice(0, 2).map(r => li === 1 || li === 4 ? r[0] : r[1]).join('・'))}</span>`; else if (here) b.innerHTML = VoxoBIcons.svg('city') + `<span>${t().zoom}</span>`; b.classList.toggle('yes', !!c.length); b.disabled = !!c.length;
+      $('atCl').hidden = !cut; if (cut) $('atCl').querySelector('span').textContent = F(t().cut, cut[1 + li] || cut[1]);
+      const e = Math.round(2 ** (exv / 5) * 10) / 10; $('atEv').textContent = '×' + e;
+    }
+    function seg(id, list, get, set) { const box = $(id); box.innerHTML = ''; list.forEach(([v, s, l]) => { const b = document.createElement('button'); b.innerHTML = s; if (l) b.setAttribute('aria-label', l); b.className = get() === v ? 'on' : ''; b.setAttribute('aria-pressed', get() === v); b.onclick = () => { set(v); seg(id, list, get, set); snd('click'); draw() }; box.appendChild(b) }) }
+    function relabel() {
+      const T = t(); $('ptAt').textContent = T.cat; $('atOp').querySelector('b').textContent = T.open; $('atOp').querySelector('small').textContent = T.openS; win.setAttribute('aria-label', T.title); $('atQ').placeholder = T.find; $('atQ').setAttribute('aria-label', T.find); cv.setAttribute('aria-label', T.map); $('atX').innerHTML = VoxoBIcons.svg('x'); $('atX').setAttribute('aria-label', T.close); $('atI').setAttribute('aria-label', T.in); $('atO').setAttribute('aria-label', T.out);
+      $('atD').querySelector('summary').textContent = T.more; $('atNl').textContent = T.size; $('atAl').textContent = T.shape; $('atEl').textContent = T.ex; $('atE').setAttribute('aria-label', T.ex); $('atGo').textContent = T.make; $('atNo').textContent = T.priv;
+      seg('atSt', Object.entries(T.st), () => st, v => { st = v }); seg('atN', [64, 96, 128, 192].map(v => [v, v]), () => n, v => { n = v }); const sh = (w, h) => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="${12 - w / 2}" y="${12 - h / 2}" width="${w}" height="${h}" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`; seg('atA', [[1, sh(14, 14), '1:1'], [.6, sh(18, 11), '5:3'], [1.6, sh(11, 18), '3:5']], () => asp > 1.2 ? 1.6 : asp < .85 ? .6 : 1, v => { const s = frame().s; asp = v; K = size()[0] / s; clampView() });
+      for (const id of ['atPs', 'atQk']) { const box = $(id); box.innerHTML = ''; Object.keys(PLACES).forEach((p, i) => { if (id === 'atQk' && i > 7) return; const b = document.createElement('button'); b.className = 'atp'; b.dataset.place = p; b.innerHTML = `<span class="gi" style="--x:${i % 6};--y:${i / 6 | 0}"></span><span class="wn">${nameOf(p)}</span>`; b.onclick = () => { if (id === 'atPs') { choose(p); snd('click') } else quick(p, b) }; box.appendChild(b) }) }
+      state();
+    }
+    const outline = (s) => names && names.a.find(r => r[1] === s);
+    function choose(id) { pick = id; const [, , , , o = {}] = PLACES[id]; st = o.st || (st === 'night' ? 'nat' : st); cut = o.a ? outline(o.a) || null : null; $('atCut').checked = !!cut; if (cut) needStates(); show(frameOf(id), o.asp || (o.w ? .62 : 1)); relabel(); document.querySelectorAll('#atPs .atp').forEach(b => b.classList.toggle('on', b.dataset.place === id)) }
+    const needStates = () => A.states().then(s => { sts = s.s; draw() }).catch(() => { });
+
+    // ---------- finding a place by name ----------
+    const plain = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 96)).replace(/[・\s'’.-]/g, ''); let hits = [], hi = -1, index = null;
+    function buildIndex() { const li = LI(), I = []; Object.keys(PLACES).forEach(id => (PLACES[id][4] || {}).a || I.push({ k: PLACES[id][3].map(plain), n: nameOf(id), s: '', w: 5e6, id })); const add = (r, o, kind, w, sub, x) => { const k = []; for (let i = 0; i < 5; i++) if (r[o + i]) k.push(plain(r[o + i])); I.push({ k, n: r[o + li] || r[o], s: sub || t().kind[kind], w, kind, r, ...x }) }; for (const r of names.a) add(r, 1, r[0], r[0] === 'c' ? 4e6 : 9e4 + (r[8] - r[6]) * 1000); for (const r of names.p) add(r, 0, 'p', r[7]); for (const r of J.c) I.push({ k: [plain(r[0]), plain(r[1]), plain(r[2] + r[0])], n: li === 1 || li === 4 ? r[2] + r[0] : (r[1] || r[0]), s: t().kind.b, w: 2e5, kind: 'b', r }); return I }
+    function search() {
+      const q = plain($('atQ').value); hits = []; hi = -1; if (q && names && J) { index = index || buildIndex(); for (const e of index) { let b = 0; for (const k of e.k) b = Math.max(b, k === q ? 3 : k.startsWith(q) ? 2 : q.length > 1 && k.includes(q) ? 1 : 0); if (b) hits.push([b * 1e8 + e.w, e]) } hits.sort((a, b) => b[0] - a[0]); hits = hits.slice(0, 8).map(h => h[1]) }
+      const box = $('atR'); box.innerHTML = ''; hits.forEach((e, i) => { const b = document.createElement('button'); b.setAttribute('role', 'option'); b.id = 'atR' + i; const s = document.createElement('span'), m = document.createElement('small'); s.textContent = e.n; m.textContent = e.s; b.append(s, m); b.onclick = () => go(e); box.appendChild(b) }); if (q && !hits.length) { const p = document.createElement('p'); p.textContent = t().none; box.appendChild(p) } box.classList.toggle('on', !!q); $('atQ').setAttribute('aria-expanded', !!q);
+    }
+    function go(e) {
+      $('atQ').value = ''; search(); $('atQ').blur(); if (e.id) return choose(e.id); const r = e.r; pick = null; cut = null; document.querySelectorAll('#atPs .on').forEach(b => b.classList.remove('on'));
+      if (e.kind === 'c' || e.kind === 's') { let a = lon2X(r[6]), b = lon2X(r[8]); const c = lat2Y(cl(r[9], -84, 84)), d = lat2Y(cl(r[7], -84, 84)), w = Math.max(b - a, 1e-5), h = Math.max(d - c, 1e-5); cut = r; $('atCut').checked = true; needStates(); const q = cl(h / w, .6, 1.6), as = q > 1.2 ? 1.6 : q < .85 ? .6 : 1; show({ X: (a + b) / 2, Y: (c + d) / 2, s: Math.max(w, h / as) * 1.08 }, as) }
+      else if (e.kind === 'p') { const X = lon2X(r[6]), Y = lat2Y(r[5]), b = A.citiesIn(J, [X - 1e-7, Y - 1e-7, X + 1e-7, Y + 1e-7]).length; show({ X, Y, s: sizeOf(b ? 1.2 : 36, r[5]) }, 1) }
+      else show({ X: lon2X((r[3] + r[5]) / 2), Y: lat2Y((r[4] + r[6]) / 2), s: sizeOf(1.2, r[4]) }, 1);
+      relabel();
+    }
+
+    // ---------- making it ----------
+    const list = () => ready || (ready = A.load('places.json', 'json').catch(() => ({})));
+    async function sheetFor(f, tick, stop, fine) {
+      const M = await list(), km = kmOf(f.s, f.Y) * Math.max(1, f.asp), cs = J || (await A.cities()), c = km <= 3.2 ? A.citiesIn(cs, boxOf(f)) : [];
+      for (const id of [pick, ...Object.keys(M)]) if (id && M[id] && A.near(f, M[id].bx) && (M[id].c ? km <= 3.2 : !c.length && f.s > (M[id].bx[2] - M[id].bx[0]) * .3)) { const S = await A.ready(id).catch(() => null); if (S) return S }
+      return A.sheet(f, c.length ? Math.min(512, n * 3) : Math.round(n * (fine ? 1.5 : 1)), { city: c.length ? c : null, tick, stop });
+    }
+    async function build(f, o, tick = () => { }, stop = () => false) { const S = await sheetFor(f, tick, stop, o.cut !== undefined && o.cut !== null); if (!S || stop()) return null; return voxels(S, f, { n, st, ex: 1, cut: null, ...o }) }
+    async function make(name) {
+      if (busy) { busy.off = true; busy = null; idle(); return } const job = busy = { off: false }, T = t(), f = frame(), go = $('atGo'); go.classList.add('busy'); go.innerHTML = `<span>${F(T.load, 0)}</span><small>${T.stop}</small>`;
+      try { const r = await build(f, { n, st, ex: 2 ** (exv / 5), cut: cut && $('atCut').checked ? cut[10] : null }, (k, mb) => { if (busy !== job) return; go.style.setProperty('--p', k); go.innerHTML = `<span>${F(t().load, Math.round(k * 100))}${mb ? ' ・ ' + mb.toFixed(1) + ' MB' : ''}</span><small>${t().stop}</small>` }, () => job.off); if (job.off || !r) return; place(r); close(); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on'); vxToast(F(t().made, name || (pick ? nameOf(pick) : cut ? cut[1 + LI()] || cut[1] : t().here))) }
+      catch (e) { if (!job.off) { console.warn(e); vxToast(t().net) } } finally { if (busy === job) busy = null; idle() }
+    }
+    const idle = () => { const go = $('atGo'); go.classList.remove('busy'); go.style.removeProperty('--p'); go.textContent = t().make };
+    function place(r) { VoxoBWorlds.put(r) }
+    async function quick(id, b) { if (b.classList.contains('busy')) return; b.classList.add('busy'); try { const [, , , , o = {}] = PLACES[id]; let c = null; if (o.a) { names = names || await A.load('names.json', 'json'); c = outline(o.a) } pick = id; const r = await build(frameOf(id), { n: 128, st: o.st || 'nat', cut: c ? c[10] : null }); place(r); vxToast(F(t().made, nameOf(id))); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') } catch (e) { console.warn(e); vxToast(t().net) } b.classList.remove('busy') }
+
+    // ---------- opening, moving, closing ----------
+    function measure() { vw = innerWidth; vh = innerHeight; const d = Math.min(2, devicePixelRatio || 1), s = frame().s; cv.width = vw * d; cv.height = vh * d; const c = $('atP').getBoundingClientRect(); free = wide.matches ? { x: 0, y: 0, w: c.left, h: vh } : { x: 0, y: 62, w: vw, h: Math.max(120, c.top - 62) }; K = size()[0] / s; clampView(); draw() }
+    async function open(id) {
+      if (on) return; from = document.activeElement; on = true; win.classList.add('on'); document.body.classList.add('atlas'); if (id) pick = null; relabel(); const c = $('atP').getBoundingClientRect(); vw = innerWidth; vh = innerHeight; free = wide.matches ? { x: 0, y: 0, w: c.left, h: vh } : { x: 0, y: 62, w: vw, h: Math.max(120, c.top - 62) }; if (!pick) { choose(id || 'fuji') } measure(); cv.focus({ preventScroll: true });
+      try { [names, J] = await Promise.all([A.load('names.json', 'json'), A.cities()]); if (pick && PLACES[pick][4] && PLACES[pick][4].a && !cut) choose(pick); draw() } catch (e) { vxToast(t().net) }
+    }
+    function close() { if (!on) return; on = false; if (busy) { busy.off = true; busy = null; idle() } win.classList.remove('on'); document.body.classList.remove('atlas'); if (from && from.focus) from.focus({ preventScroll: true }) }
+    const moved = () => { if (pick) { pick = null; document.querySelectorAll('#atPs .on').forEach(b => b.classList.remove('on')) } };
+    function zoomAt(k, px = free.x + free.w / 2, py = free.y + free.h / 2) { const cx = free.x + free.w / 2, cy = free.y + free.h / 2, a = X + (px - cx) / K, b = Y + (py - cy) / K; K *= k; const F = size(); K = cl(K, Math.max(F[0], 180), F[0] / sizeOf(.35, Y2lat(Y))); X = a - (px - cx) / K; Y = b - (py - cy) / K; moved(); clampView(); draw() }
+    const P = new Map(); let pin = 0, tap = 0;
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); pin = 0; $('atQ').blur(); $('atR').classList.remove('on') });
+    cv.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY]; if (P.size === 1) { if (q[0] === p[0] && q[1] === p[1]) return; X -= (q[0] - p[0]) / K; Y -= (q[1] - p[1]) / K; moved(); clampView() } P.set(e.pointerId, q); if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (pin) { X -= (m[0] - pin[1][0]) / K; Y -= (m[1] - pin[1][1]) / K; zoomAt(d / pin[0], m[0], m[1]) } pin = [d, m] } draw() });
+    const up = (e) => { P.delete(e.pointerId); pin = 0 }; cv.addEventListener('pointerup', e => { up(e); if (e.pointerType === 'touch') { const n = performance.now(); if (n - tap < 280) zoomAt(2, e.clientX, e.clientY); tap = n } }); cv.addEventListener('pointercancel', up); cv.addEventListener('dblclick', e => zoomAt(2, e.clientX, e.clientY));
+    cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-cl(e.deltaY * (e.deltaMode ? 30 : 1), -240, 240) * .0022), e.clientX, e.clientY) }, { passive: false });
+    win.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { if ($('atR').classList.contains('on')) { $('atQ').value = ''; search(); return } close(); return } if (e.target === $('atQ')) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; [...$('atR').children].forEach((b, i) => { b.classList.toggle('on', i === hi); b.setAttribute('aria-selected', i === hi) }); $('atQ').setAttribute('aria-activedescendant', 'atR' + hi) } else if (e.key === 'Enter' && hits.length) go(hits[Math.max(0, hi)]); return } if (e.target !== cv) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); X += d[0] * fit() * .12 / K; Y += d[1] * fit() * .12 / K; moved(); clampView(); draw() } else if (e.key === '+' || e.key === '=' || e.key === ';') zoomAt(1.4); else if (e.key === '-') zoomAt(1 / 1.4); else if (e.key === 'Enter') make() });
+    $('atQ').addEventListener('input', search); $('atX').onclick = close; $('atI').onclick = () => zoomAt(1.6); $('atO').onclick = () => zoomAt(1 / 1.6); $('atGo').onclick = () => make(); $('atCut').onchange = draw; $('atE').oninput = () => { exv = +$('atE').value; state() }; $('atB').onclick = () => { show({ X, Y, s: sizeOf(1.2, Y2lat(Y)) }, 1); moved(); relabel() }; $('atD').addEventListener('toggle', () => { if (on) measure() }); addEventListener('resize', () => { if (on) measure() });
+
+    // its own section on the Make tab, right under the dioramas
+    const ps = document.createElement('div'); ps.className = 'ps'; ps.innerHTML = '<div class="pt" id="ptAt"></div><button class="atopen" id="atOp"><span class="gi"></span><span class="tx"><b></b><small></small></span></button><div class="atqk" id="atQk"></div>'; $('ptWd').closest('.ps').after(ps); $('atOp').onclick = () => { snd('click'); open() };
+    const _sl = setLang; setLang = function (l) { _sl(l); index = null; relabel(); draw() }; relabel();
+    window.VoxoBAtlas = { open, close, build, place, quick, frameOf, ids: Object.keys(PLACES), places: PLACES, show: (f, a) => { moved(); cut = null; show(f, a) }, get state() { return { X, Y, K, asp, n, st, pick, cut, on, km: width(), busy: !!busy } }, set: (o) => { if (o.n) n = o.n; if (o.st) st = o.st; relabel() }, sheet: A.sheet, voxels, credit };
+  })();
+  // the credit line over the picture
+  (() => {
+    const b = document.createElement('button'); b.id = 'crd'; b.hidden = true; $('v3').appendChild(b); b.onclick = () => $('abtM').classList.add('on');
+    function sync() { const c = creditOf(); b.hidden = !c; if (c && b.textContent !== c.short) { b.textContent = c.short; b.setAttribute('aria-label', c.short) } $('abtNow').textContent = c ? '▸ ' + c.full : '' }
+    const _u = uCnt; uCnt = function () { _u(); sync() }; sync();
+  })();
+/*</site:atlasmap.js>*/
 /*<site:ui.js>*/
   // ===== VoxoB UI layout =====
   // Re-arranges the existing controls (ids and handlers unchanged) into:
