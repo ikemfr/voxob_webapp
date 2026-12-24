@@ -245,7 +245,7 @@
       catch (e) { if (!job.off) { console.warn(e); vxToast(t().net) } } finally { if (busy === job) busy = null; idle() }
     }
     const idle = () => { const go = $('atGo'); go.classList.remove('busy'); go.style.removeProperty('--p'); go.textContent = t().make };
-    function place(r) { VoxoBWorlds.put(r) }
+    function place(r) { const c = r.cam.slice(); if (viewAsp() < .85) c[2] *= 1.28; VoxoBWorlds.put({ ...r, cam: c }) }   // upright windows: step back until both sides are in
     async function quick(id, b) { if (b.classList.contains('busy')) return; b.classList.add('busy'); try { const [, , , , o = {}] = PLACES[id]; let c = null; if (o.a) { names = names || await A.load('names.json', 'json'); c = outline(o.a) } pick = id; const r = await build(frameOf(id), { n: 128, st: o.st || 'nat', cut: c ? c[10] : null }); place(r); vxToast(F(t().made, nameOf(id))); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') } catch (e) { console.warn(e); vxToast(t().net) } b.classList.remove('busy') }
 
     // ---------- opening, moving, closing ----------

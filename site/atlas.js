@@ -13,7 +13,8 @@
 
     // ---------- pictures as numbers ----------
     async function pixels(blob) {
-      const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(blob)),   // older Safari knows no options
+        c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
       const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); im.close && im.close(); return { w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data };
     }
     // several downloads at a time, with a count for the button

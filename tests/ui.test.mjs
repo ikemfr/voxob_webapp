@@ -1,4 +1,5 @@
 // The look: everything fits in every language and size, colours can be read in every theme, icons are drawn, nothing jumps.
+import fs from 'node:fs';
 import { open, ok, finish } from './lib.mjs';
 const LANGS = ['en', 'ja', 'es', 'pt', 'zh'], phone = { ctx: { hasTouch: true, isMobile: true } };
 // buttons whose words are cut off or that stick out of the window
@@ -29,5 +30,7 @@ const steady = async () => {
   await p.evaluate(() => { if (show2D) tog2D(); VoxoBWorlds.world('keep') }); const at = () => { const v = new THREE.Vector3(W / 2, H * .3, D / 2).project(cam), c = c3.getBoundingClientRect(), l = $('lp').getBoundingClientRect().right, r = $('rp').getBoundingClientRect().left, x = c.left + (v.x + 1) / 2 * c.width, y = (1 - v.y) / 2; return { x, mid: (l + r) / 2, y, ok: Math.abs(x - (l + r) / 2) < 40 && y > .25 && y < .8 } };
   await p.waitForFunction(`(${at})().ok`, null, { timeout: 8000 }).catch(() => { }); const m = await p.evaluate(at); ok(m.ok, `the model stands in the middle of the free space (${Math.round(m.x)} for ${Math.round(m.mid)})`); await ctx.close();
 };
+{ const bad = fs.readFileSync('index.html', 'utf8').match(/font: ?[^;{}]*\dpx[^;{}]* inherit/g) || []; ok(!bad.length, `no font rule that browsers throw away as a whole (${bad.slice(0, 3)})`) }
+{ const n = fs.readFileSync('index.html', 'utf8').match(/buymeacoffee|abtSupp/gi) || []; ok(!n.length, 'no donation button left') }
 const jobs = [...LANGS.map((l) => () => desk(l)), ...LANGS.map((l) => () => pocket(l)), themes, steady]; let i = 0;
 await Promise.all([0, 1, 2].map(async () => { while (i < jobs.length) await jobs[i++]().catch((e) => ok(false, e.message.slice(0, 300))) })); await finish();

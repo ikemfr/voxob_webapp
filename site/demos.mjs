@@ -46,7 +46,7 @@ let GN_LABEL = {};
 
 // each scene: what it does, and the part of the 1280×720 window worth showing [x, y, w, h]
 // (layout at this size: the 3D view fills the window; header 12–56, tools 12–162, 2D slice 172–532, right panel 964–1268, frame bar 594–640, dock 646–708)
-const VIEW_RIGHT = [480, 56, 800, 664];
+const VIEW_RIGHT = [326, 56, 950, 664];
 const SCENES = {
   // the map: pick a place, look at it, make it
   map: { setup: async (p) => { await p.evaluate(() => { VoxoBAtlas.open(); VoxoBAtlas.set({ n: 96 }) }); await wait(p, 2500); await p.click('#atPs [data-place=tokyo]'); await wait(p, 3500); await p.click('#atPs [data-place=fuji]'); await wait(p, 1500) }, still: async (p, take) => {
@@ -71,7 +71,7 @@ const SCENES = {
     await clickEl(p, p.locator('#styG button').nth(3), 1200);
   } },
   // shape tools on the 2D slice, layer by layer, and the result in 3D
-  draw: { crop: [0, 56, 960, 600], setup: (p) => p.evaluate(() => { if (!show2D) tog2D(); Object.keys(V()).forEach(k => { const [x, y, z] = pv_(k); delV(x, y, z) }); rebMesh(); d2D(); uCnt() }), run: async (p) => {
+  draw: { speed: 1.6, crop: [0, 56, 960, 600], setup: (p) => p.evaluate(() => { if (!show2D) tog2D(); Object.keys(V()).forEach(k => { const [x, y, z] = pv_(k); delV(x, y, z) }); rebMesh(); d2D(); uCnt() }), run: async (p) => {
     const cv = await p.locator('#c2d').boundingBox();
     const at = (gx, gy) => [cv.x + cv.width * (gx + .5) / 16, cv.y + cv.height * (gy + .5) / 16];
     const tap = async (gx, gy, steps = 12, pause = 250) => { const [x, y] = at(gx, gy); await p.mouse.move(x, y, { steps }); await wait(p, 120); await p.mouse.down(); await p.mouse.up(); await wait(p, pause) };
@@ -129,7 +129,7 @@ async function record(browser, lang, name) {
   if (name === 'map') await net(ctx, process.env.PLACES_CACHE || path.join(os.tmpdir(), 'voxob-map')); await p.goto(URL0); await wait(p, 1500);
   GN_LABEL = await p.evaluate(() => (GN[lang] || GN.en));
   const sc = SCENES[name];
-  await p.evaluate(() => { vol = 0; if (playing) togPlay(); gen('house') }); if (sc.setup) await sc.setup(p);
+  await p.evaluate(() => { vol = 0; LIGHT.q = 1; if (playing) togPlay(); gen('house') }); if (sc.setup) await sc.setup(p);
   if (slow) { await stills(p, dir, lang, name); await ctx.close(); return }
   await p.mouse.move(sc.crop[0] + sc.crop[2] * .5, sc.crop[1] + sc.crop[3] * .5); await wait(p, 700);
   const start = (Date.now() - t0) / 1000;
@@ -142,11 +142,11 @@ async function record(browser, lang, name) {
   const out = path.join(ROOT, 'media', lang, `${name}.mp4`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const [cx, cy, cw, ch] = sc.crop, ow = Math.min(OUT_W, cw) & ~1;
-  const vf = `crop=${cw}:${ch}:${cx}:${cy},fps=${FPS},scale=${ow}:-2:flags=lanczos`;
+  const vf = `crop=${cw}:${ch}:${cx}:${cy},setpts=PTS/${sc.speed || 1},fps=${FPS},scale=${ow}:-2:flags=lanczos`;
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(start), '-to', String(end), '-i', path.join(dir, webm), '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
   // WebM (VP9) first for browsers without H.264, the MP4 above for the rest
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(start), '-to', String(end), '-i', path.join(dir, webm), '-vf', vf, '-an', '-c:v', 'libvpx-vp9', '-crf', '42', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p', out.replace(/\.mp4$/, '.webm')]);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, 'last.png'), '-vf', vf.replace(`fps=${FPS},`, ''), '-q:v', '5', poster]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, 'last.png'), '-vf', vf.replace(/setpts=[^,]*,fps=\d+,/, ''), '-q:v', '5', poster]);
   console.log(`${lang}/${name} mp4 ${(fs.statSync(out).size / 1024).toFixed(0)} KB, webm ${(fs.statSync(out.replace(/\.mp4$/, '.webm')).size / 1024).toFixed(0)} KB, ${(end - start).toFixed(1)} s`);
 }
 

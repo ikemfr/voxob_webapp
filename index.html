@@ -1273,7 +1273,7 @@
     #welc h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.01em }
     #welc p { margin: 0 0 14px; font-size: 12.5px; color: var(--tx); opacity: .8; line-height: 1.7 }
     #welc .wb2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
-    #welc .wb2 button { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-content: start; align-items: center; text-align: left; padding: 13px 13px; min-height: 76px; border-radius: 17px; background: var(--fill); border: 0; color: inherit; cursor: pointer; font: 800 13.5px/1.3 inherit; font-family: inherit; transition: background .15s, transform .12s }
+    #welc .wb2 button { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-content: start; align-items: center; text-align: left; padding: 13px 13px; min-height: 76px; border-radius: 17px; background: var(--fill); border: 0; color: inherit; cursor: pointer; font-weight: 800; font-size: 13.5px; line-height: 1.3; font-family: inherit; transition: background .15s, transform .12s }
     #welc .wb2 button:hover { background: var(--fill2); transform: translateY(-2px) } #welc .wb2 button:active { transform: scale(.97) } #welc .wb2 .ic { width: 20px; height: 20px }
     #welc .wb2 button small { grid-column: 1 / -1; font-weight: 400; font-size: 11px; line-height: 1.5; opacity: .78 }
     #welc .wb2 button.pri { background: var(--ac); color: var(--act) }
@@ -1375,15 +1375,15 @@
     body.ui2 #tL .tb { min-width: 0; min-height: 50px; padding: 4px 2px; border: 0; border-radius: 12px; background: none; color: var(--t2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; font-weight: 700; line-height: 1.15; text-align: center; transition: background .15s }
     body.ui2 #tL .tb .ti { font-size: 15px; width: auto; height: 20px; display: flex } body.ui2 #tL .tb .ic { width: 20px; height: 20px } body.ui2 #tL .tb .tl { overflow: hidden; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
     body.ui2 #tL .tb:hover { background: var(--fill); color: var(--tx) } body.ui2 #tL .tb.on { background: var(--onb) !important; color: var(--ont) !important }
-    body.ui2 #lp .br { padding: 0 6px; gap: 8px; align-items: center } body.ui2 #lp #ltB { display: none } body.ui2 #lp .br span { font-size: 11px !important; color: var(--t2) !important; font-weight: 700 } body.ui2 #lp #bsV { color: var(--tx) !important; min-width: 10px; font: 800 13px/1 inherit; font-family: inherit }
+    body.ui2 #lp .br { padding: 0 6px; gap: 8px; align-items: center } body.ui2 #lp #ltB { display: none } body.ui2 #lp .br span { font-size: 11px !important; color: var(--t2) !important; font-weight: 700 } body.ui2 #lp #bsV { color: var(--tx) !important; min-width: 10px; font-weight: 800; font-size: 13px; line-height: 1; font-family: inherit }
     .lpm { margin: 0 2px } .lpm summary { list-style: none; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--t2); min-height: 30px; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 10px } .lpm summary::-webkit-details-marker { display: none } .lpm summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg) translate(-1px, -1px) } .lpm[open] summary::after { transform: rotate(225deg) translate(-2px, -2px) } .lpm summary:hover { background: var(--fill); color: var(--tx) }
     .lpm .lps { padding: 6px 0 4px !important } body.ui2 .lpm .lpt { font-size: 11.5px; margin: 6px 0 } body.ui2 .lpm .hsel { font-size: 12px } body.ui2 .lpm .ck { gap: 5px; margin-bottom: 5px; font-size: 12px; flex-wrap: wrap; align-items: center } body.ui2 .lpm .ck input[type=number] { width: 40px !important; min-height: 28px } body.ui2 .lpm .ck span { min-width: 14px }
 
     /* ---------- the slice editor: a card of its own, opened when it is wanted ---------- */
     body.ui2 #e2 #cnc2D { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; margin: 0; min-height: 40px; padding: 0 18px; border-radius: 14px; white-space: nowrap }   /* over the grid: in the header it would push the grid down in the middle of a shape */
     body.ui2 #e2 { position: absolute; left: calc(var(--gap) + 160px); top: calc(var(--gap) + 52px); bottom: calc(var(--gap) + 66px); width: min(360px, 30vw); border-radius: 20px; z-index: 19; overflow: hidden; background: var(--solid) }
-    body.ui2 .wh { background: none; border: 0; padding: 8px; gap: 4px; align-items: center; flex-wrap: wrap } body.ui2 :is(.sa, .wb, .snav button) { min-width: 34px; min-height: 34px; padding: 0 7px; border: 0; border-radius: 10px; background: none; color: var(--t2); font: 800 13px/1 inherit; font-family: inherit; display: inline-flex; align-items: center; justify-content: center } body.ui2 :is(.sa, .wb, .snav button):hover { background: var(--fill2); color: var(--tx) } body.ui2 :is(.sa, .wb).on { background: var(--fill2); color: var(--tx) } body.ui2 .sa.on { background: var(--onb); color: var(--ont) } body.ui2 :is(.wb, .snav button) .ic { width: 18px; height: 18px }
-    body.ui2 .snav { margin-left: auto; align-items: center; gap: 2px } body.ui2 .snav span { font: 700 12px/1 inherit; font-family: inherit; color: var(--tx); min-width: 52px; text-align: center }
+    body.ui2 .wh { background: none; border: 0; padding: 8px; gap: 4px; align-items: center; flex-wrap: wrap } body.ui2 :is(.sa, .wb, .snav button) { min-width: 34px; min-height: 34px; padding: 0 7px; border: 0; border-radius: 10px; background: none; color: var(--t2); font-weight: 800; font-size: 13px; line-height: 1; font-family: inherit; display: inline-flex; align-items: center; justify-content: center } body.ui2 :is(.sa, .wb, .snav button):hover { background: var(--fill2); color: var(--tx) } body.ui2 :is(.sa, .wb).on { background: var(--fill2); color: var(--tx) } body.ui2 .sa.on { background: var(--onb); color: var(--ont) } body.ui2 :is(.wb, .snav button) .ic { width: 18px; height: 18px }
+    body.ui2 .snav { margin-left: auto; align-items: center; gap: 2px } body.ui2 .snav span { font-weight: 700; font-size: 12px; line-height: 1; font-family: inherit; color: var(--tx); min-width: 52px; text-align: center }
     body.ui2 #cw { background: color-mix(in srgb, var(--b0) 60%, transparent); border-radius: 0 0 19px 19px }
 
     /* ---------- the 3D view's own small controls ---------- */
@@ -1395,7 +1395,7 @@
 
     /* ---------- dock ---------- */
     #dock { position: absolute; left: calc(50% + (var(--fl) - var(--fr)) / 2); bottom: var(--gap); transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 20px; z-index: 12; max-width: calc(100% - 16px); transition: left .25s ease }
-    #dock button { min-width: 62px; height: 50px; padding: 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 15px; background: transparent; color: var(--tx); font: 700 11px/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; transition: background .15s, transform .1s, color .15s }
+    #dock button { min-width: 62px; height: 50px; padding: 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 15px; background: transparent; color: var(--tx); font-weight: 700; font-size: 11px; line-height: 1; font-family: inherit; white-space: nowrap; cursor: pointer; transition: background .15s, transform .1s, color .15s }
     #dock button i { font-style: normal; font-size: 16px; line-height: 0 } #dock .ic { width: 22px; height: 22px } #dock button:hover { background: var(--fill2); transform: translateY(-2px) } #dock button:active { transform: scale(.94) } #dock button.on { background: var(--ac); color: var(--act) }
 
     /* ---------- timeline: appears once there is something to play ---------- */
@@ -1404,7 +1404,7 @@
     body.ui2 #abar .fb { height: 34px; padding: 0 9px; font-size: 12px; font-weight: 700; border: 0; border-radius: 11px; background: none; color: var(--tx) !important; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap } body.ui2 #abar .fb:hover { background: var(--fill2) } body.ui2 #abar .fb.on { background: var(--onb); color: var(--ont) !important }
     body.ui2 #abar :is(#bFPrev, #plB, #bFNext) { width: 36px; padding: 0; justify-content: center; font-size: 0; gap: 0; flex: none } body.ui2 #abar :is(#bFPrev, #plB, #bFNext) .ic { width: 18px; height: 18px } body.ui2 #abar #plB { background: var(--ac); color: var(--act) !important; border-radius: 50%; width: 34px }
     body.ui2 #abar #bFNext .ic + .ic, body.ui2 #abar #bFPrev .ic + .ic { display: none }
-    body.ui2 #abar .hs { width: 1px; height: 20px; background: var(--line); margin: 0 3px } body.ui2 #abar #fsl { min-width: 70px } body.ui2 #abar #flbl { font: 800 12px/1 inherit; font-family: inherit; color: var(--tx); min-width: 34px; text-align: center } body.ui2 #abar #fpsIn { width: 38px }
+    body.ui2 #abar .hs { width: 1px; height: 20px; background: var(--line); margin: 0 3px } body.ui2 #abar #fsl { min-width: 70px } body.ui2 #abar #flbl { font-weight: 800; font-size: 12px; line-height: 1; font-family: inherit; color: var(--tx); min-width: 34px; text-align: center } body.ui2 #abar #fpsIn { width: 38px }
 
     /* ---------- right: tabs and sections ---------- */
     body.ui2 #rp { position: absolute; right: var(--gap); top: calc(var(--gap) + 122px); bottom: var(--gap); left: auto; width: 304px; border-radius: 20px; padding: 0 0 8px; overflow: hidden auto; z-index: 20; scrollbar-width: thin; scrollbar-color: var(--fill2) transparent; display: block; transition: none }
@@ -1414,7 +1414,7 @@
     body.ui2 #hslP { height: 110px; border-radius: 14px; border: 0; cursor: crosshair } body.ui2 #hueB { height: 16px; border-radius: 8px; border: 0; margin-top: 8px !important; cursor: ew-resize } body.ui2 #cPrev { gap: 7px; margin-top: 8px !important; align-items: center } body.ui2 #cSw { width: 38px; height: 38px; border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line) } body.ui2 #cPrev .hb { min-height: 38px; min-width: 38px; border: 0; border-radius: 12px; background: var(--fill); color: var(--tx); display: flex; align-items: center; justify-content: center; font-size: 14px } body.ui2 #cHx { min-height: 38px; text-transform: uppercase }
     body.ui2 .mpl { gap: 5px; margin-top: 8px } body.ui2 .mp { width: 23px; height: 23px; border-radius: 7px; border: 0; box-shadow: inset 0 0 0 1px var(--line); transition: transform .1s } body.ui2 .mp:hover { transform: scale(1.18) } body.ui2 .mp.on { box-shadow: 0 0 0 2px var(--b1), 0 0 0 4px var(--tx) }
     body.ui2 #rp .sr { gap: 6px; align-items: center } body.ui2 #rp .sr label { color: var(--t2); font-size: 12px; font-weight: 700 } body.ui2 #rp .sr input[type=number] { flex: 1; width: 40px } body.ui2 #rp .br { gap: 8px; align-items: center } body.ui2 #rp .br span { font-size: 12px !important; font-weight: 600 }
-    body.ui2 .bv { font: 700 12px/1 inherit; font-family: inherit; color: var(--tx); min-width: 22px; text-align: right }
+    body.ui2 .bv { font-weight: 700; font-size: 12px; line-height: 1; font-family: inherit; color: var(--tx); min-width: 22px; text-align: right }
 
     /* pictures of what a press makes: generators, dioramas, motions */
     body.ui2 #gnG.gcat { display: block } body.ui2 #gnG .gg, body.ui2 #agG { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px }
@@ -1430,9 +1430,9 @@
 
     /* ---------- dialogs and messages ---------- */
     body.ui2 .mbg { background: rgba(6, 7, 10, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding: 14px; box-sizing: border-box } body.ui2 .mod { background: var(--solid); border: 1px solid var(--line); border-radius: 24px; padding: 20px; box-shadow: 0 24px 80px rgba(0, 0, 0, .45); animation: pop .18s ease-out; box-sizing: border-box; max-width: 100% } body.ui2 .mod h2 { font-size: 18px; font-weight: 800; color: var(--tx); display: flex; align-items: center; gap: 8px; margin: 0 0 14px } body.ui2 .mc { min-width: 36px; min-height: 36px; border: 0; border-radius: 12px; background: var(--fill); color: var(--tx); display: inline-flex; align-items: center; justify-content: center; font-size: 14px } body.ui2 .mc:hover { background: var(--fill2) } body.ui2 .eo { justify-content: flex-start; padding: 6px 14px; min-height: 46px; text-align: left; margin-bottom: 6px } body.ui2 .eo .ei { width: auto; font-size: 17px }
-    body.ui2 #bgM .mod { width: 400px } body.ui2 #bgM .mod > * { display: flex; flex-wrap: wrap; align-items: center; gap: 10px } body.ui2 #bgM .mod span, body.ui2 #bgM label, body.ui2 #exM .mod label { font-size: 12px !important; font-weight: 700; color: var(--t2) !important; white-space: nowrap } body.ui2 input[type=file] { font-size: 12px; color: var(--t2); max-width: 100%; min-width: 0 } body.ui2 input[type=file]::file-selector-button { min-height: 34px; padding: 0 12px; margin-right: 8px; border: 0; border-radius: 10px; background: var(--fill2); color: var(--tx); font: 700 12px/1 inherit; cursor: pointer }
+    body.ui2 #bgM .mod { width: 400px } body.ui2 #bgM .mod > * { display: flex; flex-wrap: wrap; align-items: center; gap: 10px } body.ui2 #bgM .mod span, body.ui2 #bgM label, body.ui2 #exM .mod label { font-size: 12px !important; font-weight: 700; color: var(--t2) !important; white-space: nowrap } body.ui2 input[type=file] { font-size: 12px; color: var(--t2); max-width: 100%; min-width: 0 } body.ui2 input[type=file]::file-selector-button { min-height: 34px; padding: 0 12px; margin-right: 8px; border: 0; border-radius: 10px; background: var(--fill2); color: var(--tx); font-weight: 700; font-size: 12px; line-height: 1; font-family: inherit; cursor: pointer }
     body.ui2 #vxToast { bottom: calc(var(--gap) + var(--tlh, 0px) + 104px); left: calc(50% + (var(--fl) - var(--fr)) / 2); background: var(--solid); border: 1px solid var(--line); border-radius: 16px; padding: 11px 18px; color: var(--tx); font-weight: 700; box-shadow: var(--sh); text-align: center; max-width: min(440px, calc(100% - 24px)); box-sizing: border-box }
-    body.ui2 #progBar { background: var(--solid); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh); min-width: 220px } body.ui2 #progBar .bar { border-radius: 3px; overflow: hidden } body.ui2 #_tip { background: var(--solid) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; padding: 6px 10px !important; font: 600 12px/1.45 inherit !important; font-family: inherit !important; color: var(--tx) !important; box-shadow: var(--sh) }
+    body.ui2 #progBar { background: var(--solid); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh); min-width: 220px } body.ui2 #progBar .bar { border-radius: 3px; overflow: hidden } body.ui2 #_tip { background: var(--solid) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; padding: 6px 10px !important; font-weight: 600; font-size: 12px; line-height: 1.45; font-family: inherit !important; font-family: inherit !important; color: var(--tx) !important; box-shadow: var(--sh) }
 
     /* ---------- light panel ---------- */
     #ltP { position: absolute; left: calc(50% + (var(--fl) - var(--fr)) / 2); bottom: calc(var(--gap) + var(--tlh, 0px) + 70px); transform: translateX(-50%); width: min(352px, calc(100% - 16px)); padding: 12px 14px 14px; border-radius: 20px; z-index: 13; font-size: 12px; max-height: calc(100% - 100px); overflow-y: auto } #ltP[hidden] { display: none }
@@ -1455,7 +1455,7 @@
     #phB .phr label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; min-height: 28px } #phB .phl { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 } #phB .phl button { flex: 1 1 auto; min-height: 34px; padding: 0 8px; font-size: 11.5px }
     #phB .phb { display: grid; grid-template-columns: 1fr 1.25fr 38px; gap: 6px } #phB .phb .hsel { min-height: 42px; font-size: 11.5px; min-width: 0; padding: 0 24px 0 10px; background-position: right 5px center } #phB .phgo { background: var(--ac); color: var(--act); min-height: 42px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px } #phB .phgo:hover { filter: brightness(1.08); background: var(--ac) }
     #phB .phn { position: relative; margin-top: 10px; font-size: 11px; color: var(--t2); padding-top: 7px } #phB .phn i { position: absolute; left: 0; top: 0; height: 3px; background: var(--ac); border-radius: 2px; width: 0 }
-    #blB { left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 8px 8px 16px; border-radius: 20px; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; max-width: calc(100% - 20px); width: max-content } body.blast #blB { display: flex } #blB b { font: 800 16px/1 inherit; font-family: inherit; color: var(--ax, var(--ac)); white-space: nowrap } #blB #blR { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap } #blB #blR:not(:disabled) { background: var(--ac); color: var(--act) } #blB #blR:disabled { opacity: .4 } #blB .phx { min-width: 42px; min-height: 42px }
+    #blB { left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 8px 8px 16px; border-radius: 20px; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; max-width: calc(100% - 20px); width: max-content } body.blast #blB { display: flex } #blB b { font-weight: 800; font-size: 16px; line-height: 1; font-family: inherit; color: var(--ax, var(--ac)); white-space: nowrap } #blB #blR { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap } #blB #blR:not(:disabled) { background: var(--ac); color: var(--act) } #blB #blR:disabled { opacity: .4 } #blB .phx { min-width: 42px; min-height: 42px }
     #wkPad.lk { cursor: none } #wkX { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; background: linear-gradient(#fff, #fff) center/18px 2px no-repeat, linear-gradient(#fff, #fff) center/2px 18px no-repeat; mix-blend-mode: difference; pointer-events: none }
     #wkS { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); background: rgba(10, 12, 20, .25); opacity: 0; pointer-events: none; transition: opacity .15s } #wkS.on { opacity: 1 } #wkS i { position: absolute; left: 30px; top: 30px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .75) }
     #wkB { left: 50%; bottom: var(--gap); transform: translateX(-50%); padding: 6px; border-radius: 18px; gap: 5px; align-items: center; max-width: calc(100% - 12px) } body.walk #wkB { display: flex } #wkB button { width: 42px; height: 42px; padding: 0; font-size: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center } #wkH { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 3px } #wkB #wkH button { width: 34px; height: 36px; border-radius: 10px } #wkH::-webkit-scrollbar { display: none } #wkB #wkH button.on { box-shadow: 0 0 0 2px var(--b1), 0 0 0 4px var(--tx) }
@@ -1482,6 +1482,7 @@
       body.photo #phB { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto } #phB .phr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px } #phB .phr label { grid-template-columns: 1fr; gap: 0 } #phB .phr label span { font-size: 11px; line-height: 1 }
       #blB { flex-wrap: wrap; justify-content: center; width: calc(100% - 20px); padding: 10px } #blB .blh { width: 100%; text-align: center }
     }
+    #abtM p { text-wrap: pretty } #abtM #abtDesc { text-wrap: balance } #abtM p a { color: var(--ax, var(--ac)); text-decoration: underline; text-underline-offset: 2px }
     @media (max-width: 385px) { body.ui2 #hd { gap: 4px } body.ui2 #hd .hb { min-width: 34px; padding: 0 5px } body.ui2 #hd .grp { padding: 3px } body.ui2 #hd .grp:has(> h1) { display: none } #dock button { width: 58px; font-size: 10.5px; letter-spacing: -.02em } body.ui2 #tL { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
     @media (prefers-reduced-motion: reduce) { body.ui2 *, body.ui2 *::after { transition-duration: .01s !important } .mo9 i, .mo9 { animation: none !important } }
 /*</site:ui.css>*/
@@ -1492,13 +1493,13 @@
     #atM [hidden] { display: none !important } #atM button { font-family: inherit; cursor: pointer; color: inherit; border: 0 } #atM button:focus-visible, #atM input:focus-visible, #atM summary:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px }
     #atM .atcard, #atM .atq, #atM .atx, #atM .atzoom, #atM #atR { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); border: 1px solid var(--line); box-shadow: var(--sh) }
     #atM .attop { position: absolute; left: 14px; top: 14px; right: 382px; display: flex; gap: 10px; justify-content: space-between; pointer-events: none } #atM .attop > * { pointer-events: auto }
-    #atM .atq { position: relative; display: flex; align-items: center; gap: 8px; width: min(380px, 100%); height: 46px; padding: 0 14px; border-radius: 23px } #atM .atq .ic svg { width: 19px; height: 19px; display: block; opacity: .8 } #atM #atQ { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: 700 14px/1 inherit; font-family: inherit } #atM #atQ::placeholder { color: var(--t2); opacity: 1 } #atM #atQ::-webkit-search-cancel-button { opacity: .5 } #atM .atq:focus-within { outline: 3px solid var(--ac); outline-offset: 1px } #atM #atQ:focus-visible { outline: 0 }
+    #atM .atq { position: relative; display: flex; align-items: center; gap: 8px; width: min(380px, 100%); height: 46px; padding: 0 14px; border-radius: 23px } #atM .atq .ic svg { width: 19px; height: 19px; display: block; opacity: .8 } #atM #atQ { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font-weight: 700; font-size: 14px; line-height: 1; font-family: inherit } #atM #atQ::placeholder { color: var(--t2); opacity: 1 } #atM #atQ::-webkit-search-cancel-button { opacity: .5 } #atM .atq:focus-within { outline: 3px solid var(--ac); outline-offset: 1px } #atM #atQ:focus-visible { outline: 0 }
     #atM #atR { display: none; position: absolute; left: 0; right: 0; top: 54px; border-radius: 18px; padding: 6px; max-height: 60vh; overflow: auto; background: var(--b2) } #atM #atR.on { display: block } #atM #atR button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 12px; background: none; font-size: 13.5px; font-weight: 700; text-align: left } #atM #atR button:hover, #atM #atR button.on { background: var(--fill2) } #atM #atR small { font-size: 11px; color: var(--t2); font-weight: 600; white-space: nowrap } #atM #atR p { margin: 10px 12px; font-size: 12.5px; color: var(--t2) }
     #atM .atx { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none } #atM .atx svg, #atM .atzoom svg { width: 20px; height: 20px; display: block }
     #atM .atzoom { position: absolute; left: 14px; bottom: 18px; border-radius: 16px; overflow: hidden; display: grid } #atM .atzoom button { width: 44px; height: 44px; display: grid; place-items: center; background: none } #atM .atzoom button:hover { background: var(--fill2) }
     #atM .atcard { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 354px; box-sizing: border-box; padding: 14px; border-radius: 24px; display: flex; flex-direction: column; gap: 11px; overflow: hidden }
     .atps, .atqk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px } #atM .atps { flex: 1; min-height: 120px; overflow-y: auto; align-content: start; margin: -4px; padding: 4px; scrollbar-width: thin }
-    .atp { position: relative; height: 84px; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--fill2); color: #fff; font: 800 12px/1.2 inherit; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: flex-end; transition: transform .12s } .atp:active { transform: scale(.97) } .atp .gi { position: absolute; inset: 0; background: url(media/at.webp) calc(var(--x) * 20%) calc(var(--y) * 50%) / 600% 300%; transition: transform .35s } .atp:hover .gi { transform: scale(1.07) } .atp .wn { position: relative; width: 100%; padding: 20px 10px 7px; background: linear-gradient(transparent, rgba(0, 0, 0, .66)); text-shadow: 0 1px 3px rgba(0, 0, 0, .5) } .atp.on { box-shadow: 0 0 0 3px var(--ac) } .atp.busy .gi { animation: atBusy 1s ease-in-out infinite alternate } @keyframes atBusy { to { opacity: .3 } }
+    .atp { position: relative; height: 84px; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--fill2); color: #fff; font-weight: 800; font-size: 12px; line-height: 1.2; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: flex-end; transition: transform .12s } .atp:active { transform: scale(.97) } .atp .gi { position: absolute; inset: 0; background: url(media/at.webp) calc(var(--x) * 20%) calc(var(--y) * 50%) / 600% 300%; transition: transform .35s } .atp:hover .gi { transform: scale(1.07) } .atp .wn { position: relative; width: 100%; padding: 20px 10px 7px; background: linear-gradient(transparent, rgba(0, 0, 0, .66)); text-shadow: 0 1px 3px rgba(0, 0, 0, .5) } .atp.on { box-shadow: 0 0 0 3px var(--ac) } .atp.busy .gi { animation: atBusy 1s ease-in-out infinite alternate } @keyframes atBusy { to { opacity: .3 } }
     #atM .atst, #atM .atseg { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: var(--fill) } #atM .atst button, #atM .atseg button { flex: 1; min-height: 38px; padding: 0 4px; border-radius: 10px; background: none; font-size: 12px; font-weight: 700; display: grid; place-items: center; line-height: 1.15 } #atM .atst button.on, #atM .atseg button.on { background: var(--onb); color: var(--ont) } #atM .atseg svg { width: 20px; height: 20px }
     #atM .atbl { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 13px; border-radius: 12px; background: var(--fill2); font-size: 12.5px; font-weight: 800; text-align: left } #atM .atbl svg { width: 18px; height: 18px; flex: none } #atM .atbl.yes { background: color-mix(in srgb, var(--ac) 22%, transparent); cursor: default; opacity: 1; color: inherit }
     #atM .atcut { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; min-height: 34px }
@@ -1509,12 +1510,12 @@
     /* the way in, on the Make tab */
     body.ui2 .atopen { position: relative; display: flex; align-items: flex-end; width: 100%; height: 118px; padding: 0; overflow: hidden; border: 0; border-radius: 16px; cursor: pointer; color: #fff; text-align: left; font-family: inherit; background: var(--fill2) } .atopen .gi { position: absolute; inset: 0; background: url(media/atlas.webp) 50% 40% / cover; transition: transform .4s } .atopen:hover .gi { transform: scale(1.05) } .atopen .tx { position: relative; width: 100%; padding: 30px 13px 11px; background: linear-gradient(transparent, rgba(8, 10, 18, .8)) } .atopen b { display: block; font-size: 15px; font-weight: 800 } .atopen small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.45; opacity: .92 } .atqk { margin-top: 7px; display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: -4px; padding: 4px } .atqk .atp { flex: 0 0 104px; height: 76px; scroll-snap-align: start; font-size: 11px } .atqk .atp .wn { padding: 16px 8px 6px }
     /* whose data the model on the canvas is made from */
-    #crd { position: absolute; z-index: 5; left: calc(var(--fl, 0px) + 18px); bottom: 46px; max-width: 300px; padding: 4px 10px; border: 0; border-radius: 11px; background: rgba(14, 17, 27, .62); color: #fff; font: 600 10px/1.45 inherit; font-family: inherit; text-align: left; cursor: pointer } #crd[hidden] { display: none }
-    @media (max-width: 1320px) { #crd { bottom: auto; top: 112px } }
+    body #v3 #crd { position: absolute; z-index: 5; left: calc(var(--fl, 0px) + 18px); bottom: 46px; max-width: 300px; padding: 4px 10px; border: 0; border-radius: 11px; background: rgba(14, 17, 27, .62); color: #fff; font-weight: 600; font-size: 10px; line-height: 1.45; font-family: inherit; text-align: left; cursor: pointer; min-height: 0 } body #v3 #crd[hidden] { display: none }
+    @media (max-width: 1320px) { body #v3 #crd { bottom: auto; top: 112px } }
     @media (max-width: 900px) {
       #atM .attop { right: 10px; left: 10px; top: calc(10px + env(safe-area-inset-top)); gap: 8px } #atM .atq { width: 0; min-width: 0; flex: 1 1 0 } #atM #atQ { width: 100% } #atM #atQ { font-size: 16px } #atM .atzoom { display: none }
       #atM .atcard { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-height: 62vh; padding: 12px 12px 0; gap: 9px; border-radius: 22px; overflow: hidden auto; scrollbar-width: none } #atM .atcard > * { flex-shrink: 0 } #atM .atgo { position: sticky; bottom: 10px; z-index: 2; box-shadow: 0 0 0 10px var(--b2), 0 -14px 12px -4px var(--b2) } #atM .atnote { padding-bottom: 12px } #atM .atps { display: flex; flex: none; min-height: 0; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none } #atM .atps .atp { flex: 0 0 112px; height: 74px; scroll-snap-align: start; font-size: 11px } #atM .atst button, #atM .atseg button { min-height: 42px } #atM .atnote { font-size: 10px }
-      #crd { left: 14px; bottom: auto; top: 108px; max-width: 64vw }
+      body #v3 #crd { left: 12px; bottom: auto; top: 108px; max-width: 64vw }
     }
     @media (prefers-reduced-motion: reduce) { #atM.on, .atp.busy .gi { animation: none } }
 /*</site:atlas.css>*/
@@ -1528,7 +1529,7 @@
     body.ui2 .cvp .on { background: var(--onb); color: var(--ont) !important }
     body.ui2 .cvp .btn.pri { background: var(--ac); color: var(--act) !important; font-weight: 800 } body.ui2 .cvp .btn.pri:hover { filter: brightness(1.07) }
     .cvp .btn:disabled { opacity: .5; cursor: progress }
-    .cvp textarea { width: 100%; box-sizing: border-box; resize: vertical; background: var(--fill); color: var(--tx); border: 0; border-radius: 12px; padding: 9px 12px; font: 600 14px/1.5 inherit; font-family: inherit; margin-bottom: 4px }
+    .cvp textarea { width: 100%; box-sizing: border-box; resize: vertical; background: var(--fill); color: var(--tx); border: 0; border-radius: 12px; padding: 9px 12px; font-weight: 600; font-size: 14px; line-height: 1.5; font-family: inherit; margin-bottom: 4px }
     body.ui2 .cvp select { min-height: 34px; padding: 0 28px 0 12px; font-size: 13px; font-weight: 700; border: 0; border-radius: 10px; color: var(--tx); background: var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") right 6px center/18px no-repeat; -webkit-appearance: none; appearance: none } body.ui2 .cvp select option { background: var(--b2) } .cvp .ck { gap: 8px; margin: 8px 0; font-size: 12px; align-items: center }
     .cvp .cvname { font-size: 11px; color: var(--t2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 0 }
     .cvp .cvtip { font-size: 11.5px; line-height: 1.6; color: var(--t2); margin: 6px 0 10px }
@@ -1928,7 +1929,7 @@
         exObj: 'Exportar OBJ + MTL', exStl: 'Exportar STL', exGlb: 'Exportar GLB', exPng: 'Exportar imagen PNG',
         exSave: 'Guardar proyecto JSON', exGIF: 'Exportar vídeo WebM', exMP4: 'Exportar vídeo MP4', exLoad: 'Abrir proyecto JSON',
         abtDesc: 'Un editor y generador de vóxeles ligero que funciona en el navegador.',
-        abtSupp: 'Invítame a un café', abtGuide: '📖 Cómo usar VoxoB', clearAll: '🗑 Borrar todo', tipClear: 'Borra todos los vóxeles de todos los fotogramas (Ctrl+Z los recupera)', cleared: 'Todo borrado', clearedS: 'Ctrl+Z (Deshacer) lo recupera.',
+        abtGuide: '📖 Cómo usar VoxoB', clearAll: '🗑 Borrar todo', tipClear: 'Borra todos los vóxeles de todos los fotogramas (Ctrl+Z los recupera)', cleared: 'Todo borrado', clearedS: 'Ctrl+Z (Deshacer) lo recupera.',
         abtCrd: 'CRÉDITOS Y LICENCIAS',
       },
       GN: { sphere: 'Esfera', torus: 'Toro', cylinder: 'Cilindro', cone: 'Cono', pyramid: 'Pirámide', octahedron: 'Octaedro', diamond: 'Diamante', cross: 'Cruz', star: 'Estrella', spiral: 'Espiral', helix: 'Hélice', mobius: 'Möbius', knot: 'Nudo', rings: 'Anillos', ripple: 'Ondas', grid: 'Cuadrícula', checkerP: 'Ajedrez', honeycomb: 'Panal', voronoi: 'Voronoi', fractal: 'Fractal', maze: 'Laberinto', steps: 'Escalera', gears: 'Engranajes', dna: 'ADN', heart: 'Corazón', random: 'Aleatorio', terrain: 'Terreno', mountain: 'Montaña', island: 'Isla', cave: 'Cueva', wave: 'Ola', crystal: 'Cristal', forest: 'Bosque', mushroom: 'Seta', castle: 'Castillo', city: 'Ciudad', temple: 'Templo', bridge: 'Puente', galaxy: 'Galaxia' },
@@ -2031,7 +2032,7 @@
         exObj: 'Exportar OBJ + MTL', exStl: 'Exportar STL', exGlb: 'Exportar GLB', exPng: 'Exportar imagem PNG',
         exSave: 'Salvar projeto JSON', exGIF: 'Exportar vídeo WebM', exMP4: 'Exportar vídeo MP4', exLoad: 'Abrir projeto JSON',
         abtDesc: 'Um editor e gerador de voxels leve que roda no navegador.',
-        abtSupp: 'Me pague um café', abtGuide: '📖 Como usar o VoxoB', clearAll: '🗑 Apagar tudo', tipClear: 'Apaga todos os voxels de todos os quadros (Ctrl+Z traz de volta)', cleared: 'Tudo apagado', clearedS: 'Ctrl+Z (Desfazer) traz de volta.',
+        abtGuide: '📖 Como usar o VoxoB', clearAll: '🗑 Apagar tudo', tipClear: 'Apaga todos os voxels de todos os quadros (Ctrl+Z traz de volta)', cleared: 'Tudo apagado', clearedS: 'Ctrl+Z (Desfazer) traz de volta.',
         abtCrd: 'CRÉDITOS E LICENÇAS',
       },
       GN: { sphere: 'Esfera', torus: 'Toro', cylinder: 'Cilindro', cone: 'Cone', pyramid: 'Pirâmide', octahedron: 'Octaedro', diamond: 'Diamante', cross: 'Cruz', star: 'Estrela', spiral: 'Espiral', helix: 'Hélice', mobius: 'Möbius', knot: 'Nó', rings: 'Anéis', ripple: 'Ondas', grid: 'Grade', checkerP: 'Xadrez', honeycomb: 'Colmeia', voronoi: 'Voronoi', fractal: 'Fractal', maze: 'Labirinto', steps: 'Escada', gears: 'Engrenagens', dna: 'DNA', heart: 'Coração', random: 'Aleatório', terrain: 'Terreno', mountain: 'Montanha', island: 'Ilha', cave: 'Caverna', wave: 'Onda', crystal: 'Cristal', forest: 'Floresta', mushroom: 'Cogumelo', castle: 'Castelo', city: 'Cidade', temple: 'Templo', bridge: 'Ponte', galaxy: 'Galáxia' },
@@ -2134,7 +2135,7 @@
         exObj: '导出 OBJ + MTL', exStl: '导出 STL', exGlb: '导出 GLB', exPng: '导出 PNG 图片',
         exSave: '保存 JSON 项目', exGIF: '导出 WebM 视频', exMP4: '导出 MP4 视频', exLoad: '读取 JSON 项目',
         abtDesc: '在浏览器中运行的轻量体素编辑器与生成器。',
-        abtSupp: '请我喝杯咖啡（支持）', abtGuide: '📖 使用指南', clearAll: '🗑 全部清除', tipClear: '清除所有帧中的全部体素（Ctrl+Z 可恢复）', cleared: '已全部清除', clearedS: '按 Ctrl+Z（撤销）即可恢复。',
+        abtGuide: '📖 使用指南', clearAll: '🗑 全部清除', tipClear: '清除所有帧中的全部体素（Ctrl+Z 可恢复）', cleared: '已全部清除', clearedS: '按 Ctrl+Z（撤销）即可恢复。',
         abtCrd: '致谢与许可',
       },
       GN: { sphere: '球体', torus: '圆环', cylinder: '圆柱', cone: '圆锥', pyramid: '金字塔', octahedron: '八面体', diamond: '钻石', cross: '十字', star: '星星', spiral: '螺旋', helix: '双螺旋', mobius: '莫比乌斯', knot: '绳结', rings: '双环', ripple: '波纹', grid: '网格', checkerP: '棋盘格', honeycomb: '蜂巢', voronoi: '泰森多边形', fractal: '分形', maze: '迷宫', steps: '阶梯', gears: '齿轮', dna: 'DNA', heart: '爱心', random: '随机', terrain: '地形', mountain: '山', island: '岛', cave: '洞穴', wave: '波浪', crystal: '水晶', forest: '森林', mushroom: '蘑菇', castle: '城堡', city: '城市', temple: '神殿', bridge: '桥', galaxy: '银河' },
@@ -2288,7 +2289,7 @@
         exMP4: 'Export MP4 Video',
         exLoad: 'Load JSON Project',
         abtDesc: 'A lightweight, browser-based voxel editor and generator.',
-        abtSupp: 'Buy Me a Coffee', abtGuide: '📖 How to use VoxoB', clearAll: '🗑 Clear all', tipClear: 'Clear every voxel in every frame (Ctrl+Z brings it back)', cleared: 'Cleared everything', clearedS: 'Ctrl+Z (Undo) brings it back.',
+        abtGuide: '📖 How to use VoxoB', clearAll: '🗑 Clear all', tipClear: 'Clear every voxel in every frame (Ctrl+Z brings it back)', cleared: 'Cleared everything', clearedS: 'Ctrl+Z (Undo) brings it back.',
         abtCrd: 'CREDITS & LICENSES',
       },
       ja: {
@@ -2325,7 +2326,7 @@
         exMP4: 'MP4 動画エクスポート',
         exLoad: 'JSON プロジェクト読込',
         abtDesc: 'ブラウザで動く軽量なボクセルエディタ＆ジェネレーター',
-        abtSupp: 'コーヒーを奢る（支援）', abtGuide: '📖 使い方ガイド', clearAll: '🗑 全消去', tipClear: '全フレームのボクセルをすべて消します（Ctrl+Z で戻せます）', cleared: 'すべて消去しました', clearedS: 'Ctrl+Z（戻す）で元に戻せます。',
+        abtGuide: '📖 使い方ガイド', clearAll: '🗑 全消去', tipClear: '全フレームのボクセルをすべて消します（Ctrl+Z で戻せます）', cleared: 'すべて消去しました', clearedS: 'Ctrl+Z（戻す）で元に戻せます。',
         abtCrd: 'クレジット & ライセンス',
       }
     };
@@ -2363,10 +2364,10 @@
         'lbBgTp': 'bgType', 'opSol': 'bgSolid', 'opGra': 'bgGrad', 'opChk': 'bgCheck', 'lbBgIm': 'bgImg', 'bBgClr': 'bgClear',
         'lbExFn': 'exFilename', 'exObj': 'exObj', 'exStl': 'exStl', 'exGlb': 'exGlb', 'exPng': 'exPng',
         'bFPrev': 'prev', 'bFNext': 'next', 'bFAdd': 'add', 'bFDup': 'dup', 'bFDel': 'del', 'bFCpy': 'fcopy', 'bFPst': 'fpaste', 'bFWork': 'work',
-        'hMT': 'mTools', 'hMS': 'mSet', 'bCnc': 'cancelBtn', 'bCamRes': 'resetCam', 'abtDesc': 'abtDesc', 'abtSupp': 'abtSupp', 'abtCrd': 'abtCrd', 'abtGuide': 'abtGuide', 'hClr': 'clearAll'
+        'hMT': 'mTools', 'hMS': 'mSet', 'bCnc': 'cancelBtn', 'bCamRes': 'resetCam', 'abtDesc': 'abtDesc', 'abtCrd': 'abtCrd', 'abtGuide': 'abtGuide', 'hClr': 'clearAll'
       };
       // the About dialog is declared after this script, so on the first call label it once the page has loaded
-      const labelAbout = () => { ['abtDesc', 'abtSupp', 'abtCrd', 'abtGuide'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = T(id) }); const g = document.getElementById('abtGuide'); if (g) g.href = '/' + lang + '/' };
+      const labelAbout = () => { ['abtDesc', 'abtCrd', 'abtGuide'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = T(id) }); const g = document.getElementById('abtGuide'); if (g) g.href = '/' + lang + '/' };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labelAbout, { once: true }); else labelAbout();
       Object.entries(ids).forEach(([id, k]) => {
         const el = document.getElementById(id);
@@ -4692,23 +4693,14 @@
       </p>
       <p style="font-size: 11px; color: var(--t2); margin-bottom: 12px;">© Ike mfr</p>
       <a id="abtGuide" href="/ja/" target="_blank" rel="noopener"
-         class="eo" style="justify-content: center; text-decoration: none; font-size: 12px; font-weight: bold; text-align: center;">📖 使い方ガイド</a>
-
-      <div style="margin-bottom: 16px;">
-        <a href="https://buymeacoffee.com/ike_mfr" target="_blank" 
-           style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #FFDD00; color: #000000; padding: 12px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 12.5px; transition: 0.2s; border: none; cursor: pointer;">
-          <span style="font-size: 16px;">☕</span>
-          <span id="abtSupp" style="color: #000000;">Buy Me a Coffee</span>
-        </a>
-      </div>
+         class="eo" style="justify-content: center; text-decoration: none; font-size: 12px; font-weight: bold; text-align: center; margin-bottom: 16px;">📖 使い方ガイド</a>
 
       <div style="background: var(--fill); border-radius: 12px; padding: 10px 12px;">
         <div id="abtCrd" style="font-size: 10px; color: var(--t3); margin-bottom: 4px;">CREDITS & LICENSES</div>
         <p style="font-size: 10px; color: var(--t2); line-height: 1.4;">
           Powered by <b>Three.js</b><br>
           Copyright © 2010-2023 three.js authors<br>
-          Released under the <a href="https://github.com/mrdoob/three.js/blob/master/LICENSE" target="_blank"
-            style="color: var(--ax, var(--ac)); text-decoration: none;">MIT License</a>.
+          Released under the <a href="https://github.com/mrdoob/three.js/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.
         </p>
         <p id="abtMap" style="font-size: 10px; color: var(--t2); line-height: 1.5; margin-top: 8px;">
           <b>Maps</b>: Natural Earth (public domain) ・ Terrain Tiles by Mapzen on AWS: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, © Kartverket (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), © Commonwealth of Australia (Geoscience Australia) 2017 (CC BY 4.0)<br>
@@ -6190,7 +6182,8 @@
 
     // ---------- pictures as numbers ----------
     async function pixels(blob) {
-      const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const im = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(() => createImageBitmap(blob)),   // older Safari knows no options
+        c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
       const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); im.close && im.close(); return { w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data };
     }
     // several downloads at a time, with a count for the button
@@ -7285,7 +7278,7 @@
       catch (e) { if (!job.off) { console.warn(e); vxToast(t().net) } } finally { if (busy === job) busy = null; idle() }
     }
     const idle = () => { const go = $('atGo'); go.classList.remove('busy'); go.style.removeProperty('--p'); go.textContent = t().make };
-    function place(r) { VoxoBWorlds.put(r) }
+    function place(r) { const c = r.cam.slice(); if (viewAsp() < .85) c[2] *= 1.28; VoxoBWorlds.put({ ...r, cam: c }) }   // upright windows: step back until both sides are in
     async function quick(id, b) { if (b.classList.contains('busy')) return; b.classList.add('busy'); try { const [, , , , o = {}] = PLACES[id]; let c = null; if (o.a) { names = names || await A.load('names.json', 'json'); c = outline(o.a) } pick = id; const r = await build(frameOf(id), { n: 128, st: o.st || 'nat', cut: c ? c[10] : null }); place(r); vxToast(F(t().made, nameOf(id))); if (matchMedia('(max-width: 900px)').matches) $('rp').classList.remove('on') } catch (e) { console.warn(e); vxToast(t().net) } b.classList.remove('busy') }
 
     // ---------- opening, moving, closing ----------
