@@ -38,6 +38,7 @@ if (want('editing')) {
   console.log('editing');
   const { p, ctx, errs } = await open();
   await p.evaluate(() => { Object.keys(V()).forEach((k) => { const [x, y, z] = pv_(k); delV(x, y, z) }); undoSt = []; redoSt = []; rebMesh(); d2D(); uCnt() });
+  await p.click('#hTog2D'); await p.waitForTimeout(150);   // the slice editor starts closed
   const cv = await p.locator('#c2d').boundingBox();
   const at = (gx, gy) => [cv.x + cv.width * (gx + .5) / 16, cv.y + cv.height * (gy + .5) / 16];
   const tap = async (gx, gy) => { const [x, y] = at(gx, gy); await p.mouse.click(x, y) };
@@ -270,7 +271,7 @@ if (want('more')) {
   const rs = await p.evaluate(() => { W = H = D = 16; $('sW').value = $('sH').value = $('sD').value = 16; frames = [{ v: {}, ws: false, cam: null }, { v: { '15,0,15': { c: '#fff', a: 255 }, '2,0,2': { c: '#fff', a: 255 } }, ws: false, cam: null }]; curFrame = 0; rebMesh(); $('sW').value = 8; $('sD').value = 8; appSz(); return Object.keys(frames[1].v).join('|') });
   ok(rs === '2,0,2', 'resize clips the other frames too: ' + rs);
   // a big slice fits the 2D panel
-  const sl = await p.evaluate(() => { $('sW').value = $('sH').value = $('sD').value = 256; appSz(); rs2(); d2D(); return [c2.width, c2.height, $('cw').clientWidth, $('cw').clientHeight].join() });
+  const sl = await p.evaluate(() => { if (!show2D) tog2D(); $('sW').value = $('sH').value = $('sD').value = 256; appSz(); rs2(); d2D(); return [c2.width, c2.height, $('cw').clientWidth, $('cw').clientHeight].join() });
   const [cw2, ch2, pw, ph] = sl.split(',').map(Number); ok(cw2 <= pw && ch2 <= ph && cw2 >= 256, `256 slice fits the panel: ${cw2}×${ch2} in ${pw}×${ph}`);
   // typing in the text box does not switch tools; Space on a focused button does not play
   const ty = await p.evaluate(() => { setTool('pen'); return true }); await p.evaluate(() => { $('cvTe').click() }); await p.locator('#cvTx').fill(''); await p.locator('#cvTx').type('lrgb e');

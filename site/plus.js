@@ -173,7 +173,7 @@
       const luck = document.createElement('button'); luck.className = 'gb gluck'; luck.textContent = t('luck');
       luck.onclick = () => { const pool = [...CAT.build, ...CAT.things, ...CAT.nature]; gen(pool[Math.floor(Math.random() * pool.length)]); resetCam(); snd('gen') }; g.appendChild(luck);
       const seen = new Set();
-      const add = (id, box) => { const d = GENS.find(x => x.id === id); if (!d || seen.has(id)) return; seen.add(id); const b = document.createElement('button'); b.className = 'gb'; b.innerHTML = `<span class="gi">${d.i}</span>${String((GN[lang] || GN.en)[id] || id).normalize('NFKC')}`; b.onclick = () => { gen(id); snd('gen') }; box.appendChild(b) };
+      const add = (id, box) => { const d = GENS.find(x => x.id === id); if (!d || seen.has(id)) return; seen.add(id); const b = document.createElement('button'); b.className = 'gb'; b.dataset.g = id; b.innerHTML = `${VoxoBPics.gen(id)}${String((GN[lang] || GN.en)[id] || id).normalize('NFKC')}`; b.onclick = () => { gen(id); snd('gen') }; box.appendChild(b) };
       for (const [c, ids] of Object.entries(CAT)) { const h = document.createElement('div'); h.className = 'gch'; h.textContent = t('cats')[c]; g.appendChild(h); const box = document.createElement('div'); box.className = 'gg'; g.appendChild(box); ids.forEach(id => add(id, box)) }
       const rest = GENS.filter(d => !seen.has(d.id)); if (rest.length) { const box = document.createElement('div'); box.className = 'gg'; g.appendChild(box); rest.forEach(d => add(d.id, box)) }
     };
@@ -365,7 +365,7 @@
       toast('✨ ' + h, s); snd('gen'); schedSave(); depth = 0;
     }
     window.nextMove = nextMove;
-    const nb = document.createElement('button'); nb.className = 'hb'; nb.id = 'hNx'; nb.style.color = 'var(--a3)'; nb.onclick = nextMove; $('hR').after(nb);
+    const nb = document.createElement('button'); nb.className = 'hb'; nb.id = 'hNx'; nb.onclick = nextMove; $('hR').after(nb);
     document.addEventListener('keydown', e => { if (e.key && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); nextMove() } });
 
 

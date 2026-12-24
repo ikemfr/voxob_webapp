@@ -173,7 +173,7 @@
       try {
         mats(); volume(); if (shDirty) fitSun(); if (w) { ren.setPixelRatio(1); ren.setSize(w, h, false); cam.aspect = w / h; if (w / h < as) cam.fov = 45 * Math.min(1.5, Math.pow(as / (w / h), .45)); cam.updateProjectionMatrix() } else { w = cvs[0]; h = cvs[1] } camera(cam); P.n = 0; strip = 0; let ks = Math.max(1, Math.round(w * h / 5e5)); let lt = performance.now();
         while (P.n < spp && !stop) { step(cam, w, h, ks); if (strip === 0 && (P.n < 8 || P.n % 6 === 0)) develop(); await new Promise(r => setTimeout(r, 0)); const n = performance.now(), d = n - lt; lt = n; if (strip === 0) ks = Math.max(1, Math.min(64, d > 90 ? Math.ceil(ks * 1.5) : d < 25 ? ks - 1 : ks)); $('phP').style.width = P.n / spp * 100 + '%'; $('phN').textContent = t('busy')(Math.round(P.n / spp * 100)) }
-        if (stop) return null; develop(); const blob = await new Promise(r => c3.toBlob(r, 'image/png')); return blob;
+        if (stop) return null; develop(); const blob = await new Promise(r => c3.toBlob(r, 'image/png')); return stampBlob(blob);
       } finally { busy = null; cam.fov = 45; cam.aspect = as; ren.setPixelRatio(pr); onR(); key = ''; P.n = 0; needR = true; ui() }
     }
     $('phGo').onclick = async () => { const [, w, h] = SIZES[+$('phZ').value], b = await save(w, h); if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = exFn() + '-photo.png'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4); snd('done'); if (window.vxToast) vxToast('📸 ' + t('done'), '') };

@@ -5,11 +5,13 @@ VoxoB is a lightweight, browser-based 3D voxel editor and procedural generator.
 No installation required. Run instantly in your browser.
 
 ![Six dioramas made in VoxoB, taken in its photo mode](media/worlds.jpg)
+![Tokyo Station, Mount Fuji, Osaka Castle, Shinjuku, the Grand Canyon and Italy, made from real map data](media/places.jpg)
 
 **[🌐 Play VoxoB Live](https://VoxoB.vercel.app/)**
 
 ## ✨ Key Features
-* **Zero Friction:** 100% Client-side application. No server, no login, no installation.
+* **Zero Friction:** 100% Client-side application. No login, no installation; your models never leave your device.
+* **Real places:** pick a spot on the map and it becomes voxels: terrain anywhere on Earth, plus the real buildings, roads and parks of 446 Japanese cities and wards. Eighteen famous places (Mount Fuji, Tokyo Station, the Grand Canyon…) appear at one press; countries and prefectures can be cut out along their borders; night, height-band and white-model looks. [Where the data comes from](#-map-data).
 * **Six dioramas:** Shrine island, Castle hill, Neon city, Volcano, Snowy cabin and Sky island; one tap each, different every time.
 * **Light (T):** sun shadows, soft corner shading, a sky for every hour, stars, and colours that really light up their surroundings.
 * **Photo mode (P):** a progressive path tracer running in WebGL 2 with noise removal, depth of field, floor reflection, five looks and PNGs up to 3840×2160. No AI, nothing uploaded.
@@ -30,7 +32,8 @@ No installation required. Run instantly in your browser.
 ## 🛠 Technology Stack
 * **Graphics:** [Three.js](https://threejs.org/) (WebGL)
 * **Core:** Vanilla JavaScript, HTML5, CSS3
-* **Architecture:** Built entirely within a single `.html` file for extreme portability and ease of deployment.
+* **Architecture:** Built entirely within a single `.html` file for extreme portability and ease of deployment (the parts in `site/` are put in by `node site/inline.mjs`). Outlines, names and the 18 ready-made places are in `maps/`, button pictures in `media/`.
+* **Tests:** `node tests/all.mjs`
 
 ## 🚀 How to Use
 1. Visit the [Live App](https://VoxoB.vercel.app/).
@@ -39,6 +42,15 @@ No installation required. Run instantly in your browser.
 4. Import images, videos, and 3D models and automatically convert them into voxels.
 5. Export your work via the **Export** button in the header.
 
+## 🗺 Map data
+Only public domain data and data under CC BY 4.0 is used. The browser loads it from its publishers (AWS and PLATEAU) while the map is open or a place is being made; your models are never sent.
+* **Buildings and land use in Japan:** 3D city models by [Project PLATEAU](https://www.mlit.go.jp/plateau/), Ministry of Land, Infrastructure, Transport and Tourism, Japan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to voxels. Not made or endorsed by the ministry.
+* **Heights:** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen on AWS. SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey and ETOPO1 (NOAA) are public domain; © Kartverket and © Commonwealth of Australia (Geoscience Australia) 2017 are CC BY 4.0. Tiles with any other source are skipped and a coarser one is used.
+* **Coastlines, borders, rivers, names, land colours:** [Natural Earth](https://www.naturalearthdata.com/), public domain.
+* The credit is shown on screen and written into OBJ, STL, GLB, VOX and JSON files, and onto pictures and videos of CC BY 4.0 places.
+* Borders and names follow Natural Earth and take no position. Not for surveying, safety or navigation.
+
 ## 📜 License
 This project is open-source and available under the MIT License.
 Three.js is released under the MIT License by the three.js authors.
+`maps/draco/` is [Draco](https://github.com/google/draco) by Google (Apache License 2.0). Map-derived data and pictures in `maps/` and `media/` are covered by the terms under Map data above.
