@@ -10,7 +10,11 @@ let fails = 0;
 export const ok = (cond, msg) => { if (!cond) { fails++; console.log('  ✗ ' + msg) } else console.log('  ✓ ' + msg) };
 export const finish = async () => { await browser.close(); srv.close(); console.log(fails ? `\n${fails} failed` : '\nall passed'); process.exit(fails ? 1 : 0) };
 // over http, as visitors get it: from file:// Chromium sometimes forgets localStorage on reload
-const srv = http.createServer((q, r) => { if (q.url !== '/' && q.url !== '/slow') { r.statusCode = 404; r.end(); return }
+const TYPE = { webp: 'image/webp', jpg: 'image/jpeg', json: 'application/json', bin: 'application/octet-stream', mp4: 'video/mp4', webm: 'video/webm' };
+const srv = http.createServer((q, r) => {
+  // the app's own pictures and map data, as on the real site
+  const m = /^\/(media|maps)\/([\w.-]+)\.(\w+)$/.exec(q.url), f = m && path.join(ROOT, m[1], `${m[2]}.${m[3]}`); if (f && fs.existsSync(f)) { r.setHeader('content-type', TYPE[m[3]] || 'application/octet-stream'); r.end(fs.readFileSync(f)); return }
+  if (q.url !== '/' && q.url !== '/slow') { r.statusCode = 404; r.end(); return }
   const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), cut = q.url === '/slow' ? page.lastIndexOf('<script>') : 0; r.setHeader('content-type', 'text/html; charset=utf-8');
   if (cut) { r.write(page.slice(0, cut)); setTimeout(() => r.end(page.slice(cut)), 700) } else r.end(page); // /slow: the modules arrive late, as on a weak connection
 }).listen(0, '127.0.0.1'); await new Promise((r) => srv.once('listening', r));

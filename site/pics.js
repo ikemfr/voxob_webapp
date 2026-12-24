@@ -1,0 +1,24 @@
+  // ===== VoxoB Pics: buttons that show what they make =====
+  // generators: a cut-out from media/gen.webp (order = GENS; made by "node site/thumbs.mjs") · motions: nine little cubes that do the motion
+  window.VoxoBPics = (() => {
+    const gen = (id) => { const i = GENS.findIndex(g => g.id === id); return `<span class="gpic" style="--x:${i % 8};--y:${i / 8 | 0}"></span>` };
+    // [keyframes for each cube (--x, --y in -1..1, --i 0..8, --r distance from the middle, --q a fixed random number), seconds, delay, easing]; "@" moves the group
+    const MO = {
+      spinY: ['@', '0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}', 2], spinX: ['@', '0%{transform:scaleY(1)}50%{transform:scaleY(-1)}100%{transform:scaleY(1)}', 2], spinZ: ['@', 'to{transform:rotate(-360deg)}', 2.4],
+      twistY: ['0%,100%{transform:none}50%{transform:translateX(calc(var(--y) * 7px)) scaleX(.8)}', 1.6], swing: ['@', '0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}', 1.8, 'transform-origin:50% 100%'], orbit: ['@', 'from{transform:rotate(0) translateX(6px) rotate(0)}to{transform:rotate(360deg) translateX(6px) rotate(-360deg)}', 1.8],
+      bounce: ['@', '0%,100%{transform:translateY(0) scale(1.1,.85)}50%{transform:translateY(-11px)}', .8, 'transform-origin:50% 100%'], shake: ['@', '0%,100%{transform:none}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,2px)}', .35],
+      slideX: ['@', '0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}', 1.6], slideY: ['@', '0%,100%{transform:translateY(8px)}50%{transform:translateY(-8px)}', 1.6], slideZ: ['@', '0%,100%{transform:scale(.6) translate(-8px,-8px)}50%{transform:scale(1.15) translate(4px,4px)}', 1.6],
+      grow: ['0%,10%{transform:scale(0)}40%,90%{transform:none}100%{transform:scale(0)}', 2.4, 'calc((1 - var(--y)) * .28s)'], breathe: ['@', '0%,100%{transform:scale(.82)}50%{transform:scale(1.14)}', 2.2], pulse: ['0%,60%,100%{transform:none}30%{transform:scale(1.35)}', 1.2, 'calc(var(--r) * .12s)'], heartbeat: ['@', '0%,40%,100%{transform:none}12%{transform:scale(1.22)}22%{transform:scale(.96)}30%{transform:scale(1.14)}', 1.1],
+      rippleA: ['0%,100%{transform:none;opacity:1}50%{transform:scale(.45);opacity:.45}', 1.4, 'calc(var(--r) * .3s)'], waveA: ['0%,100%{transform:translateY(5px)}50%{transform:translateY(-5px)}', 1.3, 'calc(var(--x) * .22s)'],
+      rain: ['0%{transform:translateY(-22px);opacity:0}35%{opacity:1}100%{transform:translateY(18px);opacity:0}', 1.1, 'calc(var(--q) * -1.1s)'], fire: ['0%{transform:translateY(8px) scale(1.1);background:#ffd23f}60%{background:#ff7a2f}100%{transform:translateY(-14px) scale(.3);opacity:0;background:#e0342a}', 1, 'calc(var(--q) * -1s)'],
+      buildUp: ['0%,8%{transform:translateY(-20px);opacity:0}30%,85%{transform:none;opacity:1}100%{opacity:0}', 2.8, 'calc((8 - var(--i)) * .12s)'], dissolve: ['0%,20%{opacity:1;transform:none}70%,85%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}', 2.4, 'calc(var(--q) * .7s)'], explodeA: ['0%,25%{transform:none;opacity:1}75%,90%{transform:translate(calc(var(--x) * 14px),calc(var(--y) * 14px)) rotate(120deg);opacity:0}100%{transform:none;opacity:1}', 1.9], implode: ['0%,100%{transform:translate(calc(var(--x) * 9px),calc(var(--y) * 9px)) scale(.7)}50%{transform:translate(calc(var(--x) * -9px),calc(var(--y) * -9px))}', 1.8],
+      fadeIn: ['0%,100%{opacity:1}50%{opacity:.08}', 2], colorCycle: ['0%{background:#ff5c5c}25%{background:#ffd23f}50%{background:#5fd39a}75%{background:#5aa9ff}100%{background:#ff5c5c}', 2.6, 'calc(var(--i) * -.22s)'], glitch: ['0%,60%,100%{transform:none}62%{transform:translateX(calc(var(--y) * 8px))}70%{transform:translateX(calc(var(--y) * -10px))}78%{transform:translateX(calc((var(--q) - .5) * 14px))}', 1.6, '0s', 'steps(1)'],
+    };
+    const st = document.createElement('style'), Q = [.13, .71, .38, .92, .27, .59, .05, .81, .46]; let css = '';
+    const mo = (id) => `<span class="mo9 m-${id}">${Q.map((q, i) => { const x = i % 3 - 1, y = (i / 3 | 0) - 1; return `<i style="--x:${x};--y:${y};--i:${i};--r:${Math.hypot(x, y).toFixed(2)};--q:${q}"></i>` }).join('')}</span>`;
+    for (const [k, m] of Object.entries(MO)) { const g = m[0] === '@', [kf, d, e = g ? '' : '0s', f = 'ease-in-out'] = g ? m.slice(1) : m; css += `@keyframes m-${k}{${kf}}${g ? `.m-${k}{${e};animation:m-${k} ${d}s ${/360/.test(kf) ? 'linear' : 'ease-in-out'} infinite}` : `.m-${k} i{animation:m-${k} ${d}s ${f} ${e} infinite}`}` }
+    // with a mouse they move under the pointer only; a finger has no "over", so there they all move
+    st.textContent = `@media (hover:hover){.gb:not(:hover):not(:focus-visible) .mo9,.gb:not(:hover):not(:focus-visible) .mo9 i{animation-play-state:paused}}` + css; document.head.appendChild(st);
+    return { gen, mo, has: (id) => !!MO[id] };
+  })();
+  buildAnimGen();
