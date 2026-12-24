@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://voxob.vercel.app/zh/">
   <link rel="alternate" hreflang="ja" href="https://voxob.vercel.app/ja/">
   <link rel="alternate" hreflang="x-default" href="https://voxob.vercel.app/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VoxoB","url":"https://voxob.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","pt-BR","zh-CN"],"author":{"@type":"Person","name":"Ike mfr"},"description":"Free browser voxel editor with 50 one-click generators, a Next move button, styles, frame animation, image/video/3D-model to voxel conversion, and OBJ/STL/GLB/MP4 export.","alternateName":["ボクソブ","VoxoB voxel editor"],"screenshot":"https://voxob.vercel.app/media/worlds.jpg","browserRequirements":"Requires WebGL","isAccessibleForFree":true,"featureList":["50 one-click procedural generators (buildings, nature, shapes, patterns)","Six one-tap dioramas","Light: time of day, shadows and glowing colours","Photo mode: path-traced pictures up to 3840x2160","Walk inside your model in first person","Blast and rewind","MagicaVoxel .vox import and export","Next move: adds the next sensible step to your model","Style and palette conversion","Frame animation with WebM/MP4 export","Image, video and OBJ/STL to voxel conversion","OBJ, STL, GLB, PNG and JSON export","Works on PC, tablet and smartphone","Available in English, Japanese, Spanish, Portuguese and Chinese"],"softwareHelp":[{"@type":"CreativeWork","url":"https://voxob.vercel.app/ja/","inLanguage":"ja"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/en/","inLanguage":"en"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/es/","inLanguage":"es"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/pt/","inLanguage":"pt-BR"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/zh/","inLanguage":"zh-CN"}]}</script>
-  <meta name="description" content="インストール不要、ブラウザを開いて1秒で起動。プロシージャル生成（自動生成）からアニメーション出力まで完結する、次世代の無料ボクセルエディタ「VoxoB」。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VoxoB","url":"https://voxob.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","pt-BR","zh-CN"],"author":{"@type":"Person","name":"Ike mfr"},"description":"Free browser voxel editor that turns real places on a map into voxels, with 50 one-click generators, a Next move button, styles, frame animation, image/video/3D-model to voxel conversion, and OBJ/STL/GLB/MP4 export.","alternateName":["ボクソブ","VoxoB voxel editor"],"screenshot":"https://voxob.vercel.app/media/worlds.jpg","browserRequirements":"Requires WebGL","isAccessibleForFree":true,"featureList":["50 one-click procedural generators (buildings, nature, shapes, patterns)","Six one-tap dioramas","Light: time of day, shadows and glowing colours","Photo mode: path-traced pictures up to 3840x2160","Walk inside your model in first person","Blast and rewind","MagicaVoxel .vox import and export","Next move: adds the next sensible step to your model","Style and palette conversion","Frame animation with WebM/MP4 export","Image, video and OBJ/STL to voxel conversion","OBJ, STL, GLB, PNG and JSON export","Works on PC, tablet and smartphone","Available in English, Japanese, Spanish, Portuguese and Chinese"],"softwareHelp":[{"@type":"CreativeWork","url":"https://voxob.vercel.app/ja/","inLanguage":"ja"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/en/","inLanguage":"en"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/es/","inLanguage":"es"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/pt/","inLanguage":"pt-BR"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/zh/","inLanguage":"zh-CN"}]}</script>
+  <meta name="description" content="インストール不要、ブラウザを開いて1秒で起動。プロシージャル生成（自動生成）からアニメーション出力まで完結する、次世代の無料ボクセルエディタ「VoxoB」。実在の街や山も、地図から選ぶだけでボクセルに。">
   <meta name="keywords" content="VoxoB, ボクソブ, ボクセル, ボクセルエディタ, ボクセルアート, 3Dドット絵, 無料, ブラウザ, スマホ, 自動生成, 3Dモデリング, 3Dプリント, voxel editor, voxel art, WebGL, Three.js">
   <meta name="author" content="Ike mfr">
 
@@ -26,7 +26,7 @@
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="VoxoB | ブラウザ完結の次世代ボクセルエディタ">
-  <meta property="og:description" content="インストール不要！街や地形、フラクタルなどをワンクリックで自動生成。サクサク動く無料のボクセルアート制作ツールです。">
+  <meta property="og:description" content="インストール不要！実在の街や山を地図からボクセルに。建物や地形もワンクリックで自動生成。サクサク動く無料のボクセルアート制作ツールです。">
   <meta property="og:image" content="https://voxob.vercel.app/media/share.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,8 @@
       --t2: #656c80;
       --t3: #9097aa;
       --bd: #c4c8d4;
-      --bh: #bcc0cc
+      --bh: #bcc0cc;
+      --ax: #8a5a00 /* the accent as ink: yellow letters would vanish on white */
     }
 
     [data-theme=grey] {
@@ -327,7 +328,7 @@
 
     .mbtn.dr.on {
       background: #1a3040;
-      color: var(--ac)
+      color: var(--ax, var(--ac))
     }
 
     .mbtn.dl {
@@ -373,7 +374,7 @@
     .tb.on {
       background: var(--b4);
       border-color: var(--ac);
-      color: var(--ac)
+      color: var(--ax, var(--ac))
     }
 
     .tb .ti {
@@ -428,7 +429,7 @@
     .bv {
       font-family: inherit;
       font-size: 12px;
-      color: var(--ac);
+      color: var(--ax, var(--ac));
       min-width: 14px;
       text-align: right
     }
@@ -528,7 +529,7 @@
 
     .sa.on {
       border-color: var(--ac);
-      color: var(--ac)
+      color: var(--ax, var(--ac))
     }
 
     .wb {
@@ -544,11 +545,11 @@
 
     .wb:hover {
       border-color: var(--ac);
-      color: var(--ac)
+      color: var(--ax, var(--ac))
     }
 
     .wb.on {
-      color: var(--ac);
+      color: var(--ax, var(--ac));
       border-color: var(--ac)
     }
 
@@ -577,7 +578,7 @@
     .snav span {
       font-family: inherit;
       font-size: 10px;
-      color: var(--ac);
+      color: var(--ax, var(--ac));
       min-width: 50px;
       text-align: center
     }
@@ -698,7 +699,7 @@
       background: rgba(0, 0, 0, 0.4);
       border: 1px solid var(--bd);
       padding: 2px;
-      color: var(--ac);
+      color: var(--ax, var(--ac));
       font-family: inherit;
       font-size: 12px;
       text-align: center;
@@ -770,7 +771,7 @@
       border: 1px solid var(--bd);
       border-radius: 3px;
       padding: 2px;
-      color: var(--ac);
+      color: var(--ax, var(--ac));
       font-family: inherit;
       font-size: 12px;
       text-align: center
@@ -1035,7 +1036,7 @@
       font-family: inherit;
       font-size: 12px;
       margin-bottom: 8px;
-      color: var(--ac)
+      color: var(--ax, var(--ac))
     }
 
     .mc {
@@ -1342,7 +1343,7 @@
     body.ui2 #hd .hb:hover { background: var(--fill2) } body.ui2 #hd .hb:active { transform: scale(.96) }
     body.ui2 #hd .hb.on { background: var(--onb); color: var(--ont) !important }
     body.ui2 #hd .grp.pri { background: var(--ac); border-color: transparent; padding: 0 } body.ui2 #hd .grp.pri .hb { height: 100%; padding: 0 16px; color: var(--act) !important; border-radius: 15px; font-weight: 800 } body.ui2 #hd .grp.pri .hb:hover { background: rgba(255, 255, 255, .25) }
-    body.ui2 #hd #hNx .ic { color: var(--ac) } body.ui2 #hd .hb:disabled { opacity: .35 }
+    body.ui2 #hd #hNx .ic { color: var(--ax, var(--ac)) } body.ui2 #hd .hb:disabled { opacity: .35 }
     body.ui2 .hsp { flex: 1 }
     @media (min-width: 901px) { body.ui2 #hd .m-only { display: none } }
     body.ui2 #gearM { position: fixed; z-index: 3200; display: none; width: 276px; background: var(--solid); border-radius: 20px; padding: 14px } body.ui2 #gearM.on { display: block; animation: pop .16s ease-out }
@@ -1379,6 +1380,7 @@
     .lpm .lps { padding: 6px 0 4px !important } body.ui2 .lpm .lpt { font-size: 11.5px; margin: 6px 0 } body.ui2 .lpm .hsel { font-size: 12px } body.ui2 .lpm .ck { gap: 5px; margin-bottom: 5px; font-size: 12px; flex-wrap: wrap; align-items: center } body.ui2 .lpm .ck input[type=number] { width: 40px !important; min-height: 28px } body.ui2 .lpm .ck span { min-width: 14px }
 
     /* ---------- the slice editor: a card of its own, opened when it is wanted ---------- */
+    body.ui2 #e2 #cnc2D { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; margin: 0; min-height: 40px; padding: 0 18px; border-radius: 14px; white-space: nowrap }   /* over the grid: in the header it would push the grid down in the middle of a shape */
     body.ui2 #e2 { position: absolute; left: calc(var(--gap) + 160px); top: calc(var(--gap) + 52px); bottom: calc(var(--gap) + 66px); width: min(360px, 30vw); border-radius: 20px; z-index: 19; overflow: hidden; background: var(--solid) }
     body.ui2 .wh { background: none; border: 0; padding: 8px; gap: 4px; align-items: center; flex-wrap: wrap } body.ui2 :is(.sa, .wb, .snav button) { min-width: 34px; min-height: 34px; padding: 0 7px; border: 0; border-radius: 10px; background: none; color: var(--t2); font: 800 13px/1 inherit; font-family: inherit; display: inline-flex; align-items: center; justify-content: center } body.ui2 :is(.sa, .wb, .snav button):hover { background: var(--fill2); color: var(--tx) } body.ui2 :is(.sa, .wb).on { background: var(--fill2); color: var(--tx) } body.ui2 .sa.on { background: var(--onb); color: var(--ont) } body.ui2 :is(.wb, .snav button) .ic { width: 18px; height: 18px }
     body.ui2 .snav { margin-left: auto; align-items: center; gap: 2px } body.ui2 .snav span { font: 700 12px/1 inherit; font-family: inherit; color: var(--tx); min-width: 52px; text-align: center }
@@ -1453,7 +1455,7 @@
     #phB .phr label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; min-height: 28px } #phB .phl { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 } #phB .phl button { flex: 1 1 auto; min-height: 34px; padding: 0 8px; font-size: 11.5px }
     #phB .phb { display: grid; grid-template-columns: 1fr 1.25fr 38px; gap: 6px } #phB .phb .hsel { min-height: 42px; font-size: 11.5px; min-width: 0; padding: 0 24px 0 10px; background-position: right 5px center } #phB .phgo { background: var(--ac); color: var(--act); min-height: 42px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px } #phB .phgo:hover { filter: brightness(1.08); background: var(--ac) }
     #phB .phn { position: relative; margin-top: 10px; font-size: 11px; color: var(--t2); padding-top: 7px } #phB .phn i { position: absolute; left: 0; top: 0; height: 3px; background: var(--ac); border-radius: 2px; width: 0 }
-    #blB { left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 8px 8px 16px; border-radius: 20px; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; max-width: calc(100% - 20px); width: max-content } body.blast #blB { display: flex } #blB b { font: 800 16px/1 inherit; font-family: inherit; color: var(--ac); white-space: nowrap } #blB #blR { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap } #blB #blR:not(:disabled) { background: var(--ac); color: var(--act) } #blB #blR:disabled { opacity: .4 } #blB .phx { min-width: 42px; min-height: 42px }
+    #blB { left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 8px 8px 16px; border-radius: 20px; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; max-width: calc(100% - 20px); width: max-content } body.blast #blB { display: flex } #blB b { font: 800 16px/1 inherit; font-family: inherit; color: var(--ax, var(--ac)); white-space: nowrap } #blB #blR { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap } #blB #blR:not(:disabled) { background: var(--ac); color: var(--act) } #blB #blR:disabled { opacity: .4 } #blB .phx { min-width: 42px; min-height: 42px }
     #wkPad.lk { cursor: none } #wkX { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; background: linear-gradient(#fff, #fff) center/18px 2px no-repeat, linear-gradient(#fff, #fff) center/2px 18px no-repeat; mix-blend-mode: difference; pointer-events: none }
     #wkS { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); background: rgba(10, 12, 20, .25); opacity: 0; pointer-events: none; transition: opacity .15s } #wkS.on { opacity: 1 } #wkS i { position: absolute; left: 30px; top: 30px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .75) }
     #wkB { left: 50%; bottom: var(--gap); transform: translateX(-50%); padding: 6px; border-radius: 18px; gap: 5px; align-items: center; max-width: calc(100% - 12px) } body.walk #wkB { display: flex } #wkB button { width: 42px; height: 42px; padding: 0; font-size: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center } #wkH { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 3px } #wkB #wkH button { width: 34px; height: 36px; border-radius: 10px } #wkH::-webkit-scrollbar { display: none } #wkB #wkH button.on { box-shadow: 0 0 0 2px var(--b1), 0 0 0 4px var(--tx) }
@@ -1468,7 +1470,7 @@
       body.ui2 { --gap: 8px; --nav: calc(60px + env(safe-area-inset-bottom)) }
       body.ui2 #hd { height: 46px; gap: 5px; top: calc(8px + env(safe-area-inset-top)) } body.ui2 #hd .hb { min-height: 38px; min-width: 37px; padding: 0 6px; font-size: 14px } body.ui2 #hd #hMV { font-weight: 800; min-width: 38px } body.ui2 #hd #hMV .ic { display: none } body.ui2 #hd .hb .ic { width: 20px; height: 20px } body.ui2 #hd h1 { font-size: 0; gap: 0; padding: 0 5px } body.ui2 #hd .grp { padding: 3px } body.ui2 #hTog2D { display: none !important } body.ui2 #hd .grp.pri .hb { padding: 0 12px } body.ui2 #hd .grp:has(> #hTog2D):not(:has(> #hMV)) { display: none }
       body.ui2 #st { display: none } body.ui2 #v3top, body.ui2 #camCube { top: calc(62px + env(safe-area-inset-top)) } body.ui2 #v3Cam { top: 112px }
-      body.ui2 #bnav { display: grid; grid-template-columns: repeat(6, 1fr); position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 58px; border-radius: 20px; padding: 4px; gap: 1px; z-index: 125; background: var(--solid) }
+      body.ui2 #bnav { display: grid; grid-template-columns: repeat(6, minmax(max-content, 1fr)); position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 58px; border-radius: 20px; padding: 4px; gap: 1px; z-index: 125; background: var(--solid) }
       body.ui2 #bnav button { min-width: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: 0; border-radius: 16px; color: var(--t2); font-size: 10.5px; font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -.01em } body.ui2 #bnav button span { font-size: 16px; line-height: 0 } body.ui2 #bnav .ic { width: 22px; height: 22px } body.ui2 #bnav button.on { background: var(--onb); color: var(--ont) }
       #dock { bottom: calc(var(--nav) + 14px); padding: 4px; border-radius: 18px } #dock button { min-width: 0; width: 64px; height: 48px; padding: 0 2px } #ltP { bottom: calc(var(--nav) + var(--tlh, 0px) + 80px) } body.full #dock { bottom: calc(10px + env(safe-area-inset-bottom)) }
       body.ui2 #v3hint { bottom: calc(var(--nav) + var(--tlh, 0px) + 78px); max-width: calc(100% - 24px); white-space: normal; text-align: center; width: max-content } body.ui2 #abar { left: 8px; right: 8px; bottom: calc(var(--nav) + 74px); height: 48px; margin: 0 } body.ui2 #abar .fb { height: 38px } body.ui2 #abar :is(#bFPrev, #plB, #bFNext) { width: 38px } body.ui2 #vxToast { bottom: calc(var(--nav) + var(--tlh, 0px) + 112px); width: max-content }
@@ -1480,7 +1482,7 @@
       body.photo #phB { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto } #phB .phr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px } #phB .phr label { grid-template-columns: 1fr; gap: 0 } #phB .phr label span { font-size: 11px; line-height: 1 }
       #blB { flex-wrap: wrap; justify-content: center; width: calc(100% - 20px); padding: 10px } #blB .blh { width: 100%; text-align: center }
     }
-    @media (max-width: 385px) { body.ui2 #hd { gap: 4px } body.ui2 #hd .hb { min-width: 34px; padding: 0 5px } body.ui2 #hd .grp { padding: 3px } body.ui2 #hd .grp:has(> h1) { display: none } #dock button { width: 58px } body.ui2 #tL { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+    @media (max-width: 385px) { body.ui2 #hd { gap: 4px } body.ui2 #hd .hb { min-width: 34px; padding: 0 5px } body.ui2 #hd .grp { padding: 3px } body.ui2 #hd .grp:has(> h1) { display: none } #dock button { width: 58px; font-size: 10.5px; letter-spacing: -.02em } body.ui2 #tL { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
     @media (prefers-reduced-motion: reduce) { body.ui2 *, body.ui2 *::after { transition-duration: .01s !important } .mo9 i, .mo9 { animation: none !important } }
 /*</site:ui.css>*/
 /*<site:atlas.css>*/
@@ -1502,14 +1504,16 @@
     #atM .atcut { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; min-height: 34px }
     #atM .atmore { border-top: 1px solid var(--line); padding-top: 6px } #atM .atmore summary { min-height: 34px; display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--t2); border-radius: 8px } #atM .atmore summary::-webkit-details-marker { display: none } #atM .atmore summary::after { content: ''; width: 7px; height: 7px; margin: 0 6px 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) } #atM .atmore[open] summary::after { transform: translateY(4px) rotate(-135deg) } #atM .atrow { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 8px; min-height: 48px; font-size: 12px; font-weight: 700 } #atM .atrow b { min-width: 38px; text-align: right; font-size: 13px }
     #atM .atgo { position: relative; overflow: hidden; min-height: 54px; border-radius: 17px; background: var(--ac); color: var(--act); font-size: 16px; font-weight: 800; flex: none; transition: transform .12s, filter .15s } #atM .atgo:hover { filter: brightness(1.06) } #atM .atgo:active { transform: scale(.98) } #atM .atgo.busy { display: flex; justify-content: space-between; align-items: center; padding: 0 18px; font-size: 13.5px; background: linear-gradient(90deg, var(--ac) calc(var(--p, 0) * 100%), color-mix(in srgb, var(--ac) 55%, #fff) 0) } #atM .atgo.busy small { font-size: 12px; font-weight: 800; text-decoration: underline }
+    #atM .atby { opacity: .75 }
     #atM .atnote { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--t2) }
     /* the way in, on the Make tab */
     body.ui2 .atopen { position: relative; display: flex; align-items: flex-end; width: 100%; height: 118px; padding: 0; overflow: hidden; border: 0; border-radius: 16px; cursor: pointer; color: #fff; text-align: left; font-family: inherit; background: var(--fill2) } .atopen .gi { position: absolute; inset: 0; background: url(media/atlas.webp) 50% 40% / cover; transition: transform .4s } .atopen:hover .gi { transform: scale(1.05) } .atopen .tx { position: relative; width: 100%; padding: 30px 13px 11px; background: linear-gradient(transparent, rgba(8, 10, 18, .8)) } .atopen b { display: block; font-size: 15px; font-weight: 800 } .atopen small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.45; opacity: .92 } .atqk { margin-top: 7px; display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: -4px; padding: 4px } .atqk .atp { flex: 0 0 104px; height: 76px; scroll-snap-align: start; font-size: 11px } .atqk .atp .wn { padding: 16px 8px 6px }
     /* whose data the model on the canvas is made from */
-    #crd { position: absolute; z-index: 5; left: calc(var(--fl, 0px) + 18px); bottom: 46px; max-width: 300px; padding: 0; border: 0; background: none; color: #fff; font: 600 10px/1.45 inherit; font-family: inherit; text-align: left; text-shadow: 0 0 4px rgba(0, 0, 0, .85), 0 1px 2px rgba(0, 0, 0, .8); cursor: pointer; opacity: .9 } #crd[hidden] { display: none }
+    #crd { position: absolute; z-index: 5; left: calc(var(--fl, 0px) + 18px); bottom: 46px; max-width: 300px; padding: 4px 10px; border: 0; border-radius: 11px; background: rgba(14, 17, 27, .62); color: #fff; font: 600 10px/1.45 inherit; font-family: inherit; text-align: left; cursor: pointer } #crd[hidden] { display: none }
+    @media (max-width: 1320px) { #crd { bottom: auto; top: 112px } }
     @media (max-width: 900px) {
-      #atM .attop { right: 10px; left: 10px; top: calc(10px + env(safe-area-inset-top)); gap: 8px } #atM .atq { width: auto; flex: 1 } #atM #atQ { font-size: 16px } #atM .atzoom { display: none }
-      #atM .atcard { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-height: 62vh; padding: 12px; gap: 9px; border-radius: 22px } #atM .atps { display: flex; flex: none; min-height: 0; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none } #atM .atps .atp { flex: 0 0 112px; height: 74px; scroll-snap-align: start; font-size: 11px } #atM .atst button { min-height: 42px } #atM .atnote { font-size: 10px }
+      #atM .attop { right: 10px; left: 10px; top: calc(10px + env(safe-area-inset-top)); gap: 8px } #atM .atq { width: 0; min-width: 0; flex: 1 1 0 } #atM #atQ { width: 100% } #atM #atQ { font-size: 16px } #atM .atzoom { display: none }
+      #atM .atcard { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-height: 62vh; padding: 12px 12px 0; gap: 9px; border-radius: 22px; overflow: hidden auto; scrollbar-width: none } #atM .atcard > * { flex-shrink: 0 } #atM .atgo { position: sticky; bottom: 10px; z-index: 2; box-shadow: 0 0 0 10px var(--b2), 0 -14px 12px -4px var(--b2) } #atM .atnote { padding-bottom: 12px } #atM .atps { display: flex; flex: none; min-height: 0; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none } #atM .atps .atp { flex: 0 0 112px; height: 74px; scroll-snap-align: start; font-size: 11px } #atM .atst button, #atM .atseg button { min-height: 42px } #atM .atnote { font-size: 10px }
       #crd { left: 14px; bottom: auto; top: 108px; max-width: 64vw }
     }
     @media (prefers-reduced-motion: reduce) { #atM.on, .atp.busy .gi { animation: none } }
@@ -1561,7 +1565,7 @@
       <button class="hb m-only" id="hMT"
         onclick="document.getElementById('lp').classList.toggle('on');document.getElementById('rp').classList.remove('on')">🛠
         Tools</button>
-      <button class="hb m-only" id="hMV" style="color:var(--ac)" onclick="togMobileView()">🧊 3D</button>
+      <button class="hb m-only" id="hMV" style="color: var(--ax, var(--ac))" onclick="togMobileView()">🧊 3D</button>
       <button class="hb m-only" id="hMS"
         onclick="document.getElementById('rp').classList.toggle('on');document.getElementById('lp').classList.remove('on')">⚙
         Settings</button>
@@ -1632,25 +1636,25 @@
           <div class="lpt" id="ltSym">SYMMETRY</div>
           <label class="ck"><input type="checkbox" id="mirX" onchange="d2D();rebGrid()"><span>X</span>
             <input type="number" id="scXx" value="8" min="0" max="64" step="0.5"
-              style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color:var(--ac);font-size:9px;text-align:center"
+              style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:9px;text-align:center"
               onchange="d2D();rebGrid()"></label>
           <label class="ck"><input type="checkbox" id="mirY" onchange="d2D();rebGrid()"><span>Y</span>
             <input type="number" id="scYy" value="8" min="0" max="64" step="0.5"
-              style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color:var(--ac);font-size:9px;text-align:center"
+              style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:9px;text-align:center"
               onchange="d2D();rebGrid()"></label>
           <label class="ck"><input type="checkbox" id="mirZ" onchange="d2D();rebGrid()"><span>Z</span>
             <input type="number" id="scZz" value="8" min="0" max="64" step="0.5"
-              style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color:var(--ac);font-size:9px;text-align:center"
+              style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:9px;text-align:center"
               onchange="d2D();rebGrid()"></label>
           <label class="ck"><input type="checkbox" id="mirP" onchange="d2D();rebGrid()"><span>Point</span>
             <input type="number" id="scPx" value="8" step="0.5"
-              style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color:var(--ac);font-size:8px;text-align:center"
+              style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:8px;text-align:center"
               onchange="d2D();rebGrid()">
             <input type="number" id="scPy" value="8" step="0.5"
-              style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color:var(--ac);font-size:8px;text-align:center"
+              style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:8px;text-align:center"
               onchange="d2D();rebGrid()">
             <input type="number" id="scPz" value="8" step="0.5"
-              style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color:var(--ac);font-size:8px;text-align:center"
+              style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:8px;text-align:center"
               onchange="d2D();rebGrid()"></label>
         </div>
       </div>
@@ -1736,7 +1740,7 @@
           <div id="cPrev" style="margin-top:2px">
             <div id="cSw"></div><input id="cHx" value="#ff3070" spellcheck="false">
             <button class="hb" onclick="setTool('eyedrop')" style="padding:2px 6px"
-              data-tip="Eyedropper: pick color\nfrom any voxel">🎨</button>
+              data-tip="Eyedropper: pick color\nfrom any voxel">💉</button>
           </div>
           <div class="mpl" id="mpl" style="margin-top:2px"></div>
         </div>
@@ -1816,7 +1820,7 @@
       <input type="number" id="fpsIn" value="8" min="1" max="60" onchange="fps=Math.max(1,Math.min(60,+this.value))">
     </div>
 
-    <div id="st"><span id="stL">0</span><span id="stR">-</span></div>
+    <div id="st"><span id="stL">0</span><span id="stR"></span></div>
   </div>
 
   <!-- First visit -->
@@ -1863,8 +1867,8 @@
           <option value="gradient" id="opGra">Gradient</option>
           <option value="checker" id="opChk">Checker</option>
         </select></div>
-      <div class="sr"><label>C1</label><input type="color" id="bgC1" value="#08090d"
-          onchange="updBG()"><label>C2</label><input type="color" id="bgC2" value="#1a1e2a" onchange="updBG()"></div>
+      <div class="sr"><label for="bgC1" id="lbC1">1</label><input type="color" id="bgC1" value="#08090d"
+          onchange="updBG()"><label for="bgC2" id="lbC2">2</label><input type="color" id="bgC2" value="#1a1e2a" onchange="updBG()"></div>
       <div class="sr"><label id="lbBgIm">3D BG Image</label><input type="file" id="bg3dImg" accept="image/*"
           onchange="set3DBG(event)"><button class="hb" id="bBgClr" onclick="clear3DBG()">Clear</button></div>
     </div>
@@ -3531,7 +3535,7 @@
 
     function dupFrame() {
       if (frames.length >= 64) return;
-      const clonedF = { v: JSON.parse(JSON.stringify(V())), ws: frames[curFrame].ws, cam: frames[curFrame].cam ? { ...frames[curFrame].cam } : null };
+      const clonedF = { v: JSON.parse(JSON.stringify(V())), ws: frames[curFrame].ws, cam: frames[curFrame].cam ? { ...frames[curFrame].cam } : null, ...(frames[curFrame].cr ? { cr: frames[curFrame].cr } : {}) };
       const idx = curFrame + 1;
       pUF('f_add', idx, clonedF);
       frames.splice(idx, 0, clonedF);
@@ -3542,7 +3546,7 @@
       if (frames.length <= 1) return;
       const deletedF = frames[curFrame];
       pUF('f_del', curFrame, deletedF);
-      frames.splice(curFrame, 1);
+      frames.splice(curFrame, 1); if (deletedF.cr && !frames.some(f => f.cr)) frames[0].cr = deletedF.cr;   // the credit of map data stays with the model
       if (curFrame >= frames.length) curFrame--;
       rebMesh(); d2D(); uCnt(); uFUI(); snd('erase');
     }
@@ -4704,7 +4708,7 @@
           Powered by <b>Three.js</b><br>
           Copyright © 2010-2023 three.js authors<br>
           Released under the <a href="https://github.com/mrdoob/three.js/blob/master/LICENSE" target="_blank"
-            style="color: var(--ac); text-decoration: none;">MIT License</a>.
+            style="color: var(--ax, var(--ac)); text-decoration: none;">MIT License</a>.
         </p>
         <p id="abtMap" style="font-size: 10px; color: var(--t2); line-height: 1.5; margin-top: 8px;">
           <b>Maps</b>: Natural Earth (public domain) ・ Terrain Tiles by Mapzen on AWS: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, © Kartverket (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), © Commonwealth of Australia (Geoscience Australia) 2017 (CC BY 4.0)<br>
@@ -5110,7 +5114,7 @@
       toast('✨ ' + h, s); snd('gen'); schedSave(); depth = 0;
     }
     window.nextMove = nextMove;
-    const nb = document.createElement('button'); nb.className = 'hb'; nb.id = 'hNx'; nb.style.color = 'var(--a3)'; nb.onclick = nextMove; $('hR').after(nb);
+    const nb = document.createElement('button'); nb.className = 'hb'; nb.id = 'hNx'; nb.onclick = nextMove; $('hR').after(nb);
     document.addEventListener('keydown', e => { if (e.key && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); nextMove() } });
 
 
@@ -5777,7 +5781,7 @@
         ren.render(scn, cam); ox.drawImage(c3, 0, Math.max(split, split + (OH - split - 1080) / 2), 1080, 1080);
         if (s >= T_SRC && s < T_SRC + T_PROC) label((t('styles')[last.style] || t('model')) + '  ' + Math.round(Math.min(1, (s - T_SRC) / T_PROC) * 100) + '%', split + 90);
         if (s >= T_SRC + T_PROC) label(t('after'), OH - 260);
-        ox.font = '700 44px system-ui, sans-serif'; ox.textAlign = 'center'; ox.fillStyle = 'rgba(255,255,255,.85)'; ox.fillText(s > total - T_END ? 'VoxoB — voxob.vercel.app' : 'VoxoB', OW / 2, OH - 90);
+        ox.font = '700 44px system-ui, sans-serif'; ox.textAlign = 'center'; ox.fillStyle = 'rgba(255,255,255,.85)'; ox.fillText(s > total - T_END ? 'VoxoB — voxob.vercel.app' : 'VoxoB', OW / 2, OH - 90); stampCr(out);
       };
       try {
         if (opts.onFrame) { const n = Math.ceil(total * FPS); for (let f = 0; f < n; f++) { draw(f / FPS); await opts.onFrame(out, f, n) } return { frames: n, fps: FPS } }
@@ -6957,7 +6961,7 @@
     function write() {
       const fs = frames.filter(f => !f.ws), use = fs.length ? fs : [frames[curFrame]], { keep, ix, rgb } = palette(use), S = (s) => { const b = new TextEncoder().encode(s), o = new Uint8Array(4 + b.length); new DataView(o.buffer).setInt32(0, b.length, true); o.set(b, 4); return o }, I = (...a) => new Uint8Array(new Int32Array(a).buffer), cat = (l) => { const o = new Uint8Array(l.reduce((s, a) => s + a.length, 0)); let p = 0; for (const a of l) { o.set(a, p); p += a.length } return o }, DI = (o = {}) => cat([I(Object.keys(o).length), ...Object.entries(o).flatMap(([k, v]) => [S(k), S(String(v))])]), CH = (id, ...parts) => { const c = cat(parts); return cat([new TextEncoder().encode(id), I(c.length, 0), c]) };
       const out = []; for (const f of use) { const ks = Object.keys(f.v), b = new Uint8Array(ks.length * 4); let n = 0; for (const k of ks) { const [x, y, z] = pv_(k); if (x >= W || y >= H || z >= D || x < 0 || y < 0 || z < 0) continue; const e = f.v[k], key = rgbI(e.c) + ((e.a || 255) < 255 ? (e.a >> 4 << 28 >>> 0) + .5 : 0); b[n * 4] = x; b[n * 4 + 1] = D - 1 - z; b[n * 4 + 2] = y; b[n * 4 + 3] = ix.get(key); n++ } out.push(CH('SIZE', I(W, D, H)), CH('XYZI', I(n), b.subarray(0, n * 4))) }
-      out.push(CH('nTRN', I(0), DI(), I(1, -1, -1, 1), DI()), CH('nGRP', I(1), DI(), I(1, 2)), CH('nTRN', I(2), DI(), I(3, -1, 0, 1), DI({ _t: `0 0 ${H >> 1}` })), CH('nSHP', I(3), DI(use.length > 1 ? { _loop: 1 } : {}), I(use.length), ...use.flatMap((_, i) => [I(i), DI(use.length > 1 ? { _f: i } : {})])));
+      const by = creditOf(); out.push(CH('nTRN', I(0), DI(by ? { _name: by.en } : {}), I(1, -1, -1, 1), DI()), CH('nGRP', I(1), DI(), I(1, 2)), CH('nTRN', I(2), DI(), I(3, -1, 0, 1), DI({ _t: `0 0 ${H >> 1}` })), CH('nSHP', I(3), DI(use.length > 1 ? { _loop: 1 } : {}), I(use.length), ...use.flatMap((_, i) => [I(i), DI(use.length > 1 ? { _f: i } : {})])));
       const pal = new Uint8Array(1024); keep.forEach((k, i) => { const c = rgb(k); pal.set([c >> 16, (c >> 8) & 255, c & 255, 255], i * 4) }); out.push(CH('RGBA', pal));
       keep.forEach((k, i) => { const c = rgb(k), al = k % 1 ? ((Math.floor(k) / 2 ** 28 | 0) * 16 + 8) / 255 : 1; if (glowI.has(c)) out.push(CH('MATL', I(i + 1), DI({ _type: '_emit', _emit: '0.7', _flux: '2', _rough: '0.1' }))); else if (al < 1) out.push(CH('MATL', I(i + 1), DI({ _type: '_glass', _alpha: (1 - al).toFixed(3), _trans: (1 - al).toFixed(3), _rough: '0.05', _ior: '0.3' }))) });
       const kids = cat(out); return cat([new TextEncoder().encode('VOX '), I(200), new TextEncoder().encode('MAIN'), I(0, kids.length), kids]);
@@ -6990,6 +6994,7 @@
     const P = {
       cube: [CUBE], add: ['M10.5 4l6.5 3.75v7.5L10.5 19 4 15.25v-7.5zM4 7.75l6.5 3.75L17 7.75M10.5 11.5V19', 'M19.5 15.5v6M16.5 18.5h6'],
       erase: ['M4.2 14.8l9.6-9.6a1.6 1.6 0 0 1 2.3 0l3.7 3.7a1.6 1.6 0 0 1 0 2.3L12 19H8.4l-4.2-4.2zM9 10l6 6M13 19h7'],
+      dropper: ['M12.4 7.6l-7 7a2 2 0 0 0-.6 1.4v3.2h3.2a2 2 0 0 0 1.4-.6l7-7M11 6.2l6.8 6.8M13.8 6.2l2-2a2.55 2.55 0 0 1 3.6 3.6l-2 2'],
       palette: ['M12 3.8a8.2 8.2 0 1 0 0 16.4c1.7 0 2.2-1.2 1.6-2.5-.7-1.5.3-2.9 1.9-2.9h2.2a2.7 2.7 0 0 0 2.7-3C19.9 7.4 16.3 3.8 12 3.8z', 'f' + o(8, 10.5, 1.15) + o(11.5, 7.6, 1.15) + o(15.6, 8.8, 1.15)],
       pencil: ['M4 20l1-4.3L15.7 5a1.5 1.5 0 0 1 2.1 0L19 6.2a1.5 1.5 0 0 1 0 2.1L8.3 19zM13.6 7.1l3.3 3.3'],
       line: ['M6.5 17.5l11-11', 'f' + o(5.5, 18.5, 1.9) + o(18.5, 5.5, 1.9)], rect: ['M5 5h14v14H5z'], rectf: ['M5 5h14v14H5z', 'fM8 8h8v8H8z'],
@@ -7014,7 +7019,7 @@
       panel: ['M4 5h16v14H4zM11 5v14M6.5 8.5h2M6.5 12h2'], image: ['M4 5h16v14H4z', o(9, 10, 1.7), 'M4 17l4.5-3.7 3.2 2.5L16 11l4 4.2'], tools: ['M14.8 6.2a4.3 4.3 0 0 0-5.6 5.4L4 16.8 7.2 20l5.2-5.2a4.3 4.3 0 0 0 5.4-5.6L15 12l-2.5-.5L12 9z'], dice: ['M5 5h14v14H5z', 'f' + o(9, 9, 1.3) + o(15, 9, 1.3) + o(12, 12, 1.3) + o(9, 15, 1.3) + o(15, 15, 1.3)], box: [CUBE, 'M8 5.3l7.8 4.5v3'], bulb: ['M9 17.5h6M10 20.5h4M8.7 14.8a6 6 0 1 1 6.6 0c-.3.5-.3 1.2-.3 2.7H9c0-1.5 0-2.2-.3-2.7z'],
       sunrise: ['M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 4v4M9.7 6L12 3.7 14.3 6M4 11l1.7 1M20 11l-1.7 1'], sunset: ['M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.5v4M9.7 5.5L12 7.8l2.3-2.3M4 11l1.7 1M20 11l-1.7 1'], split: ['M5 5h14v14H5zM12 5v14', 'fM12 5h7v14h-7z'], plus: ['M12 5v14M5 12h14'], minus: ['M5 12h14'], plusc: [o(12, 12, 8), 'M12 8.5v7M8.5 12h7'], minusc: [o(12, 12, 8), 'M8.5 12h7'], map: ['M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20'], pin: ['M12 21c-4.5-5-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2 6-6.5 11z', o(12, 10, 2.3)], eye: ['M2.5 12c5-8 14-8 19 0-5 8-14 8-19 0z', o(12, 12, 2.8)], more: ['f' + o(6, 12, 1.6) + o(12, 12, 1.6) + o(18, 12, 1.6)], search: [o(10.5, 10.5, 6), 'M15 15l5.5 5.5']
     };
-    const M = { '🛠': 'tools', '🖼': 'image', '⚙': 'gear', '↩': 'undo', '↪': 'redo', '✨': 'spark', '◧': 'panel', '🗑': 'trash', '⬇': 'out', '✕': 'x', '🧱': 'add', '🔨': 'erase', '🎨': 'palette', '✏': 'pencil', '╱': 'line', '▢': 'rect', '▣': 'rectf', '○': 'circle', '●': 'circlef', '⬭': 'oval', '⬬': 'ovalf', '🪣': 'bucket', '▤': 'slab', '🌫': 'spray', '〰': 'wave', '▦': 'grid', '◀': 'back', '▶': 'play', '■': 'stop', '⏹': 'stop', '📷': 'camera', '🎥': 'cam2', '🔄': 'turn', '⟳': 'turn', '📸': 'camera', '⏪': 'rewind', '🕊': 'wings', '🔦': 'torch', '⛏': 'pick', '💣': 'bomb', '⤒': 'jump', '🌤': 'sun', '☀': 'sun', '🚶': 'walk', '⛶': 'full', '🎲': 'dice', '🎞': 'film', '✂': 'cut', '📁': 'folder', '📂': 'folder', '🌍': 'globe', '🔤': 'text', '🧊': 'cube', '📐': 'ruler', '🏙': 'city', '🐾': 'paw', '🏯': 'tower', '⛰': 'peak', '🗿': 'relief', '⏳': 'glass', '📱': 'phone', '👾': 'invader', '🍬': 'candy', '🌙': 'moon', '🍁': 'leaf', '⬛': 'half', '↻': 'spinY', '⇄': 'swapH', '⇅': 'swapV', '▲': 'up', '▼': 'down', '◻': 'hollow', '⬚': 'select', '📋': 'copy', '🔗': 'link', '📌': 'paste', '💾': 'save', '📑': 'copy', '🔧': 'wrench', '📦': 'box', '🖨': 'printer', '🎮': 'pad', '🎬': 'clap', '📖': 'book', '☕': 'cup', '🔊': 'sound', '◫': 'wire', 'ℹ': 'info', '🌅': 'sunrise', '🌇': 'sunset', '💡': 'bulb', '◑': 'split', '◐': 'split', '🗺': 'map', '📍': 'pin', '👁': 'eye', '⋯': 'more', '🔍': 'search', '＋': 'plus', '⊕': 'plusc', '⊖': 'minusc', '➕': 'plusc', '➖': 'minusc', '🔀': 'dice' };
+    const M = { '🛠': 'tools', '🖼': 'image', '⚙': 'gear', '↩': 'undo', '↪': 'redo', '✨': 'spark', '◧': 'panel', '🗑': 'trash', '⬇': 'out', '✕': 'x', '🧱': 'add', '🔨': 'erase', '🎨': 'palette', '💉': 'dropper', '✏': 'pencil', '╱': 'line', '▢': 'rect', '▣': 'rectf', '○': 'circle', '●': 'circlef', '⬭': 'oval', '⬬': 'ovalf', '🪣': 'bucket', '▤': 'slab', '🌫': 'spray', '〰': 'wave', '▦': 'grid', '◀': 'back', '▶': 'play', '■': 'stop', '⏹': 'stop', '📷': 'camera', '🎥': 'cam2', '🔄': 'turn', '⟳': 'turn', '📸': 'camera', '⏪': 'rewind', '🕊': 'wings', '🔦': 'torch', '⛏': 'pick', '💣': 'bomb', '⤒': 'jump', '🌤': 'sun', '☀': 'sun', '🚶': 'walk', '⛶': 'full', '🎲': 'dice', '🎞': 'film', '✂': 'cut', '📁': 'folder', '📂': 'folder', '🌍': 'globe', '🔤': 'text', '🧊': 'cube', '📐': 'ruler', '🏙': 'city', '🐾': 'paw', '🏯': 'tower', '⛰': 'peak', '🗿': 'relief', '⏳': 'glass', '📱': 'phone', '👾': 'invader', '🍬': 'candy', '🌙': 'moon', '🍁': 'leaf', '⬛': 'half', '↻': 'spinY', '⇄': 'swapH', '⇅': 'swapV', '▲': 'up', '▼': 'down', '◻': 'hollow', '⬚': 'select', '📋': 'copy', '🔗': 'link', '📌': 'paste', '💾': 'save', '📑': 'copy', '🔧': 'wrench', '📦': 'box', '🖨': 'printer', '🎮': 'pad', '🎬': 'clap', '📖': 'book', '☕': 'cup', '🔊': 'sound', '◫': 'wire', 'ℹ': 'info', '🌅': 'sunrise', '🌇': 'sunset', '💡': 'bulb', '◑': 'split', '◐': 'split', '🗺': 'map', '📍': 'pin', '👁': 'eye', '⋯': 'more', '🔍': 'search', '＋': 'plus', '⊕': 'plusc', '⊖': 'minusc', '➕': 'plusc', '➖': 'minusc', '🔀': 'dice' };
     const near = { acG: { '◀': 'left', '▶': 'right', '▣': 'shell', '⬇': 'down' } };   // the same sign means something else there
     const keys = Object.keys(M).sort((a, b) => b.length - a.length), re = new RegExp(`(${keys.join('|')})\\ufe0f?`, 'u'), all = new RegExp(re.source, 'gu');
     const svg = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" data-i="${n}">${P[n].map(d => d[0] === 'f' ? `<path class="f" d="${d.slice(1)}"/>` : `<path d="${d}"/>`).join('')}</svg>`;
@@ -7038,7 +7043,7 @@
     const A = VoxoBAtlasCore, { cl, noise, kmOf, X2lon, Y2lat, lon2X, lat2Y, boxOf } = A;
     const L = {
       en: { cat: '🗺 Real places', open: 'Open the map', openS: 'Any spot on Earth, any street block in 446 Japanese cities', title: 'Pick a place', find: 'Country, city, mountain…', none: 'Nothing found', make: 'Make it in voxels', stop: 'Stop', st: { nat: 'Natural', night: 'Night', band: 'Heights', white: 'Model' }, size: 'Blocks', shape: 'Shape', ex: 'Height', cut: 'Cut out the shape of {0}', more: 'Size and height', km: '{0} × {1}', cell: '1 block = {0}', bld: 'Buildings: {0}', zoom: 'Zoom in to the buildings', load: 'Loading {0}%', net: 'The map data could not be loaded. Check the connection and try again.', priv: 'Map tiles come from AWS and PLATEAU while this window is open. Your models are never sent.', made: '{0} is ready', in: 'Zoom in', out: 'Zoom out', close: 'Close', here: 'This place', map: 'Map. Drag to move, scroll or pinch to zoom, arrow keys and + − also work.', kind: { c: 'Country', s: 'Region', p: 'City', b: 'Buildings' } },
-      ja: { cat: '🗺 実在の地図', open: '地図をひらく', openS: '地球のどこでも。日本の446の市区は本物の建物つき', title: '場所をえらぶ', find: '国・都市・区の名前で探す', none: '見つかりませんでした', make: 'ボクセルにする', stop: 'やめる', st: { nat: '自然', night: '夜景', band: '色分け', white: '白い模型' }, size: '細かさ', shape: 'かたち', ex: '高さ', cut: '{0}の形で切り抜く', more: '細かさ・かたち・高さ', km: '{0} × {1}', cell: '1ブロック = {0}', bld: '建物あり：{0}', zoom: '建物が見えるまで寄る', load: '読み込み中 {0}%', net: '地図データを読み込めませんでした。通信を確かめて、もう一度お試しください。', priv: '地図はこの画面を開いている間だけ AWS と PLATEAU から読み込みます。作品は送りません。', made: '{0}ができました', in: '拡大', out: '縮小', close: '閉じる', here: 'この場所', map: '地図。ドラッグで移動、ホイールかピンチで拡大。矢印キーと + − も使えます。', kind: { c: '国', s: '地域', p: '都市', b: '建物あり' } },
+      ja: { cat: '🗺 実在の地図', open: '地図をひらく', openS: '地球のどこでも。日本の446市区は建物つき', title: '場所をえらぶ', find: '国・都市・区の名前で探す', none: '見つかりませんでした', make: 'ボクセルにする', stop: 'やめる', st: { nat: '自然', night: '夜景', band: '色分け', white: '白い模型' }, size: '細かさ', shape: 'かたち', ex: '高さ', cut: '{0}の形で切り抜く', more: '細かさ・かたち・高さ', km: '{0} × {1}', cell: '1ブロック = {0}', bld: '建物あり：{0}', zoom: '建物が見えるまで寄る', load: '読み込み中 {0}%', net: '地図データを読み込めませんでした。通信を確かめて、もう一度お試しください。', priv: '地図はこの画面を開いている間だけ AWS と PLATEAU から読み込みます。作品は送りません。', made: '{0}ができました', in: '拡大', out: '縮小', close: '閉じる', here: 'この場所', map: '地図。ドラッグで移動、ホイールかピンチで拡大。矢印キーと + − も使えます。', kind: { c: '国', s: '地域', p: '都市', b: '建物あり' } },
     };
     Object.keys(I18N).forEach(l => { if (I18N[l].AT) L[l] = I18N[l].AT });
     const t = () => L[lang] || L.en, F = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]), LI = () => Math.max(0, ['en', 'ja', 'es', 'pt', 'zh'].indexOf(lang));
@@ -7171,7 +7176,7 @@
     win.innerHTML = `<canvas id="atC" tabindex="0"></canvas><div class="attop"><div class="atq"><span class="ic">${VoxoBIcons.svg('search')}</span><input id="atQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="atR"><div id="atR" role="listbox"></div></div><button class="atx" id="atX"></button></div><div class="atzoom"><button id="atI">${VoxoBIcons.svg('plus')}</button><button id="atO">${VoxoBIcons.svg('minus')}</button></div>
       <div class="atcard" id="atP"><div class="atps" id="atPs"></div><div class="atst" id="atSt" role="group"></div><button class="atbl" id="atB"></button><label class="ck atcut" id="atCl"><input type="checkbox" id="atCut"><span></span></label>
       <details class="atmore" id="atD"><summary></summary><div class="atrow"><span id="atNl"></span><div class="atseg" id="atN"></div></div><div class="atrow"><span id="atAl"></span><div class="atseg" id="atA"></div></div><div class="atrow"><span id="atEl"></span><input type="range" id="atE" min="-10" max="10" value="0"><b id="atEv"></b></div></details>
-      <button class="atgo" id="atGo"></button><p class="atnote" id="atNo"></p></div>`;
+      <button class="atgo" id="atGo"></button><p class="atnote"><span id="atNo"></span> <span class="atby" lang="ja">USGS · NASA · NOAA · Natural Earth · © Kartverket · © Commonwealth of Australia (Geoscience Australia) 2017 · 国土交通省 PLATEAUを加工 (CC BY 4.0)</span></p></div>`;
     document.body.appendChild(win);
     const cv = $('atC'), g = cv.getContext('2d'), wide = matchMedia('(min-width: 901px)');
     let on = false, X = lon2X(138.73), Y = lat2Y(35.36), K = 4e6, asp = 1, n = 128, st = 'nat', exv = 0, cut = null, pick = null, busy = null, free = { x: 0, y: 0, w: 1, h: 1 }, names = null, J = null, ready = null, vw = 1, vh = 1, raf = 0, from = null;
@@ -7297,8 +7302,10 @@
     cv.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY]; if (P.size === 1) { if (q[0] === p[0] && q[1] === p[1]) return; X -= (q[0] - p[0]) / K; Y -= (q[1] - p[1]) / K; moved(); clampView() } P.set(e.pointerId, q); if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (pin) { X -= (m[0] - pin[1][0]) / K; Y -= (m[1] - pin[1][1]) / K; zoomAt(d / pin[0], m[0], m[1]) } pin = [d, m] } draw() });
     const up = (e) => { P.delete(e.pointerId); pin = 0 }; cv.addEventListener('pointerup', e => { up(e); if (e.pointerType === 'touch') { const n = performance.now(); if (n - tap < 280) zoomAt(2, e.clientX, e.clientY); tap = n } }); cv.addEventListener('pointercancel', up); cv.addEventListener('dblclick', e => zoomAt(2, e.clientX, e.clientY));
     cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-cl(e.deltaY * (e.deltaMode ? 30 : 1), -240, 240) * .0022), e.clientX, e.clientY) }, { passive: false });
-    win.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { if ($('atR').classList.contains('on')) { $('atQ').value = ''; search(); return } close(); return } if (e.target === $('atQ')) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; [...$('atR').children].forEach((b, i) => { b.classList.toggle('on', i === hi); b.setAttribute('aria-selected', i === hi) }); $('atQ').setAttribute('aria-activedescendant', 'atR' + hi) } else if (e.key === 'Enter' && hits.length) go(hits[Math.max(0, hi)]); return } if (e.target !== cv) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); X += d[0] * fit() * .12 / K; Y += d[1] * fit() * .12 / K; moved(); clampView(); draw() } else if (e.key === '+' || e.key === '=' || e.key === ';') zoomAt(1.4); else if (e.key === '-') zoomAt(1 / 1.4); else if (e.key === 'Enter') make() });
-    $('atQ').addEventListener('input', search); $('atX').onclick = close; $('atI').onclick = () => zoomAt(1.6); $('atO').onclick = () => zoomAt(1 / 1.6); $('atGo').onclick = () => make(); $('atCut').onchange = draw; $('atE').oninput = () => { exv = +$('atE').value; state() }; $('atB').onclick = () => { show({ X, Y, s: sizeOf(1.2, Y2lat(Y)) }, 1); moved(); relabel() }; $('atD').addEventListener('toggle', () => { if (on) measure() }); addEventListener('resize', () => { if (on) measure() });
+    win.addEventListener('keydown', e => { e.stopPropagation(); if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Tab') { const f = [...win.querySelectorAll('canvas, input, button, summary')].filter(b => !b.disabled && b.getClientRects().length), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus() } return }
+      if (e.key === 'Escape') { if ($('atR').classList.contains('on')) { $('atQ').value = ''; search(); return } close(); return } if (e.target === $('atQ')) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; [...$('atR').children].forEach((b, i) => { b.classList.toggle('on', i === hi); b.setAttribute('aria-selected', i === hi) }); $('atQ').setAttribute('aria-activedescendant', 'atR' + hi) } else if (e.key === 'Enter' && hits.length) go(hits[Math.max(0, hi)]); return } if (e.target !== cv) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); X += d[0] * fit() * .12 / K; Y += d[1] * fit() * .12 / K; moved(); clampView(); draw() } else if (e.key === '+' || e.key === '=' || e.key === ';') zoomAt(1.4); else if (e.key === '-') zoomAt(1 / 1.4); else if (e.key === 'Enter') make() });
+    $('atQ').addEventListener('input', search); $('atX').onclick = close; $('atI').onclick = () => zoomAt(1.6); $('atO').onclick = () => zoomAt(1 / 1.6); $('atGo').onclick = () => make(); $('atCut').onchange = draw; $('atE').oninput = () => { exv = +$('atE').value; state() }; $('atB').onclick = () => { show({ X, Y, s: sizeOf(1.2, Y2lat(Y)) }, 1); moved(); relabel() }; $('atD').addEventListener('toggle', () => { if (on) measure() }); addEventListener('resize', () => { if (on) measure() }); if (window.ResizeObserver) new ResizeObserver(() => { if (on) measure() }).observe($('atP'));
 
     // its own section on the Make tab, right under the dioramas
     const ps = document.createElement('div'); ps.className = 'ps'; ps.innerHTML = '<div class="pt" id="ptAt"></div><button class="atopen" id="atOp"><span class="gi"></span><span class="tx"><b></b><small></small></span></button><div class="atqk" id="atQk"></div>'; $('ptWd').closest('.ps').after(ps); $('atOp').onclick = () => { snd('click'); open() };

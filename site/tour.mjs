@@ -1,7 +1,8 @@
 // Pictures and the clip without words for the guide pages and the READMEs, drawn frame by frame by the app itself.
 //   media/worlds.jpg   the six worlds in photo mode      media/share.jpg   1200×630, shown when a link is shared
+//   media/places.jpg   six real places from the map, in photo mode
 //   media/tour.webm / .mp4 / .jpg   evening falls → walk in → blast → rewind
-// usage: node site/tour.mjs [stills] [share] [tour]   (from the repo root; needs Playwright with Chromium, and ffmpeg with libvpx-vp9 and libx264)
+// usage: node site/tour.mjs [stills] [places] [share] [tour]   (from the repo root; needs Playwright with Chromium, and ffmpeg with libvpx-vp9 and libx264)
 //   PLAYWRIGHT, CHROMIUM and THREE_JS work as in tests/lib.mjs; SPP = light rays per pixel for the stills (default 24)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,6 +27,15 @@ if (want('stills') || want('share')) {
   await pool([...(want('stills') ? ids : []).map((id) => async () => { f[id] = file(id + '.png', await still(id, 504, 400, [0, .02, .92, 0])); console.log('  ' + id) }), async () => { f.share = file('share.png', await still('shrine', 1200, 630, [-.12, .1, .8, 1])); console.log('  share') }], 2);
   if (want('stills')) ff(...ids.flatMap((id) => ['-i', f[id]]), '-filter_complex', `${ids.map((_, i) => `[${i}]pad=508:404:2:2:white[p${i}]`).join(';')};${ids.map((_, i) => `[p${i}]`).join('')}xstack=inputs=6:layout=0_0|w0_0|w0+w1_0|0_h0|w0_h0|w0+w1_h0,crop=iw-4:ih-4:2:2`, '-q:v', '3', 'media/worlds.jpg');
   ff('-i', f.share, '-q:v', '3', 'media/share.jpg');
+}
+
+if (want('places')) {
+  const ids = ['tokyo', 'fuji', 'osaka', 'shinjuku', 'canyon', 'italy'], f = {};
+  await pool(ids.map((id) => async () => { f[id] = file(id + '.png', await page(async ([id, w, h, spp]) => {
+    __seed(7); g3d = false; rebGrid(); cam.aspect = w / h; cam.updateProjectionMatrix(); const P = VoxoBAtlas.places[id][4] || {}, cut = P.a ? (await VoxoBAtlasCore.load('names.json', 'json')).a.find((r) => r[1] === P.a)[10] : null, r = await VoxoBAtlas.build(VoxoBAtlas.frameOf(id), { n: 144, st: P.st || 'nat', cut }); VoxoBAtlas.place(r); delete frames[0].cr; VoxoBPhoto.P.on = true; VoxoBWorlds.frameWorld(r.cam); cD *= P.a ? 1.15 : .66; uCam();   // the credit stands in the caption under the picture
+    const b = await VoxoBPhoto.save(w, h, spp); return new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b) });
+  }, [id, 504, 400, SPP])); console.log('  ' + id) }), 1);   // one after the other: they are heavy
+  ff(...ids.flatMap((id) => ['-i', f[id]]), '-filter_complex', `${ids.map((_, i) => `[${i}]pad=508:404:2:2:white[p${i}]`).join(';')};${ids.map((_, i) => `[p${i}]`).join('')}xstack=inputs=6:layout=0_0|w0_0|w0+w1_0|0_h0|w0_h0|w0+w1_h0,crop=iw-4:ih-4:2:2`, '-q:v', '3', 'media/places.jpg');
 }
 
 if (want('tour')) {

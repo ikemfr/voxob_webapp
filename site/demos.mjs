@@ -2,13 +2,15 @@
 // usage: node site/demos.mjs [lang ...]   (run from the repo root; needs Playwright with Chromium and ffmpeg)
 //   PLAYWRIGHT=/path/to/playwright/index.mjs   where to import Playwright from (default: 'playwright')
 //   THREE_JS=/path/to/three.min.js              serve Three.js r128 from disk when the CDN is unreachable
-// The app runs from index.html in a fresh browser profile, so nothing of yours is recorded.
+//   PLACES_CACHE=/path                          keeps the downloaded map tiles (as for site/places.mjs)
+// The app runs in a fresh browser profile, so nothing of yours is recorded.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
+import { browser, net, URL0 } from '../tests/lib.mjs';
+
 const ROOT = process.cwd();
 const ARGS = process.argv.slice(2), SI = ARGS.indexOf('--scenes'), ONLY = SI >= 0 ? ARGS.slice(SI + 1) : null, LA = SI >= 0 ? ARGS.slice(0, SI) : ARGS;
 const LANGS = LA.length ? LA : ['ja', 'en', 'es', 'pt', 'zh'];   // node site/demos.mjs [lang ...] [--scenes name ...]
@@ -43,16 +45,23 @@ const genBtn = (p, id) => p.locator('#rp .gb:not(.wd)').filter({ hasText: new Re
 let GN_LABEL = {};
 
 // each scene: what it does, and the part of the 1280×720 window worth showing [x, y, w, h]
-// (layout at this size: header 0–48, tools 0–216, 2D slice 222–599, 3D view 605–982, right panel 988–1280, frame bar 654–720)
-const VIEW_RIGHT = [605, 48, 675, 606];
+// (layout at this size: the 3D view fills the window; header 12–56, tools 12–162, 2D slice 172–532, right panel 964–1268, frame bar 594–640, dock 646–708)
+const VIEW_RIGHT = [480, 56, 800, 664];
 const SCENES = {
+  // the map: pick a place, look at it, make it
+  map: { setup: async (p) => { await p.evaluate(() => { VoxoBAtlas.open(); VoxoBAtlas.set({ n: 96 }) }); await wait(p, 2500); await p.click('#atPs [data-place=tokyo]'); await wait(p, 3500); await p.click('#atPs [data-place=fuji]'); await wait(p, 1500) }, still: async (p, take) => {
+    let at = [560, 420]; await p.mouse.move(...at); await take(14);
+    const press = async (sel, hold) => { const b = await p.locator(sel).boundingBox(), to = [b.x + b.width / 2, b.y + b.height / 2]; for (let i = 1; i <= 8; i++) { const k = i / 8, e = k * k * (3 - 2 * k); await p.mouse.move(at[0] + (to[0] - at[0]) * e, at[1] + (to[1] - at[1]) * e); await take(1) } at = to; await p.mouse.down(); await take(2); await p.mouse.up(); await hold() };
+    await press('#atPs [data-place=tokyo]', async () => { await wait(p, 900); await take(26) }); await press('#atGo', async () => { await p.waitForFunction(() => !VoxoBAtlas.state.on); await p.mouse.move(700, 712); await p.evaluate(() => { document.getElementById('dmC').style.opacity = 0; LIGHT.q = 1 }); await wait(p, 600) });
+    for (let i = 0; i < 44; i++) { await p.evaluate(() => { cT += .018; cD *= .991; uCam(); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) }); await take(2) } await take(20);
+  } },
   // one click builds a whole model
   generate: { crop: VIEW_RIGHT, run: async (p) => {
     await tab(p, 'make'); await p.evaluate(() => $('ptGn').scrollIntoView({ block: 'start', behavior: 'smooth' })); await wait(p, 900);
     for (const id of ['castle', 'pagoda', 'city', 'house']) await clickEl(p, genBtn(p, id), 1300);
   } },
   // ✨ Next move adds one fitting step at a time
-  next: { crop: [222, 0, 760, 660], run: async (p) => {
+  next: { crop: [170, 0, 790, 640], run: async (p) => {
     for (let i = 0; i < 4; i++) await clickEl(p, p.locator('#hNx'), 2000);
   } },
   // Style recolours everything at once
@@ -62,7 +71,7 @@ const SCENES = {
     await clickEl(p, p.locator('#styG button').nth(3), 1200);
   } },
   // shape tools on the 2D slice, layer by layer, and the result in 3D
-  draw: { crop: [0, 48, 982, 606], setup: (p) => p.evaluate(() => { Object.keys(V()).forEach(k => { const [x, y, z] = pv_(k); delV(x, y, z) }); rebMesh(); d2D(); uCnt() }), run: async (p) => {
+  draw: { crop: [0, 56, 960, 600], setup: (p) => p.evaluate(() => { if (!show2D) tog2D(); Object.keys(V()).forEach(k => { const [x, y, z] = pv_(k); delV(x, y, z) }); rebMesh(); d2D(); uCnt() }), run: async (p) => {
     const cv = await p.locator('#c2d').boundingBox();
     const at = (gx, gy) => [cv.x + cv.width * (gx + .5) / 16, cv.y + cv.height * (gy + .5) / 16];
     const tap = async (gx, gy, steps = 12, pause = 250) => { const [x, y] = at(gx, gy); await p.mouse.move(x, y, { steps }); await wait(p, 120); await p.mouse.down(); await p.mouse.up(); await wait(p, pause) };
@@ -78,7 +87,7 @@ const SCENES = {
     await wait(p, 1400);
   } },
   // Animation generators turn the current shape into motion
-  animate: { crop: [605, 48, 675, 672], setup: (p) => p.evaluate(() => gen('rocket')), run: async (p) => {
+  animate: { crop: [170, 56, 1110, 664], setup: (p) => p.evaluate(() => gen('rocket')), run: async (p) => {
     await tab(p, 'anim'); await wait(p, 300);
     const ix = await p.evaluate(() => AGENS.findIndex(g => g.id === 'bounce'));
     await clickEl(p, p.locator('#agG .gb').nth(ix), 400);
@@ -95,24 +104,33 @@ const SCENES = {
     await clickEl(p, p.locator('#cvGo'), 300); await p.waitForFunction(() => !$('cvGo').disabled); await wait(p, 300);
     await p.evaluate(() => { goFrame(0); if (!playing) togPlay() }); await wait(p, 2600); await p.evaluate(() => { if (playing) togPlay(); goFrame(frames.length - 1) }); await wait(p, 900);
   } },
-  export: { crop: [420, 0, 760, 600], setup: (p) => p.evaluate(() => gen('castle')), run: async (p) => {
+  export: { crop: [260, 30, 760, 650], setup: (p) => p.evaluate(() => gen('castle')), run: async (p) => {
     await clickEl(p, p.locator('#hEx'), 2600);
   } },
 };
 
+// a scene the recorder is too slow for: taken picture by picture instead. take(n) = the page as it is now, for n frames
+async function stills(p, dir, lang, name) {
+  let k = 0; const list = [], take = async (n = 1) => { const f = path.join(dir, `s${String(k++).padStart(4, '0')}.jpg`); await p.screenshot({ path: f, type: 'jpeg', quality: 92 }); list.push([f, n]) }; await SCENES[name].still(p, take);
+  fs.writeFileSync(path.join(dir, 'list.txt'), list.map(([f, n]) => `file '${f}'\nduration ${n / FPS}`).join('\n') + `\nfile '${list[list.length - 1][0]}'\n`); const ow = OUT_W, out = path.join(ROOT, 'media', lang, name), src = ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-vf', `fps=${FPS},scale=${ow}:-2:flags=lanczos`, '-an', '-pix_fmt', 'yuv420p'];
+  fs.mkdirSync(path.dirname(out), { recursive: true }); execFileSync('ffmpeg', [...src, '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '30', '-movflags', '+faststart', out + '.mp4']); execFileSync('ffmpeg', [...src, '-c:v', 'libvpx-vp9', '-crf', '42', '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', out + '.webm']); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', list[list.length - 1][0], '-vf', `scale=${ow}:-2:flags=lanczos`, '-q:v', '5', out + '.jpg']);
+  console.log(`${lang}/${name} mp4 ${(fs.statSync(out + '.mp4').size / 1024).toFixed(0)} KB, webm ${(fs.statSync(out + '.webm').size / 1024).toFixed(0)} KB, ${(list.reduce((a, b) => a + b[1], 0) / FPS).toFixed(1)} s`);
+}
+
 async function record(browser, lang, name) {
   const dir = path.join(TMP, `${lang}-${name}`);
-  const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, recordVideo: { dir, size: { width: VW, height: VH } }, deviceScaleFactor: 1 });
+  fs.mkdirSync(dir, { recursive: true }); const slow = !!SCENES[name].still, ctx = await browser.newContext({ viewport: { width: VW, height: VH }, ...(slow ? {} : { recordVideo: { dir, size: { width: VW, height: VH } } }), deviceScaleFactor: 1 });
   if (process.env.THREE_JS) await ctx.route('https://cdnjs.cloudflare.com/**', (r) => r.fulfill({ path: process.env.THREE_JS, contentType: 'text/javascript' }));
   await ctx.route(/fonts\.googleapis|fonts\.gstatic|_vercel/, (r) => r.fulfill({ body: '' }));
   await ctx.addInitScript((l) => { localStorage.setItem('vs_lang', l); localStorage.setItem('vs_seen', '1') }, lang);
   await ctx.addInitScript(CURSOR);
   const p = await ctx.newPage(); p.on('dialog', (d) => d.accept()); p.on('pageerror', (e) => console.error(lang, name, e.message));
   const t0 = Date.now();
-  await p.goto('file://' + path.join(ROOT, 'index.html')); await wait(p, 1500);
+  if (name === 'map') await net(ctx, process.env.PLACES_CACHE || path.join(os.tmpdir(), 'voxob-map')); await p.goto(URL0); await wait(p, 1500);
   GN_LABEL = await p.evaluate(() => (GN[lang] || GN.en));
   const sc = SCENES[name];
   await p.evaluate(() => { vol = 0; if (playing) togPlay(); gen('house') }); if (sc.setup) await sc.setup(p);
+  if (slow) { await stills(p, dir, lang, name); await ctx.close(); return }
   await p.mouse.move(sc.crop[0] + sc.crop[2] * .5, sc.crop[1] + sc.crop[3] * .5); await wait(p, 700);
   const start = (Date.now() - t0) / 1000;
   await sc.run(p);
@@ -132,7 +150,6 @@ async function record(browser, lang, name) {
   console.log(`${lang}/${name} mp4 ${(fs.statSync(out).size / 1024).toFixed(0)} KB, webm ${(fs.statSync(out.replace(/\.mp4$/, '.webm')).size / 1024).toFixed(0)} KB, ${(end - start).toFixed(1)} s`);
 }
 
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 for (const lang of LANGS) for (const name of Object.keys(SCENES).filter((n) => !ONLY || ONLY.includes(n))) await record(browser, lang, name);
 await browser.close();
-fs.rmSync(TMP, { recursive: true, force: true });
+fs.rmSync(TMP, { recursive: true, force: true }); process.exit(0);

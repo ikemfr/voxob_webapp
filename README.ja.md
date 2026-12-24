@@ -6,11 +6,14 @@ VoxoB（ボクソブ）は、ブラウザ上で完結する超軽量の3Dボク�
 **[🌐 VoxoBをブラウザで起動する](https://VoxoB.vercel.app/)**
 
 ![VoxoB で作った6つのジオラマを写真モードで撮影](media/worlds.jpg)
+![実在の地図から作った東京駅・富士山・大阪城・新宿・グランドキャニオン・イタリア](media/places.jpg)
 
 ## ✨ 特徴 (Features)
 
 * **摩擦ゼロのUX (Zero Friction)**
-  完全なクライアントサイド・アプリケーション。サーバーへのデータ送信なしで、軽量かつセキュアに動作します。PC・タブレット・スマートフォンに対応。
+  完全なクライアントサイド・アプリケーション。作品をサーバーへ送ることはなく、軽量かつセキュアに動作します。PC・タブレット・スマートフォンに対応。
+* **実在の地図 (Real places)**
+  地図で場所を選ぶと、そのままボクセルになります。地球のどこでも地形から、日本の446市区は本物の建物・道路・公園つき。富士山・東京駅・グランドキャニオンなど18か所はワンタップ。国や県の形での切り抜き、夜景・色分け・白い模型の表示にも対応。[データの出典](#-地図データの出典-map-data)。
 * **6つのジオラマ (Dioramas)**
   神社の島・丘の城・ネオン街・火山島・雪の山小屋・空の島。ワンタップで景色がまるごと現れ、押すたびに変わります。
 * **光 (Light・T)**
@@ -49,7 +52,8 @@ VoxoB（ボクソブ）は、ブラウザ上で完結する超軽量の3Dボク�
 
 * **Graphics:** [Three.js](https://threejs.org/) (WebGL)
 * **Core:** Vanilla JavaScript, HTML5, CSS3
-* **Architecture:** 極限のポータビリティとデプロイの容易さを追求し、すべてのロジックとUIを単一の `.html` ファイルに集約して設計しています。
+* **Architecture:** 極限のポータビリティとデプロイの容易さを追求し、すべてのロジックとUIを単一の `.html` ファイルに集約して設計しています（`site/` の部品を `node site/inline.mjs` で組み込み）。地図の輪郭・地名・代表18か所のデータは `maps/`、ボタンの画像は `media/` にあります。
+* **Tests:** `node tests/all.mjs`
 
 ## 🚀 使い方 (Usage)
 
@@ -58,6 +62,16 @@ VoxoB（ボクソブ）は、ブラウザ上で完結する超軽量の3Dボク�
 3. 右パネルの **ジェネレート** または **アニメジェネレート** から、自動生成アルゴリズムを実行できます。
 4. 画像、動画、3Dモデルをインポートし、自動でボクセルに変換します。
 5. 完成した作品は、ヘッダー右上の **⬇ エクスポート** ボタンから任意のフォーマットで保存してください。
+
+## 🗺 地図データの出典 (Map data)
+
+使っているのは、パブリックドメインのデータと CC BY 4.0 のデータだけです。地図の画面を開いている間と場所を作るときに限り、ブラウザが配布元（AWS と PLATEAU）からデータを読み込みます。作品が送られることはありません。
+
+* **建物・土地利用（日本）**：出典：国土交通省 [PLATEAUウェブサイト](https://www.mlit.go.jp/plateau/) の3D都市モデル（各都市）を加工して作成。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。国土交通省が作成したものではありません。
+* **標高**：[Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)（Mapzen / AWS）。SRTM・GMTED2010・3DEP courtesy of the U.S. Geological Survey、ETOPO1（NOAA）はパブリックドメイン。© Kartverket と © Commonwealth of Australia (Geoscience Australia) 2017 は CC BY 4.0。これ以外の出典を含むタイルは使わず、粗いタイルで代用します。
+* **海岸線・国境・川・地名・地表の色**：[Natural Earth](https://www.naturalearthdata.com/)（パブリックドメイン）。
+* 出典は画面に表示され、OBJ・STL・GLB・VOX・JSON の中に書き込まれます。CC BY 4.0 の場所では画像と動画にも入ります。
+* 境界線や地名は Natural Earth の表記であり、特定の立場を示すものではありません。測量・防災・ナビには使えません。
 
 ## 👤 開発者 (Author)
 
@@ -69,3 +83,4 @@ VoxoB（ボクソブ）は、ブラウザ上で完結する超軽量の3Dボク�
 
 This project is open-source and available under the MIT License.
 Powered by Three.js (Released under the MIT License by the three.js authors).
+`maps/draco/` は Google の [Draco](https://github.com/google/draco)（Apache License 2.0）です。`maps/` と `media/` の地図由来のデータ・画像には、上の「地図データの出典」の条件が適用されます。

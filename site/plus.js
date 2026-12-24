@@ -365,7 +365,7 @@
       toast('✨ ' + h, s); snd('gen'); schedSave(); depth = 0;
     }
     window.nextMove = nextMove;
-    const nb = document.createElement('button'); nb.className = 'hb'; nb.id = 'hNx'; nb.style.color = 'var(--a3)'; nb.onclick = nextMove; $('hR').after(nb);
+    const nb = document.createElement('button'); nb.className = 'hb'; nb.id = 'hNx'; nb.onclick = nextMove; $('hR').after(nb);
     document.addEventListener('keydown', e => { if (e.key && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); nextMove() } });
 
 
