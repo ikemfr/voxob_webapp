@@ -3,16 +3,10 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VoxoB — ブラウザで動く無料ボクセルエディタ・自動生成ツール</title>
   <link rel="canonical" href="https://voxob.vercel.app/">
-  <link rel="alternate" hreflang="en" href="https://voxob.vercel.app/en/">
-  <link rel="alternate" hreflang="es" href="https://voxob.vercel.app/es/">
-  <link rel="alternate" hreflang="pt" href="https://voxob.vercel.app/pt/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://voxob.vercel.app/zh/">
-  <link rel="alternate" hreflang="ja" href="https://voxob.vercel.app/ja/">
-  <link rel="alternate" hreflang="x-default" href="https://voxob.vercel.app/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VoxoB","url":"https://voxob.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","pt-BR","zh-CN"],"author":{"@type":"Person","name":"Ike mfr"},"description":"Free browser voxel editor that turns real places on a map into voxels, with 50 one-click generators, a Next move button, styles, frame animation, image/video/3D-model to voxel conversion, and OBJ/STL/GLB/MP4 export.","alternateName":["ボクソブ","VoxoB voxel editor"],"screenshot":"https://voxob.vercel.app/media/worlds.jpg","browserRequirements":"Requires WebGL","isAccessibleForFree":true,"featureList":["50 one-click procedural generators (buildings, nature, shapes, patterns)","Six one-tap dioramas","Light: time of day, shadows and glowing colours","Photo mode: path-traced pictures up to 3840x2160","Walk inside your model in first person","Blast and rewind","MagicaVoxel .vox import and export","Next move: adds the next sensible step to your model","Style and palette conversion","Frame animation with WebM/MP4 export","Image, video and OBJ/STL to voxel conversion","OBJ, STL, GLB, PNG and JSON export","Works on PC, tablet and smartphone","Available in English, Japanese, Spanish, Portuguese and Chinese"],"softwareHelp":[{"@type":"CreativeWork","url":"https://voxob.vercel.app/ja/","inLanguage":"ja"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/en/","inLanguage":"en"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/es/","inLanguage":"es"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/pt/","inLanguage":"pt-BR"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/zh/","inLanguage":"zh-CN"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VoxoB","url":"https://voxob.vercel.app/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":["ja","en","es","pt-BR","zh-CN"],"author":{"@type":"Person","name":"Ike mfr"},"description":"実在の場所を地図からボクセルにできる、ブラウザで動く無料のボクセルエディタ。50種の自動生成、次の一手、配色スタイル、コマアニメーション、画像・動画・3Dモデルからの変換、OBJ・STL・GLB・VOX・PNG・WebM・MP4 での書き出しに対応。","alternateName":["ボクソブ","VoxoB voxel editor"],"screenshot":"https://voxob.vercel.app/media/worlds.jpg","browserRequirements":"Requires WebGL","isAccessibleForFree":true,"featureList":["実在の場所を地図からボクセルに","ワンクリックの自動生成50種（建物・自然・図形・模様）","ワンタップのジオラマ6種","光：時刻・影・光る色","写真モード：最大3840x2160のパストレーシング","作品の中を一人称で歩ける","爆破と巻き戻し","MagicaVoxel の .vox の読み込みと書き出し","次の一手：作品に合う次の一手を追加","スタイルと配色の変換","コマアニメーションと WebM / MP4 書き出し","画像・動画・OBJ / STL / glTF / GLB からの変換","OBJ・STL・GLB・VOX・PNG・JSON の書き出し","PC・タブレット・スマホ対応","日本語・英語・スペイン語・ポルトガル語・中国語"],"softwareHelp":[{"@type":"CreativeWork","url":"https://voxob.vercel.app/ja/","inLanguage":"ja"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/en/","inLanguage":"en"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/es/","inLanguage":"es"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/pt/","inLanguage":"pt-BR"},{"@type":"CreativeWork","url":"https://voxob.vercel.app/zh/","inLanguage":"zh-CN"}]}</script>
   <meta name="description" content="インストール不要、ブラウザを開いて1秒で起動。プロシージャル生成（自動生成）からアニメーション出力まで完結する、次世代の無料ボクセルエディタ「VoxoB」。実在の街や山も、地図から選ぶだけでボクセルに。">
   <meta name="keywords" content="VoxoB, ボクソブ, ボクセル, ボクセルエディタ, ボクセルアート, 3Dドット絵, 無料, ブラウザ, スマホ, 自動生成, 3Dモデリング, 3Dプリント, voxel editor, voxel art, WebGL, Three.js">
   <meta name="author" content="Ike mfr">
@@ -28,24 +22,28 @@
   <meta property="og:title" content="VoxoB | ブラウザ完結の次世代ボクセルエディタ">
   <meta property="og:description" content="インストール不要！実在の街や山を地図からボクセルに。建物や地形もワンクリックで自動生成。サクサク動く無料のボクセルアート制作ツールです。">
   <meta property="og:image" content="https://voxob.vercel.app/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VoxoB のロゴと、夕暮れの神社の島のボクセルジオラマ">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ブラウザで動くボクセルジェネレーター「VoxoB」">
-  <meta name="twitter:description" content="ブラウザを開いて1秒で起動。ワンクリックで街や地形が作れるプロシージャル生成と、アニメーション出力機能を搭載した軽量エディタを作りました。">
+  <meta name="twitter:description" content="ブラウザを開いて1秒で起動。実在の街や山を地図からボクセルに。建物や地形もワンクリックで作れて、動画や3Dモデルに書き出せる無料エディタです。">
   <meta name="twitter:image" content="https://voxob.vercel.app/media/share.jpg">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23151820'/><path d='M50 20L80 38V72L50 90L20 72V38Z' fill='%2300d4f0'/><path d='M50 20V55L80 38' fill='%239050f0'/><path d='M20 38L50 55V90' fill='%23f03070'/></svg>">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/lib/three.min.js"></script>
   
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { 
       (window.vaq = window.vaq || []).push(arguments); 
     };
+    // a share link carries the whole model behind the #: that part never goes into the statistics
+    window.va('beforeSend', (e) => ({ ...e, url: String(e.url).split('#')[0] }));
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/lib/fonts/line-seed-jp.css" media="print" onload="this.media='all'">
   <style>
 
     :root {
@@ -56,7 +54,7 @@
       --b4: #30333b;
       --tx: #f4f2ed;
       --t2: #a9a9a6;
-      --t3: #77777a;
+      --t3: #868688;
       --ac: #ffd23f;
       --a2: #ff5c5c;
       --a3: #c9c5ba;
@@ -72,8 +70,8 @@
       --b3: #e0e3e8;
       --b4: #d4d8df;
       --tx: #2c3240; /* Slightly softer text color */
-      --t2: #656c80;
-      --t3: #9097aa;
+      --t2: #596074;
+      --t3: #636a7a;
       --bd: #c4c8d4;
       --bh: #bcc0cc;
       --ax: #8a5a00 /* the accent as ink: yellow letters would vanish on white */
@@ -87,7 +85,7 @@
       --b4: #3c3c3c;
       --tx: #ddd;
       --t2: #999;
-      --t3: #666;
+      --t3: #929292;
       --bd: #3a3a3a;
       --bh: #444;
       --ac: #80c0d0;
@@ -102,7 +100,7 @@
       --b4: #3e3228;
       --tx: #e8ddd0;
       --t2: #a09080;
-      --t3: #706050;
+      --t3: #98897a;
       --bd: #3a3020;
       --bh: #4a3e30;
       --ac: #f0a020;
@@ -117,7 +115,7 @@
       --b4: #4a4030;
       --tx: #e0d8c8;
       --t2: #a09878;
-      --t3: #787060;
+      --t3: #989080;
       --bd: #3a3420;
       --ac: #c0a060;
       --a2: #c07040
@@ -131,7 +129,7 @@
       --b4: #253425;
       --tx: #d0e8d0;
       --t2: #80a880;
-      --t3: #507050;
+      --t3: #708e70;
       --bd: #203820;
       --ac: #40d080;
       --a2: #80d040
@@ -145,7 +143,7 @@
       --b4: #203448;
       --tx: #d0e0f0;
       --t2: #7090b0;
-      --t3: #506880;
+      --t3: #748a9f;
       --bd: #1a2840;
       --ac: #40a0d0;
       --a2: #60b0c0
@@ -164,7 +162,7 @@
       overflow: hidden;
       height: 100dvh;
       font-size: 16px;
-      touch-action: none;
+      touch-action: pan-x pan-y pinch-zoom;
     }
 
     input, select {
@@ -1319,7 +1317,7 @@
     /* ===== VoxoB UI (body.ui2): the model fills the window, the controls float over it as cards =====
        one surface (glass), one accent (--ac, lantern yellow) for the primary action and what is lit; "chosen" is paper on ink.
        targets ≥ 34px with a mouse, ≥ 44px by touch; one type family; pictures only where they show the result */
-    body.ui2 { --glass: color-mix(in srgb, var(--b1) 78%, transparent); --solid: color-mix(in srgb, var(--b1) 95%, transparent); --line: color-mix(in srgb, var(--tx) 11%, transparent); --fill: color-mix(in srgb, var(--tx) 7%, transparent); --fill2: color-mix(in srgb, var(--tx) 14%, transparent); --onb: var(--tx); --ont: var(--b1); --act: #17130a; --sh: 0 10px 34px rgba(0, 0, 0, .26); --gap: 12px; --fl: 0px; --fr: 0px;
+    body.ui2 { --glass: color-mix(in srgb, var(--b1) 86%, transparent); --solid: color-mix(in srgb, var(--b1) 95%, transparent); --line: color-mix(in srgb, var(--tx) 11%, transparent); --fill: color-mix(in srgb, var(--tx) 7%, transparent); --fill2: color-mix(in srgb, var(--tx) 14%, transparent); --onb: var(--tx); --ont: var(--b1); --act: #17130a; --sh: 0 10px 34px rgba(0, 0, 0, .26); --gap: 12px; --fl: 0px; --fr: 0px;
       font: 500 13px/1.45 'LINE Seed JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Meiryo', system-ui, sans-serif; font-feature-settings: 'tnum'; -webkit-font-smoothing: antialiased; color: var(--tx) }
     html[lang^=zh] body.ui2 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif }
     body.ui2 button, body.ui2 select, body.ui2 input, body.ui2 textarea { font-family: inherit; font-feature-settings: inherit }
@@ -1377,7 +1375,7 @@
     body.ui2 #tL .tb:hover { background: var(--fill); color: var(--tx) } body.ui2 #tL .tb.on { background: var(--onb) !important; color: var(--ont) !important }
     body.ui2 #lp .br { padding: 0 6px; gap: 8px; align-items: center } body.ui2 #lp #ltB { display: none } body.ui2 #lp .br span { font-size: 11px !important; color: var(--t2) !important; font-weight: 700 } body.ui2 #lp #bsV { color: var(--tx) !important; min-width: 10px; font-weight: 800; font-size: 13px; line-height: 1; font-family: inherit }
     .lpm { margin: 0 2px } .lpm summary { list-style: none; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--t2); min-height: 30px; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 10px } .lpm summary::-webkit-details-marker { display: none } .lpm summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg) translate(-1px, -1px) } .lpm[open] summary::after { transform: rotate(225deg) translate(-2px, -2px) } .lpm summary:hover { background: var(--fill); color: var(--tx) }
-    .lpm .lps { padding: 6px 0 4px !important } body.ui2 .lpm .lpt { font-size: 11.5px; margin: 6px 0 } body.ui2 .lpm .hsel { font-size: 12px } body.ui2 .lpm .ck { gap: 5px; margin-bottom: 5px; font-size: 12px; flex-wrap: wrap; align-items: center } body.ui2 .lpm .ck input[type=number] { width: 40px !important; min-height: 28px } body.ui2 .lpm .ck span { min-width: 14px }
+    .lpm .lps { padding: 6px 0 4px !important } body.ui2 .lpm .lpt { font-size: 11.5px; margin: 6px 0 } body.ui2 .lpm .hsel { font-size: 12px } body.ui2 .lpm .ck { gap: 5px; margin-bottom: 5px; font-size: 12px; flex-wrap: wrap; align-items: center } body.ui2 .lpm .ck input[type=number] { width: 40px !important; min-height: 28px } .lpm .ck #lbPt { flex: 1 1 70px } body.ui2 .lpm .ck #lbPt ~ input[type=number] { flex: 1 1 36px; width: 36px !important; min-width: 0 } body.ui2 .lpm .ck span { min-width: 14px }
 
     /* ---------- the slice editor: a card of its own, opened when it is wanted ---------- */
     body.ui2 #e2 #cnc2D { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; margin: 0; min-height: 40px; padding: 0 18px; border-radius: 14px; white-space: nowrap }   /* over the grid: in the header it would push the grid down in the middle of a shape */
@@ -1387,20 +1385,22 @@
     body.ui2 #cw { background: color-mix(in srgb, var(--b0) 60%, transparent); border-radius: 0 0 19px 19px }
 
     /* ---------- the 3D view's own small controls ---------- */
-    body.ui2 #v3top { top: calc(var(--gap) + 52px); left: calc(var(--fl) + var(--gap)); padding: 3px; gap: 2px; border-radius: 14px; flex-wrap: nowrap; width: max-content; max-width: none; z-index: 6; transition: left .25s ease }
+    body.ui2 #v3top { top: calc(var(--gap) + 52px); left: calc(var(--fl) + var(--gap)); padding: 3px; gap: 2px; border-radius: 14px; flex-wrap: nowrap; width: max-content; max-width: none; z-index: 6 }
     body.ui2 #camCube { top: calc(var(--gap) + 52px); right: calc(var(--fr) + var(--gap)); z-index: 6; transition: right .25s ease }
     body.ui2 #v3Cam { display: none; left: calc(var(--fl) + var(--gap)); right: auto; top: calc(var(--gap) + 100px); bottom: auto; padding: 10px; border-radius: 16px; gap: 6px; z-index: 12 } body.ui2.camOpen #v3Cam { display: flex } body.ui2 #v3Cam .sr { gap: 5px; align-items: center } body.ui2 #v3Cam input { width: 48px } body.ui2 #v3Cam button { min-height: 32px; border: 0; border-radius: 10px; background: var(--fill); color: var(--tx); font-weight: 700; font-size: 12px } body.ui2 #bCamTog { display: inline-flex }
     body.ui2 #v3hint { left: calc(50% + (var(--fl) - var(--fr)) / 2); bottom: calc(var(--gap) + var(--tlh, 0px) + 72px); font: inherit; font-size: 12px; font-weight: 600; color: var(--tx); background: var(--glass); border: 0; border-radius: 12px; padding: 5px 12px; transition: opacity .3s; max-width: calc(100% - var(--fl) - var(--fr) - 24px); overflow: hidden; text-overflow: ellipsis; box-sizing: border-box } body.ui2 #v3hint.off { opacity: 0 }
-    body.ui2 #st { position: absolute; left: calc(var(--fl) + var(--gap) + 4px); bottom: 14px; background: none; border: 0; padding: 0; height: auto; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--tx); text-shadow: 0 0 6px color-mix(in srgb, var(--b0) 80%, transparent), 0 1px 2px color-mix(in srgb, var(--b0) 70%, transparent); z-index: 5; pointer-events: none; flex-direction: column; gap: 0; align-items: flex-start; opacity: .85 } body.ui2.tight #st { display: none } body.ui2 #ptMd { display: block; font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--t2) } body.ui2 #st > * { color: inherit !important; font: inherit !important }
+    body.ui2 #st { position: absolute; left: calc(var(--fl) + var(--gap) + 4px); bottom: 14px; background: var(--glass); border: 0; border-radius: 9px; padding: 3px 9px; height: auto; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--tx); z-index: 5; pointer-events: none; flex-direction: column; gap: 0; align-items: flex-start } body.ui2.tight #st { display: none } body.ui2 #ptMd { display: block; font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--t2) } body.ui2 #st > * { color: inherit !important; font: inherit !important }
 
     /* ---------- dock ---------- */
-    #dock { position: absolute; left: calc(50% + (var(--fl) - var(--fr)) / 2); bottom: var(--gap); transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 20px; z-index: 12; max-width: calc(100% - 16px); transition: left .25s ease }
+    #dock { position: absolute; left: calc(50% + (var(--fl) - var(--fr)) / 2); bottom: var(--gap); transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 20px; z-index: 12; max-width: calc(100% - 16px) }
     #dock button { min-width: 62px; height: 50px; padding: 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 15px; background: transparent; color: var(--tx); font-weight: 700; font-size: 11px; line-height: 1; font-family: inherit; white-space: nowrap; cursor: pointer; transition: background .15s, transform .1s, color .15s }
     #dock button i { font-style: normal; font-size: 16px; line-height: 0 } #dock .ic { width: 22px; height: 22px } #dock button:hover { background: var(--fill2); transform: translateY(-2px) } #dock button:active { transform: scale(.94) } #dock button.on { background: var(--ac); color: var(--act) }
 
     /* ---------- timeline: appears once there is something to play ---------- */
     body.ui2 #abar { position: absolute; left: calc(var(--fl) + var(--gap)); right: calc(var(--fr) + var(--gap)); bottom: calc(var(--gap) + 68px); height: 46px; padding: 0 6px; gap: 4px; border-radius: 16px; z-index: 11; overflow-x: auto; scrollbar-width: none; max-width: 820px; margin: 0 auto; transition: opacity .2s, transform .2s } body.ui2:not(.tl) #abar { opacity: 0; pointer-events: none; transform: translateY(10px); visibility: hidden }
     body.ui2.tl { --tlh: 54px }
+    /* the timeline folds before it is cut: first the words go (they stay for screen readers and in the tips), on phones it takes two rows */
+    body.ui2 #abar { container: abar / inline-size; -webkit-mask-image: none; mask-image: none } #abar .hs { flex: none }
     body.ui2 #abar .fb { height: 34px; padding: 0 9px; font-size: 12px; font-weight: 700; border: 0; border-radius: 11px; background: none; color: var(--tx) !important; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap } body.ui2 #abar .fb:hover { background: var(--fill2) } body.ui2 #abar .fb.on { background: var(--onb); color: var(--ont) !important }
     body.ui2 #abar :is(#bFPrev, #plB, #bFNext) { width: 36px; padding: 0; justify-content: center; font-size: 0; gap: 0; flex: none } body.ui2 #abar :is(#bFPrev, #plB, #bFNext) .ic { width: 18px; height: 18px } body.ui2 #abar #plB { background: var(--ac); color: var(--act) !important; border-radius: 50%; width: 34px }
     body.ui2 #abar #bFNext .ic + .ic, body.ui2 #abar #bFPrev .ic + .ic { display: none }
@@ -1452,8 +1452,8 @@
     #phPad, #blPad, #wkPad { position: absolute; inset: 0; z-index: 8; display: none; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none } #blPad { cursor: crosshair } body.photo #phPad, body.blast #blPad, body.walk #wkPad { display: block }
     #phB, .stbar { display: none; position: absolute; z-index: 13 }
     body.photo #phB { display: block } #phB { right: var(--gap); bottom: var(--gap); width: 284px; padding: 14px; border-radius: 20px; font-size: 12px }
-    #phB .phr label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; min-height: 28px } #phB .phl { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 } #phB .phl button { flex: 1 1 auto; min-height: 34px; padding: 0 8px; font-size: 11.5px }
-    #phB .phb { display: grid; grid-template-columns: 1fr 1.25fr 38px; gap: 6px } #phB .phb .hsel { min-height: 42px; font-size: 11.5px; min-width: 0; padding: 0 24px 0 10px; background-position: right 5px center } #phB .phgo { background: var(--ac); color: var(--act); min-height: 42px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px } #phB .phgo:hover { filter: brightness(1.08); background: var(--ac) }
+    #phB .phr label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; min-height: 28px } #phB .phl { display: flex; gap: 4px; margin: 10px 0 } #phB .phl button { flex: 1 1 auto; min-width: 0; min-height: 34px; padding: 0 4px; white-space: nowrap; letter-spacing: -.02em; font-size: 11.5px }
+    #phB .phb { display: grid; grid-template-columns: 1fr 42px; gap: 6px } #phB .phgo { grid-area: 2 / 1 / 3 / 3 } #phB .phb .hsel { min-height: 42px; font-size: 11.5px; min-width: 0; padding: 0 24px 0 10px; background-position: right 5px center } #phB .phgo { background: var(--ac); color: var(--act); min-height: 42px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px } #phB .phgo:hover { filter: brightness(1.08); background: var(--ac) }
     #phB .phn { position: relative; margin-top: 10px; font-size: 11px; color: var(--t2); padding-top: 7px } #phB .phn i { position: absolute; left: 0; top: 0; height: 3px; background: var(--ac); border-radius: 2px; width: 0 }
     #blB { left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 8px 8px 16px; border-radius: 20px; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; max-width: calc(100% - 20px); width: max-content } body.blast #blB { display: flex } #blB b { font-weight: 800; font-size: 16px; line-height: 1; font-family: inherit; color: var(--ax, var(--ac)); white-space: nowrap } #blB #blR { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap } #blB #blR:not(:disabled) { background: var(--ac); color: var(--act) } #blB #blR:disabled { opacity: .4 } #blB .phx { min-width: 42px; min-height: 42px }
     #wkPad.lk { cursor: none } #wkX { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; background: linear-gradient(#fff, #fff) center/18px 2px no-repeat, linear-gradient(#fff, #fff) center/2px 18px no-repeat; mix-blend-mode: difference; pointer-events: none }
@@ -1483,6 +1483,21 @@
       #blB { flex-wrap: wrap; justify-content: center; width: calc(100% - 20px); padding: 10px } #blB .blh { width: 100%; text-align: center }
     }
     #abtM p { text-wrap: pretty } #abtM #abtDesc { text-wrap: balance } #abtM p a { color: var(--ax, var(--ac)); text-decoration: underline; text-underline-offset: 2px }
+    @container abar (max-width: 810px) { body.ui2 #abar .fb { font-size: 0; gap: 0; padding: 0 9px; flex: none } body.ui2 #abar .fb .ic { width: 18px; height: 18px } body.ui2 #abar #fsl { min-width: 40px; flex: 1 1 40px } }
+    @container abar (max-width: 940px) { html:is([lang^=es], [lang^=pt]) body.ui2 #abar .fb { font-size: 0; gap: 0; padding: 0 9px; flex: none } html:is([lang^=es], [lang^=pt]) body.ui2 #abar .fb .ic { width: 18px; height: 18px } html:is([lang^=es], [lang^=pt]) body.ui2 #abar #fsl { min-width: 40px; flex: 1 1 40px } }
+    /* .tl2: less than 560px for it, two rows · .tlw: next to the slice editor there is no room at all, so it goes below both (set in ui.js) */
+    body.ui2.tl.tl2 { --tlh: 94px } body.ui2.tl2 #abar { height: 88px; flex-wrap: wrap; align-content: space-evenly; justify-content: space-between; padding: 0 8px } body.ui2.tl2 #abar::before { content: ''; order: 1; flex: 0 0 100%; height: 0 } body.ui2.tl2 #abar :is(#bFAdd, #bFDup, #bFDel, #bFCpy, #bFPst, #bFWork, .hs) { order: 2 } body.ui2.tl2 #abar :is(#bFAdd, #bFDup, #bFDel, #bFCpy, #bFPst, #bFWork) { flex: 1 1 0; justify-content: center }
+    @media (min-width: 901px) { body.ui2.tl.tlw #abar { left: calc(var(--gap) + 160px) } body.ui2.tl.tlw #e2 { bottom: calc(var(--gap) + 66px + var(--tlh)) } body.ui2.tlw #dock { left: calc(50% + (162px - var(--fr)) / 2) } }
+    /* fingers: 16px in what is typed into, or iOS zooms the page on focus; .st and dialogs keep clear of the notch */
+    @media (pointer: coarse) { body.ui2 :is(input[type=number], input[type=text], input[type=search], textarea, #cHx, .hsel, .cvp select) { font-size: 16px !important } }
+    #app { box-sizing: border-box } body.ui2 #v3, body.ui2 #e2 canvas { touch-action: none }
+    @media (max-width: 900px) { body.ui2 :is(#hd, #bnav, #abar, #lp, #rp) { margin-left: env(safe-area-inset-left, 0px); margin-right: env(safe-area-inset-right, 0px) } }
+    @media (max-width: 900px) and (max-height: 500px) { body.ui2:has(#rp.on, #lp.on) #v3top { visibility: hidden } } @media (max-width: 420px) { html:is([lang^=es], [lang^=pt]) #bnav button { letter-spacing: -.04em } }
+    /* dialogs */
+    .mod:focus { outline: none } #abtDesc { word-break: auto-phrase; text-wrap: balance }
+    button.eo { width: 100%; font-family: inherit; text-align: left; cursor: pointer } .abs { background: var(--fill); border-radius: 14px; padding: 12px 14px; margin-top: 10px } .abs h3 { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--tx); background: none; letter-spacing: 0 } .abs p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.6; color: var(--t2) } .abs p:last-child { margin: 0 } .abs p:empty { display: none } .abs a { word-break: keep-all; overflow-wrap: anywhere }
+    /* browsers without color-mix() (Safari before 16.2): plain cards instead of glass */
+    @supports not (color: color-mix(in srgb, #000 50%, transparent)) { body.ui2 { --glass: var(--b1); --solid: var(--b1); --line: var(--bd); --fill: rgba(128, 128, 128, .16); --fill2: rgba(128, 128, 128, .3) } body.ui2 #cw { background: var(--b0) } .mo9 i { background: var(--tx) } }
     @media (max-width: 385px) { body.ui2 #hd { gap: 4px } body.ui2 #hd .hb { min-width: 34px; padding: 0 5px } body.ui2 #hd .grp { padding: 3px } body.ui2 #hd .grp:has(> h1) { display: none } #dock button { width: 58px; font-size: 10.5px; letter-spacing: -.02em } body.ui2 #tL { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
     @media (prefers-reduced-motion: reduce) { body.ui2 *, body.ui2 *::after { transition-duration: .01s !important } .mo9 i, .mo9 { animation: none !important } }
 /*</site:ui.css>*/
@@ -1518,6 +1533,7 @@
       body #v3 #crd { left: 12px; bottom: auto; top: 108px; max-width: 64vw }
     }
     @media (prefers-reduced-motion: reduce) { #atM.on, .atp.busy .gi { animation: none } }
+    @supports not (color: color-mix(in srgb, #000 50%, transparent)) { #atM .atbl.yes { background: rgba(255, 210, 63, .22) } #atM .atgo.busy { background: var(--ac) } }
 /*</site:atlas.css>*/
 /*<site:convert.css>*/
     /* ===== VoxoB Convert panel ===== */
@@ -1647,7 +1663,7 @@
             <input type="number" id="scZz" value="8" min="0" max="64" step="0.5"
               style="width:40px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:9px;text-align:center"
               onchange="d2D();rebGrid()"></label>
-          <label class="ck"><input type="checkbox" id="mirP" onchange="d2D();rebGrid()"><span>Point</span>
+          <label class="ck"><input type="checkbox" id="mirP" onchange="d2D();rebGrid()"><span id="lbPt">Point</span>
             <input type="number" id="scPx" value="8" step="0.5"
               style="width:30px;background:var(--b3);border:1px solid var(--bd);border-radius:2px;color: var(--ax, var(--ac));font-size:8px;text-align:center"
               onchange="d2D();rebGrid()">
@@ -1687,7 +1703,7 @@
           <button class="wb" id="bCamSv" data-tip="Save camera angle\nfor this frame" onclick="saveCam()">📷</button>
           <button class="wb" id="bCamTog" onclick="document.body.classList.toggle('camOpen')">🎥</button>
         </div>
-        <div id="v3hint">Drag:orbit | Shift:pan | Scroll:zoom</div>
+        <div id="v3hint">Drag: orbit | Shift: pan | Scroll: zoom</div>
 
         <div id="v3Cam">
           <div class="sr"><label>X</label><input type="number" id="camX" step="1"
@@ -1847,14 +1863,14 @@
           value="voxelart"
           style="flex:1;background:var(--b3);border:1px solid var(--bd);border-radius:3px;padding:3px 6px;color:var(--tx);font-size:11px">
       </div>
-      <div class="eo" onclick="xOBJ()"><span class="ei">📦</span><span id="exObj">OBJ + MTL</span></div>
-      <div class="eo" onclick="xSTL()"><span class="ei">🖨</span><span id="exStl">STL</span></div>
-      <div class="eo" onclick="xGLB()"><span class="ei">🎮</span><span id="exGlb">GLB</span></div>
-      <div class="eo" onclick="xJSON()"><span class="ei">💾</span><span id="exSv">JSON Save</span></div>
-      <div class="eo" onclick="xPNG()"><span class="ei">🖼</span><span id="exPng">PNG Screenshot</span></div>
-      <div class="eo" onclick="xVid('webm')"><span class="ei">🎞</span><span id="exGF">WebM Video</span></div>
-      <div class="eo" onclick="xVid('mp4')"><span class="ei">🎬</span><span id="exMP">MP4 Video</span></div>
-      <div class="eo" onclick="$('imF').click()"><span class="ei">📂</span><span id="exLd">JSON Load</span></div>
+      <button type="button" class="eo" onclick="xOBJ()"><span class="ei">📦</span><span id="exObj">OBJ + MTL</span></button>
+      <button type="button" class="eo" onclick="xSTL()"><span class="ei">🖨</span><span id="exStl">STL</span></button>
+      <button type="button" class="eo" onclick="xGLB()"><span class="ei">🎮</span><span id="exGlb">GLB</span></button>
+      <button type="button" class="eo" onclick="xJSON()"><span class="ei">💾</span><span id="exSv">JSON Save</span></button>
+      <button type="button" class="eo" onclick="xPNG()"><span class="ei">🖼</span><span id="exPng">PNG Screenshot</span></button>
+      <button type="button" class="eo" onclick="xVid('webm')"><span class="ei">🎞</span><span id="exGF">WebM Video</span></button>
+      <button type="button" class="eo" onclick="xVid('mp4')"><span class="ei">🎬</span><span id="exMP">MP4 Video</span></button>
+      <button type="button" class="eo" onclick="$('imF').click()"><span class="ei">📂</span><span id="exLd">JSON Load</span></button>
       <input type="file" id="imF" accept=".json" style="display:none" onchange="mJSON(event)">
     </div>
   </div>
@@ -1885,13 +1901,15 @@
   const LANG_NAMES = { en: 'English', ja: '日本語', es: 'Español', pt: 'Português', zh: '中文' };
   const I18N = {
     es: {
+      AB: { doc: 'VoxoB — Editor de vóxeles gratis en el navegador', pvT: 'Privacidad', maps: 'Mapas', bld: 'Edificios de Japón', src: 'modelos 3D de ciudades del Project PLATEAU (Ministerio MLIT, Japón), convertidos en vóxeles. ', lic: 'Licencias completas',
+        pv: ['Tus obras se guardan solo en tu navegador (localStorage e IndexedDB). Tus modelos, imágenes y vídeos nunca se envían.', 'Las visitas se cuentan con Vercel Web Analytics, sin cookies: página vista, enlace de origen, país y tipo de dispositivo. El modelo que va dentro de un enlace para compartir se quita antes de contar.', 'Con el mapa abierto, o al crear un lugar real, los datos del mapa se cargan de AWS y PLATEAU, que reciben tu dirección IP.'] },
         AT: { cat: '🗺 Lugares reales', open: 'Abrir el mapa', openS: 'Cualquier punto de la Tierra, y edificios reales en 446 municipios de Japón', title: 'Elige un lugar', find: 'País, ciudad, montaña…', none: 'Sin resultados', make: 'Hacerlo en vóxeles', stop: 'Parar', st: { nat: 'Natural', night: 'Noche', band: 'Alturas', white: 'Maqueta' }, size: 'Bloques', shape: 'Forma', ex: 'Altura', cut: 'Recortar la silueta de {0}', more: 'Tamaño y altura', km: '{0} × {1}', cell: '1 bloque = {0}', bld: 'Edificios: {0}', zoom: 'Acercar hasta ver los edificios', load: 'Cargando {0}%', net: 'No se pudieron cargar los datos del mapa. Revisa la conexión e inténtalo de nuevo.', priv: 'El mapa se carga de AWS y PLATEAU mientras esta ventana está abierta. Tus modelos nunca se envían.', made: '{0}: listo', in: 'Acercar', out: 'Alejar', close: 'Cerrar', here: 'Este lugar', map: 'Mapa. Arrastra para mover, rueda o pellizco para acercar; también flechas y + −.', kind: { c: 'País', s: 'Región', p: 'Ciudad', b: 'Edificios' } },
       WD: { cat: '🌍 Mundos', hint: 'Una escena entera de un toque, distinta cada vez. Ctrl+Z recupera tu modelo.', n: { shrine: 'Isla del santuario', keep: 'Castillo en la colina', neon: 'Ciudad de neón', volcano: 'Volcán', cabin: 'Cabaña nevada', skyisle: 'Isla flotante' } },
       PH: { on: 'Foto', tip: 'Modo foto (P): luz real a través del modelo.\nArrastra para mirar, toca algo para enfocarlo.', time: 'Hora', exp: 'Exposición', dof: 'Desenfoque', floor: 'Reflejo del suelo', gloss: 'Brillo', lamp: 'Lámparas', save: 'Guardar foto', size: 'Tamaño', s0: 'Como en pantalla', busy: (p) => `Revelando… ${p}%`, stop: 'Parar', close: 'Cerrar modo foto', no: 'Este navegador no puede usar el modo foto (necesita WebGL 2).', focus: 'Toca el modelo para enfocar', done: 'Foto guardada', rays: (n) => `${n} rayos por píxel`, look: 'Estilo', looks: ['Natural', 'Película', 'Maqueta', 'Mono', 'Sueño'] },
       BL: { hint: 'Toca para volarlo · mantén para una explosión mayor · arrastra para mirar', back: 'Rebobinar', close: 'Salir del modo explosión', broke: 'Rotos', no: 'Nada que rebobinar' },
       WK: { close: 'Salir', keys: 'WASD moverse · ratón mirar · Espacio saltar · Shift correr · clic izq. romper · clic der. colocar · B bomba · F volar · L linterna · P foto · Esc salir', touch: 'Pulgar izquierdo camina, derecho mira · toca para romper o colocar', click: 'Haz clic para mirar', jump: 'Saltar', dig: 'Romper', put: 'Colocar', bomb: 'Bomba', fly: 'Volar', torch: 'Linterna', photo: 'Foto desde aquí' },
       DK: { light: 'Luz', photo: 'Foto', walk: 'Entrar', blast: 'Explotar', full: 'Solo ver', exit: 'Volver a editar', lt: 'LUZ', morning: 'Mañana', noon: 'Mediodía', evening: 'Tarde', night: 'Noche', studio: 'Estudio', flow: 'Que pase el tiempo', gl: 'Hacer brillar este color', gl0: 'Brillan:', more: 'Más', gk: 'Brillo', q: 'Calidad', qs: ['Auto', 'Alta', 'Ligera', 'Plana'], tip: { light: 'Sol, noche y colores que brillan (T)', photo: 'Luz real a través del modelo (P)', walk: 'Entra y pasea por dentro (W)', blast: 'Hazlo volar; siempre puedes rebobinar (X)', full: 'Ocultar los paneles (V)' } },
-      VX: { ex: 'VOX (MagicaVoxel)', bad: 'No es un archivo de MagicaVoxel o está vacío.', done: (n, f) => `${n.toLocaleString()} vóxeles${f > 1 ? `, ${f} fotogramas` : ''}`, cut: 'Medía más de 256 por lado, así que se recortó el resto.', imp: 'Archivo .vox abierto' },
+      VX: { ex: 'Exportar VOX (MagicaVoxel)', bad: 'No es un archivo de MagicaVoxel o está vacío.', done: (n, f) => `${n.toLocaleString()} vóxeles${f > 1 ? `, ${f} fotogramas` : ''}`, cut: 'Medía más de 256 por lado, así que se recortó el resto.', imp: 'Archivo .vox abierto' },
       SM: ['Vista suave: muestra el modelo como una superficie suave (las exportaciones también)', 'Tocadiscos: gira la vista despacio'],
       CV: {
         title: 'CONVERTIR', image: '🖼 Imagen', video: '🎞 Vídeo', text: '🔤 Texto', model: '🧊 Modelo 3D', modelTip: 'OBJ (con su MTL y texturas), STL o glTF / GLB. Se rellena cada triángulo y también el interior; los colores salen de las texturas, los colores de vértice o los materiales. Elige el modelo junto con sus archivos MTL y de textura.', textPh: 'Escribe una palabra o un nombre…', go: '✨ Convertir', again: '↻ Convertir de nuevo',
@@ -1910,7 +1928,7 @@
         depth: 'Profundidad', impSize: 'Tamaño', depthFromColor: 'Profundidad 3D según el color', overlay: 'Mostrar superposición', startF: 'Inicio', frameLen: 'Long.',
         pen: 'Lápiz', line: 'Línea', rect: 'Rect.', frect: 'Rect. lleno', circle: 'Círculo', fcircle: 'Círc. lleno', ellipse: 'Elipse', fellipse: 'Elip. llena',
         fill: 'Rellenar', fillSl: 'Rell. corte', eyedrop: 'Cuentagotas', spray: 'Spray', scatter: 'Dispersar', noisePen: 'Ruido',
-        snapCell: 'Centro de celda', snapEdge: 'Borde',
+        snapCell: 'Centro de celda', symPt: 'Punto', snapEdge: 'Borde',
         prev: '◀ Ant.', play: '▶ Reproducir', stop: '⏸ Parar', next: 'Sig. ▶▶', add: '＋Añadir', dup: '📋Duplicar', del: '🗑Borrar', fcopy: '📑Copiar F', fpaste: '📌Pegar F', work: '🔧Trabajo',
         v3hint: 'Arrastrar: girar | Shift: mover | Rueda: zoom', v3confirm: 'Izq.: confirmar | Der.: cancelar',
         v3hintT: 'Toca: colocar | 2 dedos: girar y pellizcar para zoom', v3confirmT: 'Toca: confirmar | ✕ Cancelar para parar', mExtra: 'VISTA Y MÁS',
@@ -1988,13 +2006,15 @@
       UI: { make: 'Crear', color: 'Color', anim: 'Movimiento', edit: 'Editar', file: 'Archivo', tools: 'Herramientas', menu: 'Ajustes', close: 'Cerrar', view: 'Vista' },
     },
     pt: {
+      AB: { doc: 'VoxoB — Editor de voxels grátis no navegador', pvT: 'Privacidade', maps: 'Mapas', bld: 'Prédios do Japão', src: 'modelos 3D de cidades do Project PLATEAU (Ministério MLIT, Japão), convertidos em voxels. ', lic: 'Licenças completas',
+        pv: ['Seus trabalhos ficam salvos só no seu navegador (localStorage e IndexedDB). Seus modelos, imagens e vídeos nunca são enviados.', 'As visitas são contadas com o Vercel Web Analytics, sem cookies: página vista, link de origem, país e tipo de aparelho. O modelo que vai dentro de um link de compartilhamento é retirado antes da contagem.', 'Com o mapa aberto, ou ao criar um lugar real, os dados do mapa são carregados da AWS e do PLATEAU, que recebem o seu endereço IP.'] },
         AT: { cat: '🗺 Lugares reais', open: 'Abrir o mapa', openS: 'Qualquer ponto da Terra, e prédios reais em 446 municípios do Japão', title: 'Escolha um lugar', find: 'País, cidade, montanha…', none: 'Nada encontrado', make: 'Fazer em voxels', stop: 'Parar', st: { nat: 'Natural', night: 'Noite', band: 'Alturas', white: 'Maquete' }, size: 'Blocos', shape: 'Forma', ex: 'Altura', cut: 'Recortar a silhueta de {0}', more: 'Tamanho e altura', km: '{0} × {1}', cell: '1 bloco = {0}', bld: 'Prédios: {0}', zoom: 'Aproximar até ver os prédios', load: 'Carregando {0}%', net: 'Não foi possível carregar os dados do mapa. Verifique a conexão e tente de novo.', priv: 'O mapa vem da AWS e do PLATEAU enquanto esta janela está aberta. Seus modelos nunca são enviados.', made: '{0}: pronto', in: 'Aproximar', out: 'Afastar', close: 'Fechar', here: 'Este lugar', map: 'Mapa. Arraste para mover, role ou use a pinça para aproximar; setas e + − também funcionam.', kind: { c: 'País', s: 'Região', p: 'Cidade', b: 'Prédios' } },
       WD: { cat: '🌍 Mundos', hint: 'Uma cena inteira com um toque, diferente a cada vez. Ctrl+Z traz seu modelo de volta.', n: { shrine: 'Ilha do santuário', keep: 'Castelo na colina', neon: 'Cidade neon', volcano: 'Vulcão', cabin: 'Cabana na neve', skyisle: 'Ilha flutuante' } },
       PH: { on: 'Foto', tip: 'Modo foto (P): luz real pelo modelo.\nArraste para olhar, toque em algo para focar.', time: 'Hora', exp: 'Exposição', dof: 'Desfoque', floor: 'Reflexo do chão', gloss: 'Brilho', lamp: 'Luzes', save: 'Salvar foto', size: 'Tamanho', s0: 'Como na tela', busy: (p) => `Revelando… ${p}%`, stop: 'Parar', close: 'Fechar o modo foto', no: 'Este navegador não roda o modo foto (precisa de WebGL 2).', focus: 'Toque no modelo para focar', done: 'Foto salva', rays: (n) => `${n} raios por pixel`, look: 'Estilo', looks: ['Natural', 'Filme', 'Maquete', 'Mono', 'Sonho'] },
       BL: { hint: 'Toque para explodir · segure para uma explosão maior · arraste para olhar', back: 'Rebobinar', close: 'Sair do modo explosão', broke: 'Quebrados', no: 'Nada para rebobinar' },
       WK: { close: 'Sair', keys: 'WASD mover · mouse olhar · Espaço pular · Shift correr · clique esq. quebrar · clique dir. colocar · B bomba · F voar · L lanterna · P foto · Esc sair', touch: 'Polegar esquerdo anda, direito olha · toque para quebrar ou colocar', click: 'Clique para olhar em volta', jump: 'Pular', dig: 'Quebrar', put: 'Colocar', bomb: 'Bomba', fly: 'Voar', torch: 'Lanterna', photo: 'Foto daqui' },
       DK: { light: 'Luz', photo: 'Foto', walk: 'Entrar', blast: 'Explodir', full: 'Só ver', exit: 'Voltar a editar', lt: 'LUZ', morning: 'Manhã', noon: 'Meio-dia', evening: 'Tarde', night: 'Noite', studio: 'Estúdio', flow: 'Deixar o tempo passar', gl: 'Fazer esta cor brilhar', gl0: 'Brilham:', more: 'Mais', gk: 'Brilho', q: 'Qualidade', qs: ['Auto', 'Alta', 'Leve', 'Plana'], tip: { light: 'Sol, noite e cores que brilham (T)', photo: 'Luz real pelo modelo (P)', walk: 'Entre e passeie por dentro (W)', blast: 'Exploda; sempre dá para rebobinar (X)', full: 'Esconder os painéis (V)' } },
-      VX: { ex: 'VOX (MagicaVoxel)', bad: 'Não é um arquivo do MagicaVoxel ou está vazio.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} quadros` : ''}`, cut: 'Tinha mais de 256 de lado, então o resto foi cortado.', imp: 'Arquivo .vox aberto' },
+      VX: { ex: 'Exportar VOX (MagicaVoxel)', bad: 'Não é um arquivo do MagicaVoxel ou está vazio.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} quadros` : ''}`, cut: 'Tinha mais de 256 de lado, então o resto foi cortado.', imp: 'Arquivo .vox aberto' },
       SM: ['Visual suave: mostra o modelo como uma superfície suave (as exportações também)', 'Toca-discos: gira a vista devagar'],
       CV: {
         title: 'CONVERTER', image: '🖼 Imagem', video: '🎞 Vídeo', text: '🔤 Texto', model: '🧊 Modelo 3D', modelTip: 'OBJ (com MTL e texturas), STL ou glTF / GLB. Cada triângulo é preenchido, o interior também, e as cores vêm das texturas, das cores de vértice ou dos materiais. Escolha o modelo junto com os arquivos MTL e de textura.', textPh: 'Digite uma palavra ou um nome…', go: '✨ Converter', again: '↻ Converter de novo',
@@ -2013,7 +2033,7 @@
         depth: 'Profundidade', impSize: 'Tamanho', depthFromColor: 'Profundidade 3D pela cor', overlay: 'Mostrar sobreposição', startF: 'Início', frameLen: 'Duração',
         pen: 'Lápis', line: 'Linha', rect: 'Retângulo', frect: 'Ret. cheio', circle: 'Círculo', fcircle: 'Círc. cheio', ellipse: 'Elipse', fellipse: 'Elip. cheia',
         fill: 'Preencher', fillSl: 'Pint. corte', eyedrop: 'Conta-gotas', spray: 'Spray', scatter: 'Espalhar', noisePen: 'Ruído',
-        snapCell: 'Centro da célula', snapEdge: 'Borda',
+        snapCell: 'Centro da célula', symPt: 'Ponto', snapEdge: 'Borda',
         prev: '◀ Ant.', play: '▶ Reproduzir', stop: '⏸ Parar', next: 'Próx. ▶▶', add: '＋Adicionar', dup: '📋Duplicar', del: '🗑Apagar', fcopy: '📑Copiar Q', fpaste: '📌Colar Q', work: '🔧Trabalho',
         v3hint: 'Arrastar: girar | Shift: mover | Roda: zoom', v3confirm: 'Esq.: confirmar | Dir.: cancelar',
         v3hintT: 'Toque: colocar | 2 dedos: girar e pinçar para zoom', v3confirmT: 'Toque: confirmar | ✕ Cancelar para parar', mExtra: 'VISUALIZAÇÃO E MAIS',
@@ -2091,13 +2111,15 @@
       UI: { make: 'Criar', color: 'Cor', anim: 'Movimento', edit: 'Editar', file: 'Arquivo', tools: 'Ferramentas', menu: 'Ajustes', close: 'Fechar', view: 'Visualizar' },
     },
     zh: {
+      AB: { doc: 'VoxoB — 在浏览器中运行的免费体素编辑器', pvT: '隐私', maps: '地图', bld: '日本的建筑', src: '日本国土交通省 Project PLATEAU 的 3D 城市模型，已转换为体素。', lic: '完整许可证',
+        pv: ['作品只保存在你的浏览器中（localStorage 和 IndexedDB），模型、图片和视频都不会被上传。', '访问量用 Vercel Web Analytics 统计，不使用 Cookie：浏览的页面、来源链接、国家/地区和设备类型。分享链接里包含的作品数据会在统计前去掉。', '打开地图或生成真实地点时，会从 AWS 和 PLATEAU 加载地图数据，对方会收到你的 IP 地址。'] },
         AT: { cat: '🗺 真实地图', open: '打开地图', openS: '地球上任何地方，日本446个市区带真实建筑', title: '选择地点', find: '搜索国家、城市、区', none: '没有找到', make: '变成体素', stop: '停止', st: { nat: '自然', night: '夜景', band: '分层', white: '白模' }, size: '精细度', shape: '形状', ex: '高度', cut: '按{0}的轮廓裁切', more: '精细度、形状、高度', km: '{0} × {1}', cell: '1块 = {0}', bld: '有建筑：{0}', zoom: '放大到能看见建筑', load: '加载中 {0}%', net: '无法加载地图数据，请检查网络后重试。', priv: '只有打开此窗口时才会从 AWS 和 PLATEAU 加载地图。您的作品不会被发送。', made: '{0}完成了', in: '放大', out: '缩小', close: '关闭', here: '这个地方', map: '地图。拖动移动，滚轮或双指缩放，也可用方向键和 + −。', kind: { c: '国家', s: '地区', p: '城市', b: '有建筑' } },
       WD: { cat: '🌍 场景', hint: '一键生成完整场景，每次都不同。按 Ctrl+Z 可恢复原来的作品。', n: { shrine: '神社之岛', keep: '山丘城堡', neon: '霓虹城市', volcano: '火山岛', cabin: '雪山小屋', skyisle: '天空之岛' } },
       PH: { on: '照片', tip: '照片模式（P）：真实光线穿过你的作品。\n拖动环视，点按对焦。', time: '时间', exp: '亮度', dof: '虚化', floor: '地面倒影', gloss: '光泽', lamp: '灯光', save: '保存照片', size: '尺寸', s0: '与画面相同', busy: (p) => `显影中… ${p}%`, stop: '停止', close: '关闭照片模式', no: '此浏览器无法使用照片模式（需要 WebGL 2）。', focus: '点按作品对焦', done: '照片已保存', rays: (n) => `每像素 ${n} 条光线`, look: '风格', looks: ['自然', '胶片', '微缩', '黑白', '梦幻'] },
       BL: { hint: '点按爆破 · 长按大爆炸 · 拖动环视', back: '倒带', close: '关闭爆破模式', broke: '已破坏', no: '没有可倒带的内容' },
       WK: { close: '离开', keys: 'WASD 移动 · 鼠标环视 · 空格跳跃 · Shift 奔跑 · 左键破坏 · 右键放置 · B 炸弹 · F 飞行 · L 手电 · P 拍照 · Esc 离开', touch: '左拇指行走，右拇指环视 · 点按破坏或放置', click: '点击后环视', jump: '跳跃', dig: '破坏', put: '放置', bomb: '炸弹', fly: '飞行', torch: '手电', photo: '从这里拍照' },
       DK: { light: '光线', photo: '照片', walk: '走进去', blast: '爆破', full: '欣赏', exit: '返回编辑', lt: '光线', morning: '早晨', noon: '中午', evening: '傍晚', night: '夜晚', studio: '影棚', flow: '让时间流动', gl: '让这个颜色发光', gl0: '发光的颜色：', more: '更多', gk: '发光强度', q: '画质', qs: ['自动', '精细', '轻量', '无阴影'], tip: { light: '太阳、夜晚与发光颜色（T）', photo: '用真实光线拍摄（P）', walk: '走进作品（W）', blast: '炸开它，随时可以倒带（X）', full: '隐藏面板欣赏（V）' } },
-      VX: { ex: 'VOX（MagicaVoxel）', bad: '不是 MagicaVoxel 文件，或内容为空。', done: (n, f) => `${n.toLocaleString()} 个体素${f > 1 ? `，${f} 帧` : ''}`, cut: '边长超过 256 的部分已被裁掉。', imp: '已打开 .vox 文件' },
+      VX: { ex: '导出 VOX（MagicaVoxel）', bad: '不是 MagicaVoxel 文件，或内容为空。', done: (n, f) => `${n.toLocaleString()} 个体素${f > 1 ? `，${f} 帧` : ''}`, cut: '边长超过 256 的部分已被裁掉。', imp: '已打开 .vox 文件' },
       SM: ['平滑显示：把体素显示为平滑曲面（导出也会变平滑）', '转台：让视图慢慢旋转'],
       CV: {
         title: '转换', image: '🖼 图片', video: '🎞 视频', text: '🔤 文字', model: '🧊 3D 模型', modelTip: '支持 OBJ（可带 MTL 和贴图）、STL、glTF / GLB。会把每个三角面填满，内部也会填实，颜色取自贴图、顶点色或材质。请把 MTL 和贴图文件一起选上。', textPh: '输入一个词或名字…', go: '✨ 转换', again: '↻ 再次转换',
@@ -2116,7 +2138,7 @@
         depth: '深度', impSize: '大小', depthFromColor: '根据颜色生成 3D 深度', overlay: '显示叠加', startF: '起始帧', frameLen: '长度',
         pen: '画笔', line: '直线', rect: '矩形', frect: '实心矩形', circle: '圆', fcircle: '实心圆', ellipse: '椭圆', fellipse: '实心椭圆',
         fill: '填充', fillSl: '截面填充', eyedrop: '吸管', spray: '喷枪', scatter: '散布', noisePen: '噪点',
-        snapCell: '格子中心', snapEdge: '边',
+        snapCell: '格子中心', symPt: '点', snapEdge: '边',
         prev: '◀ 上一帧', play: '▶ 播放', stop: '⏸ 停止', next: '下一帧 ▶▶', add: '＋添加', dup: '📋复制', del: '🗑删除', fcopy: '📑复制帧', fpaste: '📌粘贴帧', work: '🔧工作帧',
         v3hint: '拖动:旋转 | Shift:平移 | 滚轮:缩放', v3confirm: '左键:确定 | 右键:取消',
         v3hintT: '点按:放置 | 双指:旋转、捏合缩放', v3confirmT: '点按:确定 | ✕ 取消可中止', mExtra: '显示与更多',
@@ -2258,21 +2280,21 @@
       en: {
         tog2D: '◧ 2D Panel', drawMode: '🧱 Draw', delMode: '🔨 Del', recolorMode: '🎨 Color', tools: 'TOOLS', brush: 'BRUSH', snap: 'SNAP', symmetry: 'SYMMETRY',
         size: 'Size', alpha: 'Alpha', project: 'PROJECT', canvasSize: 'CANVAS SIZE', color: 'COLOR', copyPaste: 'VOXEL COPY / PASTE',
-        camera: 'CAMERA', media: 'MEDIA IMPORT\n- IMAGE\n(png/jpg/bmp/gif)\n- VIDEO\n(mp4/webm/mov)\n- 3D MODEL\n(obj+mtl/stl)', generate: 'GENERATE', animGen: 'ANIM GENERATE', actions: 'ACTIONS',
+        camera: 'CAMERA', media: 'MEDIA IMPORT\n- IMAGE\n(png/jpg/bmp/gif)\n- VIDEO\n(mp4/webm/mov)\n- 3D MODEL\n(obj+mtl/stl)', generate: 'GENERATE', animGen: 'MAKE IT MOVE', actions: 'ACTIONS',
         apply: 'Apply', save: '💾 Save', load: '📂 Load', import_: '📁 Import', select: '⬚ Select Range', copyRange: '📋 Range', copyCluster: '🔗 Cluster', paste: '📌 Paste',
         undo: '↩ Undo', redo: '↪ Redo', wireframe: '◫ Wire', share: '🔗 Share', background: '🎨 BG', export_: '⬇ Export',
         depth: 'Depth', impSize: 'Size', depthFromColor: '3D depth from color', overlay: 'Show overlay', startF: 'Start', frameLen: 'Len',
         pen: 'Pen', line: 'Line', rect: 'Rect', frect: 'Fill Rect', circle: 'Circle', fcircle: 'Fill Circle', ellipse: 'Ellipse', fellipse: 'Fill Ellipse',
         fill: 'Fill', fillSl: 'Fill Slice', eyedrop: 'Eyedropper', spray: 'Spray', scatter: 'Scatter', noisePen: 'Noise',
-        snapCell: 'Cell center', snapEdge: 'Edge',
-        prev: '◀ Prev', play: '▶ Play', stop: '⏸ Stop', next: 'Next ▶▶', add: '＋Add', dup: '📋Dup', del: '🗑Del', fcopy: '📑FCopy', fpaste: '📌FPaste', work: '🔧Work',
-        v3hint: 'Drag:orbit | Shift:pan | Scroll:zoom', v3confirm: 'Left:confirm | Right:cancel',
+        snapCell: 'Cell center', snapEdge: 'Edge', symPt: 'Point',
+        prev: '◀ Prev', play: '▶ Play', stop: '⏸ Stop', next: 'Next ▶▶', add: '＋Add', dup: '📋Dup', del: '🗑Del', fcopy: '📑Copy', fpaste: '📌Paste', work: '🔧Work',
+        v3hint: 'Drag: orbit | Shift: pan | Scroll: zoom', v3confirm: 'Left: confirm | Right: cancel',
         v3hintT: 'Tap: place | 2 fingers: turn & pinch to zoom', v3confirmT: 'Tap: confirm | ✕ Cancel to stop', mExtra: 'VIEW & MORE',
         welcT: 'Welcome to VoxoB', welcWalkT: '🚶 Step inside', welcWalkS: 'Walk through this scene', welcP: 'Build with cubes, light them, walk in, blow them up. All in your browser: nothing is uploaded.',
         welcGenT: '🌍 Another world', welcGenS: 'Castle, neon city, volcano…', welcDrawT: '✏️ Start from an empty canvas', welcDrawS: 'Place voxels with the pen and shapes',
         welcImgT: '🖼 Make it from a picture', welcImgS: 'Turn an image, video or 3D model into voxels', welcX: 'Start editing this scene',
         bgTitle: '🎨 Background', exTitle: '⬇ Export', exSave: 'JSON Save', exGIF: 'WebM Video', exMP4: 'MP4 Video', exLoad: 'JSON Load',
-        thDark: '🌑 Dark', thLight: '☀ Light', thGrey: '⬜ Grey', thWarm: '🔥 Warm', thSepia: '📜 Sepia', thForest: '🌿 Forest', thOcean: '🌊 Ocean',
+        thDark: '🌑 Dark', thLight: '☀ Light', thGrey: '⬜ Gray', thWarm: '🔥 Warm', thSepia: '📜 Sepia', thForest: '🌿 Forest', thOcean: '🌊 Ocean',
         mTools: '🛠 Tools', mSet: '⚙ Settings', mView3D: '🧊 3D', mView2D: '🖼 2D', cancelBtn: '✕ Cancel', resetCam: '🔄 Reset',
         tipUndo: 'Ctrl+Z: Undo', tipRedo: 'Ctrl+Y: Redo', tipWire: 'Toggle wireframe view', tipShare: 'Share via compressed URL', tipBg: 'Set background', tipExp: 'Export model',
         tipSavePj: 'Save to browser', tipSelR: 'Select range', tipCR: 'Copy range', tipCC: 'Copy connected cluster', tipPst: 'Paste voxels', tipImp: 'Import media/models',
@@ -2301,7 +2323,7 @@
         depth: '深さ', impSize: 'サイズ', depthFromColor: '色から3D深さ生成', overlay: 'オーバーレイ表示', startF: '開始F', frameLen: '長さ',
         pen: 'ペン', line: '直線', rect: '矩形', frect: '塗り矩形', circle: '円', fcircle: '塗り円', ellipse: '楕円', fellipse: '塗り楕円',
         fill: '塗りつぶし', fillSl: '断面塗り', eyedrop: 'スポイト', spray: 'スプレー', scatter: '散布', noisePen: 'ノイズ',
-        snapCell: 'ピクセル中心', snapEdge: '辺',
+        snapCell: 'ピクセル中心', snapEdge: '辺', symPt: '点',
         prev: '◀ 前', play: '▶ 再生', stop: '⏸ 停止', next: '次 ▶▶', add: '＋追加', dup: '📋複製', del: '🗑削除', fcopy: '📑Fコピー', fpaste: '📌Fペースト', work: '🔧作業用',
         v3hint: 'ドラッグ:回転 | Shift:パン | スクロール:ズーム', v3confirm: '左:確定 | 右:キャンセル',
         v3hintT: 'タップ:置く | 2本指:回転・ピンチでズーム', v3confirmT: 'タップ:確定 | ✕キャンセルで中止', mExtra: '表示・その他',
@@ -2333,14 +2355,14 @@
 
     Object.keys(I18N).forEach(l => TX[l] = I18N[l].TX);
 
-    const TOUCH = matchMedia('(pointer: coarse)').matches;
-    function T(k) { if (TOUCH && (k === 'v3hint' || k === 'v3confirm')) k += 'T'; return TX[lang]?.[k] || TX.en[k] || k; }
+    // fingers, or a window as narrow as a phone
+    const TOUCH = matchMedia('(pointer: coarse), (max-width: 600px)');
+    function T(k) { if (TOUCH.matches && (k === 'v3hint' || k === 'v3confirm')) k += 'T'; return TX[lang]?.[k] || TX.en[k] || k; }
     // alerts / prompts: Japanese and English are written at the call site, other languages come from I18N[lang].MSG[k]
     function M(k, ja, en, ...a) { if (lang === 'ja') return ja; const v = I18N[lang]?.MSG?.[k]; if (v == null) return en; return typeof v === 'function' ? v(...a) : v }
 
     function setLang(l) {
       lang = l; document.documentElement.lang = htmlLang(l);
-      document.querySelectorAll('#hU,#hR,#hClr,#hEx').forEach(b => delete b.dataset.full);
       if (document.getElementById('lnSel')) document.getElementById('lnSel').value = l;
       try { localStorage.setItem('vs_lang', l); } catch (e) { }
 
@@ -2357,7 +2379,7 @@
       const ids = {
         'hTog2D': 'tog2D', 'mDr': 'drawMode', 'mDl': 'delMode', 'mRc': 'recolorMode', 'ltT': 'tools', 'ltB': 'brush', 'ltSn': 'snap', 'ltSym': 'symmetry',
         'lbSz': 'size', 'lbA': 'alpha', 'lbDp': 'depth', 'lbIS': 'impSize', 'lbD3': 'depthFromColor', 'lbOv': 'overlay', 'lbSF': 'startF', 'lbFL': 'frameLen',
-        'snC': 'snapCell', 'snE': 'snapEdge', 'ptPj': 'project', 'ptSz': 'canvasSize', 'ptCl': 'color', 'ptCP': 'copyPaste', 'ptCam': 'camera', 'ptMd': 'media',
+        'lbPt': 'symPt', 'snC': 'snapCell', 'snE': 'snapEdge', 'ptPj': 'project', 'ptSz': 'canvasSize', 'ptCl': 'color', 'ptCP': 'copyPaste', 'ptCam': 'camera', 'ptMd': 'media',
         'ptGn': 'generate', 'ptAG': 'animGen', 'ptAc': 'actions', 'bAp': 'apply', 'bSv': 'save', 'bLd': 'load', 'bIm': 'import_', 'bSl': 'select', 'bCR': 'copyRange',
         'bCC': 'copyCluster', 'bPst': 'paste', 'hU': 'undo', 'hR': 'redo', 'hW': 'wireframe', 'hSh': 'share', 'hBG': 'background', 'hEx': 'export_',
         'ptMx': 'mExtra', 'bgT': 'bgTitle', 'exT': 'exTitle', 'exSv': 'exSave', 'exGF': 'exGIF', 'exMP': 'exMP4', 'exLd': 'exLoad', 'v3hint': 'v3hint',
@@ -2392,6 +2414,7 @@
       if (typeof buildGen === 'function') buildGen();
       if (typeof buildAnimGen === 'function') buildAnimGen();
       if (typeof buildAct === 'function') buildAct();
+      updPj();
     }
 
     // ===== CORE FUNCTIONS =====
@@ -3578,7 +3601,7 @@
     ];
 
     const GN = {
-      en: { sphere: 'Sphere', torus: 'Torus', cylinder: 'Cylinder', cone: 'Cone', pyramid: 'Pyramid', octahedron: 'Octa', diamond: 'Diamond', cross: 'Cross', star: 'Star', spiral: 'Spiral', helix: 'Helix', mobius: 'Mobius', knot: 'Knot', rings: 'Rings', ripple: 'Ripple', grid: 'Grid', checkerP: 'Checker', honeycomb: 'Hexagon', voronoi: 'Voronoi', fractal: 'Fractal', maze: 'Maze', steps: 'Steps', gears: 'Gears', dna: 'DNA', heart: 'Heart', random: 'Random', terrain: 'Terrain', mountain: 'Mountain', island: 'Island', cave: 'Cave', wave: 'Wave', crystal: 'Crystal', forest: 'Forest', mushroom: 'Mushroom', castle: 'Castle', city: 'City', temple: 'Temple', bridge: 'Bridge', galaxy: 'Galaxy' },
+      en: { sphere: 'Sphere', torus: 'Torus', cylinder: 'Cylinder', cone: 'Cone', pyramid: 'Pyramid', octahedron: 'Octahedron', diamond: 'Diamond', cross: 'Cross', star: 'Star', spiral: 'Spiral', helix: 'Helix', mobius: 'Möbius', knot: 'Knot', rings: 'Rings', ripple: 'Ripple', grid: 'Grid', checkerP: 'Checker', honeycomb: 'Hexagon', voronoi: 'Voronoi', fractal: 'Fractal', maze: 'Maze', steps: 'Steps', gears: 'Gears', dna: 'DNA', heart: 'Heart', random: 'Random', terrain: 'Terrain', mountain: 'Mountain', island: 'Island', cave: 'Cave', wave: 'Wave', crystal: 'Crystal', forest: 'Forest', mushroom: 'Mushroom', castle: 'Castle', city: 'City', temple: 'Temple', bridge: 'Bridge', galaxy: 'Galaxy' },
       ja: { sphere: '球体', torus: 'ﾄｰﾗｽ', cylinder: '円柱', cone: '円錐', pyramid: 'ﾋﾟﾗﾐｯﾄﾞ', octahedron: '正八面体', diamond: 'ﾀﾞｲﾔ', cross: '十字', star: '星', spiral: '螺旋', helix: '二重螺旋', mobius: 'ﾒﾋﾞｳｽ', knot: '結び目', rings: '双輪', ripple: '波紋', grid: 'ｸﾞﾘｯﾄﾞ', checkerP: '市松', honeycomb: '蜂の巣', voronoi: 'ﾎﾞﾛﾉｲ', fractal: 'ﾌﾗｸﾀﾙ', maze: '迷路', steps: '階段', gears: '歯車', dna: 'DNA', heart: 'ﾊｰﾄ', random: 'ﾗﾝﾀﾞﾑ', terrain: '地形', mountain: '山', island: '島', cave: '洞窟', wave: '波', crystal: '結晶', forest: '森', mushroom: 'ｷﾉｺ', castle: '城', city: '都市', temple: '神殿', bridge: '橋', galaxy: '銀河' }
     };
     Object.keys(I18N).forEach(l => GN[l] = { ...I18N[l].GN });
@@ -3635,23 +3658,23 @@
     // ===== ANIM GENERATORS=====
     const AGENS = [
       // Rotations & Transforms
-      { id: 'spinY', i: '↻', n: { en: 'SpinY', ja: 'Y回転' } }, 
-      { id: 'spinX', i: '🔃', n: { en: 'SpinX', ja: 'X回転' } },
-      { id: 'spinZ', i: '🔄', n: { en: 'SpinZ', ja: 'Z回転' } },
-      { id: 'twistY', i: '🌪', n: { en: 'TwistY', ja: 'Y捻り' } },
+      { id: 'spinY', i: '↻', n: { en: 'Spin Y', ja: 'Y回転' } }, 
+      { id: 'spinX', i: '🔃', n: { en: 'Spin X', ja: 'X回転' } },
+      { id: 'spinZ', i: '🔄', n: { en: 'Spin Z', ja: 'Z回転' } },
+      { id: 'twistY', i: '🌪', n: { en: 'Twist Y', ja: 'Y捻り' } },
       { id: 'swing', i: '🕰', n: { en: 'Swing', ja: '揺れる' } }, 
       { id: 'orbit', i: '🪐', n: { en: 'Orbit', ja: '軌道' } },
       // Movements
       { id: 'bounce', i: '🏀', n: { en: 'Bounce', ja: 'ﾊﾞｳﾝﾄﾞ' } }, 
       { id: 'shake', i: '📳', n: { en: 'Shake', ja: '振動' } },
-      { id: 'slideX', i: '↔', n: { en: 'SlideX', ja: 'Xｽﾗｲﾄﾞ' } }, 
-      { id: 'slideY', i: '↕', n: { en: 'SlideY', ja: 'Yｽﾗｲﾄﾞ' } }, 
-      { id: 'slideZ', i: '⤡', n: { en: 'SlideZ', ja: 'Zｽﾗｲﾄﾞ' } }, 
+      { id: 'slideX', i: '↔', n: { en: 'Slide X', ja: 'Xｽﾗｲﾄﾞ' } }, 
+      { id: 'slideY', i: '↕', n: { en: 'Slide Y', ja: 'Yｽﾗｲﾄﾞ' } }, 
+      { id: 'slideZ', i: '⤡', n: { en: 'Slide Z', ja: 'Zｽﾗｲﾄﾞ' } }, 
       // Scaling & Shapes
       { id: 'grow', i: '🌱', n: { en: 'Grow', ja: '成長' } }, 
       { id: 'breathe', i: '😮', n: { en: 'Breathe', ja: '呼吸' } }, 
       { id: 'pulse', i: '📡', n: { en: 'Pulse', ja: '脈動' } }, 
-      { id: 'heartbeat', i: '💗', n: { en: 'HBeat', ja: '鼓動' } }, 
+      { id: 'heartbeat', i: '💗', n: { en: 'Heartbeat', ja: '鼓動' } }, 
       { id: 'rippleA', i: '💧', n: { en: 'Spread', ja: '波及' } }, 
       { id: 'waveA', i: '〰', n: { en: 'Wavy', ja: '波動' } }, 
       // Elements & Particles
@@ -3662,7 +3685,7 @@
       { id: 'dissolve', i: '💨', n: { en: 'Dissolve', ja: '溶解' } },
       { id: 'explodeA', i: '💥', n: { en: 'Explode', ja: '爆発' } }, 
       { id: 'implode', i: '🗜', n: { en: 'Shrink', ja: '収縮' } }, 
-      { id: 'fadeIn', i: '🌅', n: { en: 'FadeIn', ja: 'ﾌｪｰﾄﾞ' } }, 
+      { id: 'fadeIn', i: '🌅', n: { en: 'Fade in', ja: 'ﾌｪｰﾄﾞ' } }, 
       { id: 'colorCycle', i: '🌈', n: { en: 'Color', ja: '色循環' } },
       { id: 'glitch', i: '👾', n: { en: 'Glitch', ja: 'ｸﾞﾘｯﾁ' } }
     ];
@@ -3736,7 +3759,7 @@
     // ===== ACTIONS =====
     const ACTS = ['rotY', 'rotX', 'rotZ', 'flipX', 'flipY', 'flipZ', 'shiftUp', 'shiftDn', 'shiftL', 'shiftR', 'hollow', 'outline', 'dilate', 'erode', 'gravity', 'clrSlice', 'clrAll'];
     const AN = {
-      en: { rotY: '↻RotY', rotX: '↻RotX', rotZ: '↻RotZ', flipX: '⇄FlipX', flipY: '⇅FlipY', flipZ: '⇄FlipZ', shiftUp: '▲Up', shiftDn: '▼Down', shiftL: '◀Left', shiftR: '▶Right', hollow: '◻Hollow', outline: '▣Outline', dilate: '⊕Dilate', erode: '⊖Erode', gravity: '⬇Drop', clrSlice: '✕Slice', clrAll: '🗑All' },
+      en: { rotY: '↻Turn Y', rotX: '↻Turn X', rotZ: '↻Turn Z', flipX: '⇄Flip X', flipY: '⇅Flip Y', flipZ: '⇄Flip Z', shiftUp: '▲Up', shiftDn: '▼Down', shiftL: '◀Left', shiftR: '▶Right', hollow: '◻Hollow', outline: '▣Outline', dilate: '⊕Dilate', erode: '⊖Erode', gravity: '⬇Drop', clrSlice: '✕Slice', clrAll: '🗑All' },
       ja: { rotY: '↻Y回転', rotX: '↻X回転', rotZ: '↻Z回転', flipX: '⇄X反転', flipY: '⇅Y反転', flipZ: '⇄Z反転', shiftUp: '▲上', shiftDn: '▼下', shiftL: '◀左', shiftR: '▶右', hollow: '◻中空化', outline: '▣外形', dilate: '⊕膨張', erode: '⊖侵食', gravity: '⬇落下', clrSlice: '✕断面消去', clrAll: '🗑全消去' }
     };
     Object.keys(I18N).forEach(l => AN[l] = I18N[l].AN);
@@ -4650,9 +4673,10 @@
       const m = true; /* always in the settings menu */
       MX.forEach(id => { const el = $(id); if (!el) return; if (!mxHome[id]) mxHome[id] = { p: el.parentNode, n: el.nextSibling }; if (m) $('mxR').appendChild(el); else if (el.parentNode !== mxHome[id].p) mxHome[id].p.insertBefore(el, mxHome[id].n) });
     }
+    const HDL = { hU: 'undo', hR: 'redo', hClr: 'clearAll', hEx: 'export_' };
     function compactHd() {
       const m = matchMedia('(max-width: 900px)').matches;
-      ['hU', 'hR', 'hClr', 'hEx'].forEach(id => { const b = $(id); if (!b) return; const full = b.dataset.full || b.textContent; if (!m) { b.textContent = full; b.removeAttribute('aria-label'); return } b.dataset.full = full; b.textContent = full.trim().split(/\s+/)[0]; b.setAttribute('aria-label', full.replace(/^\S+\s*/, '')) });
+      ['hU', 'hR', 'hClr', 'hEx'].forEach(id => { const b = $(id); if (!b) return; const full = T(HDL[id]); if (!m) { b.textContent = full; b.removeAttribute('aria-label'); return } b.textContent = full.trim().split(/\s+/)[0]; b.setAttribute('aria-label', full.replace(/^\S+\s*/, '')) });
     }
     matchMedia('(max-width: 900px)').addEventListener('change', () => { placeMobile(); compactHd() }); placeMobile();
 
@@ -4695,19 +4719,14 @@
       <a id="abtGuide" href="/ja/" target="_blank" rel="noopener"
          class="eo" style="justify-content: center; text-decoration: none; font-size: 12px; font-weight: bold; text-align: center; margin-bottom: 16px;">📖 使い方ガイド</a>
 
-      <div style="background: var(--fill); border-radius: 12px; padding: 10px 12px;">
-        <div id="abtCrd" style="font-size: 10px; color: var(--t3); margin-bottom: 4px;">CREDITS & LICENSES</div>
-        <p style="font-size: 10px; color: var(--t2); line-height: 1.4;">
-          Powered by <b>Three.js</b><br>
-          Copyright © 2010-2023 three.js authors<br>
-          Released under the <a href="https://github.com/mrdoob/three.js/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>.
-        </p>
-        <p id="abtMap" style="font-size: 10px; color: var(--t2); line-height: 1.5; margin-top: 8px;">
-          <b>Maps</b>: Natural Earth (public domain) ・ Terrain Tiles by Mapzen on AWS: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, © Kartverket (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), © Commonwealth of Australia (Geoscience Australia) 2017 (CC BY 4.0)<br>
-          <b>Buildings in Japan</b>: 出典：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 PLATEAUウェブサイト</a>を加工して作成 (CC BY 4.0, converted to voxels) ・ Draco decoder by Google (Apache 2.0)<br>
-          <span id="abtNow"></span>
-        </p>
-      </div>
+      <section class="abs"><h3 id="abtPvT"></h3><div id="abtPv"></div></section>
+      <section class="abs"><h3 id="abtCrd">CREDITS & LICENSES</h3>
+        <p><b>Three.js</b> r128 © 2010–2021 Three.js Authors (MIT) · <b>LINE Seed JP</b> © LY Corporation (SIL OFL 1.1) · <b>Draco</b> © The Draco Authors (Apache 2.0)</p>
+        <p id="abtMap"><b id="abtMpT">Maps</b>: Natural Earth (public domain) · Terrain Tiles by Mapzen on AWS: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey, ETOPO1 by NOAA, © Kartverket (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), © Commonwealth of Australia (Geoscience Australia) 2017 (CC BY 4.0)</p>
+        <p><b id="abtBdT">Buildings in Japan</b>: <span id="abtBdS"></span><span lang="ja">出典：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 PLATEAUウェブサイト</a>の3D都市モデルを加工して作成</span> (CC BY 4.0)</p>
+        <p id="abtNow"></p>
+        <p><a href="/licenses.txt" target="_blank" rel="noopener" id="abtLic">licenses.txt</a></p>
+      </section>
     </div>
   </div>
 <!-- VoxoB+ -->
@@ -5037,7 +5056,7 @@
         ok: (S) => { const { b } = S, m = b.x0 + b.x1; let same = 0, miss = []; for (const k of keys()) { const [x, y, z] = pv_(k), mx = m - x; if (has(mx, y, z)) same++; else if (inB(mx, y, z)) miss.push([mx, y, z, V()[k]]) } const r = same / S.count; return r >= 0.7 && r < 0.995 && miss.length ? miss : null },
         run: (miss) => commit(miss.map(([x, y, z, v]) => setV(x, y, z, v.c, v.a || 255))) },
       // ---- colour ----
-      accent: { cat: 'c', msg: ML(['差し色を入れる', '主色の反対側（補色）を1割だけ。配色の「60・30・10」の10です。'], ['Add an accent colour', 'A touch of the opposite hue (complementary): the 10 in 60-30-10.']),
+      accent: { cat: 'c', msg: ML(['差し色を入れる', '主色の反対側（補色）を1割だけ。配色の「60・30・10」の10です。'], ['Add an accent color', 'A touch of the opposite hue (complementary): the 10 in 60-30-10.']),
         ok: (S) => S.count >= 12 ? S : null,
         run: (S) => { const c = hsl2hex(S.dom + 180 + (Math.random() * 30 - 15), 70, 55); const ks = keys().filter(k => { const [x, y, z] = pv_(k); return openFaces(x, y, z) >= 3 && y > 0 }); const n = Math.max(1, Math.round(S.count * 0.08)); const sel = ks.sort(() => Math.random() - .5).slice(0, n); return commit(sel.map(k => { const [x, y, z] = pv_(k); return setV(x, y, z, c, V()[k].a || 255) })) } },
       shade: { cat: 'c', once: 1, msg: null, ok: (S) => S, run: () => { const r = STEPS.shade(); return r ? r() : 0 } },
@@ -5045,7 +5064,7 @@
       gradient: { cat: 'c', once: 1, msg: ML(['上へ明るく', '高い所ほど明るいと、光が上から来ているように感じます。'], ['Lighter toward the top', 'Brighter higher up reads as light coming from above.']),
         ok: (S) => S.b.y1 - S.b.y0 >= 3 ? S : null,
         run: (S) => recolor((c, x, y) => shade(c, Math.round(((y - S.b.y0) / Math.max(1, S.b.y1 - S.b.y0) - 0.5) * 16))) },
-      harmony: { cat: 'c', once: 1, msg: ML(['色相をそろえる', '色味を主色の近く（類似色）へ寄せると、全体がまとまります。'], ['Pull the hues together', 'Moving hues toward the main one (analogous colours) unifies the piece.']),
+      harmony: { cat: 'c', once: 1, msg: ML(['色相をそろえる', '色味を主色の近く（類似色）へ寄せると、全体がまとまります。'], ['Pull the hues together', 'Moving hues toward the main one (analogous colors) unifies the piece.']),
         ok: (S) => S,
         run: (S) => recolor((c) => { const [h, s, l] = hex2hsl(c); if (s < 12) return c; const d = ((h - S.dom + 540) % 360) - 180; return hsl2hex(S.dom + d * 0.55, s, l) }) },
       warm: { cat: 'c', once: 1, msg: ML(['夕方の光', '上面を暖色に、影を寒色に寄せると光の時間帯が生まれます。'], ['Evening light', 'Warm tops and cool shadows suggest a time of day.']),
@@ -5056,17 +5075,17 @@
       motion: { cat: 'm', msg: null, ok: (S) => S.count >= 4 ? S : null,
         run: () => { const id = pick(['spinY', 'bounce', 'breathe', 'swing', 'colorCycle', 'waveA', 'rippleA', 'orbit'].filter(x => x !== nm.anim)); nm.anim = id; if (playing) togPlay(); $('agSF').value = 1; $('agFL').value = 8; animGen(id); if (!playing) togPlay(); return 1 } },
     };
-    const SEASON = { night: ML('夜', 'Night'), autumn: ML('秋', 'Autumn'), pastel: ML('パステル', 'Pastel'), wa: ML('和の色', 'Japanese colours'), retro: ML('レトロ', 'Retro') };
+    const SEASON = { night: ML('夜', 'Night'), autumn: ML('秋', 'Autumn'), pastel: ML('パステル', 'Pastel'), wa: ML('和の色', 'Japanese colors'), retro: ML('レトロ', 'Retro') };
     const MOTION = {
       spinY: ML('回転：ターンテーブルは一周で形を全部見せます。', 'Spin: a turntable shows every side in one loop.'),
       bounce: ML('弾む：落ちて弾むと重さが伝わります。', 'Bounce: falling and bouncing shows weight.'),
       breathe: ML('呼吸：ゆっくり膨らむと生きているように見えます。', 'Breathe: a slow swell makes it feel alive.'),
       swing: ML('揺れ：振り子の動きは目で追いやすい動きです。', 'Swing: a pendulum motion is easy to follow.'),
-      colorCycle: ML('色の循環：形はそのまま、色相が一周します。', 'Colour cycle: the shape stays, the hue goes round.'),
+      colorCycle: ML('色の循環：形はそのまま、色相が一周します。', 'Color cycle: the shape stays, the hue goes round.'),
       buildUp: ML('積み上げ：下から組み上がる様子で、作り方が伝わります。', 'Build-up: rising from the bottom shows how it is made.'),
       waveA: ML('波：場所ごとに少しずらすと、うねりになります。', 'Wave: small offsets in time become a ripple.'),
-      rippleA: ML('波紋：中心から外へ広がる動きです。', 'Ripple: motion spreading out from the centre.'),
-      orbit: ML('公転：中心のまわりを回る動きです。', 'Orbit: going round a centre.'),
+      rippleA: ML('波紋：中心から外へ広がる動きです。', 'Ripple: motion spreading out from the center.'),
+      orbit: ML('公転：中心のまわりを回る動きです。', 'Orbit: going round a center.'),
     };
     Object.keys(I18N).forEach(l => {
       Object.entries(I18N[l].XS).forEach(([id, m]) => { if (XS[id] && XS[id].msg) XS[id].msg[l] = m });
@@ -5448,7 +5467,7 @@
   (() => {
     const CVL = {
       en: {
-        title: 'CONVERT', image: '🖼 Image', video: '🎞 Video', text: '🔤 Text', model: '🧊 3D model', modelTip: 'OBJ (with its MTL and textures), STL or glTF / GLB. Every triangle is filled, the inside too, and colours come from textures, vertex colours or materials. Pick the model together with its MTL and texture files.', textPh: 'Type a word or a name…', go: '✨ Convert', again: '↻ Convert again',
+        title: 'CONVERT', image: '🖼 Image', video: '🎞 Video', text: '🔤 Text', model: '🧊 3D model', modelTip: 'OBJ (with its MTL and textures), STL or glTF / GLB. Every triangle is filled, the inside too, and colors come from textures, vertex colors or materials. Pick the model together with its MTL and texture files.', textPh: 'Type a word or a name…', go: '✨ Convert', again: '↻ Convert again',
         styles: { real: '📐 Realistic', city: '🏙 City', creature: '🐾 Creature', tower: '🏯 Tower', terrain: '⛰ Terrain', relief: '🗿 Relief', flat: '▦ Flat', time: '⏳ Time sculpture' },
         tips: { real: 'Depth is worked out from the picture itself (no AI model, nothing uploaded): a figure on a plain background becomes a 3D figure you can walk around, with its shading as fine relief; a landscape becomes a deep diorama, using the sky, height in the picture, haze and detail.', city: 'The picture becomes a city map: dark or vivid parts grow into tall buildings, green into parks, blue into water. From straight above, the roofs show the picture.', creature: 'The outline is cut out and puffed up into a round 3D figure, thick where the shape is wide.', tower: 'The outline is turned around a vertical axis like a potter’s wheel: towers, vases, pagodas.', terrain: 'Brightness becomes height: water, sand, grass, rock and snow.', relief: 'A carved panel: the subject stands out from the background.', flat: 'One voxel per pixel, like pixel art.', time: 'Video only: moving things are stacked frame by frame into a solid trail through time.' },
         detail: 'Detail', keepBg: 'Keep the background', process: 'Keep the conversion process as animation', note: 'Use pictures, videos and text you made yourself or have the rights to. Avoid other people’s faces and works.',
@@ -6835,7 +6854,7 @@
   // Light (hour of the day, glowing colours) · Photo · Walk · Blast · full view. Modes that take over the view hide everything else.
   (() => {
     const TXT = {
-      en: { light: 'Light', photo: 'Photo', walk: 'Walk in', blast: 'Blast', full: 'View only', exit: 'Back to editing', lt: 'LIGHT', morning: 'Morning', noon: 'Noon', evening: 'Evening', night: 'Night', studio: 'Studio', flow: 'Let time pass', gl: 'Make this colour shine', gl0: 'Shining:', more: 'More', gk: 'Glow', q: 'Quality', qs: ['Auto', 'High', 'Light', 'Flat'], tip: { light: 'Sun, night and glowing colours (T)', photo: 'Traces real light through the model (P)', walk: 'Step inside and walk around (W)', blast: 'Blow holes into it; you can always rewind (X)', full: 'Hide the panels (V)' } },
+      en: { light: 'Light', photo: 'Photo', walk: 'Walk in', blast: 'Blast', full: 'View only', exit: 'Back to editing', lt: 'LIGHT', morning: 'Morning', noon: 'Noon', evening: 'Evening', night: 'Night', studio: 'Studio', flow: 'Let time pass', gl: 'Make this color shine', gl0: 'Shining:', more: 'More', gk: 'Glow', q: 'Quality', qs: ['Auto', 'High', 'Light', 'Flat'], tip: { light: 'Sun, night and glowing colors (T)', photo: 'Traces real light through the model (P)', walk: 'Step inside and walk around (W)', blast: 'Blow holes into it; you can always rewind (X)', full: 'Hide the panels (V)' } },
       ja: { light: '光', photo: '写真', walk: '中に入る', blast: 'ドカン', full: '眺める', exit: '編集に戻る', lt: '光', morning: '朝', noon: '昼', evening: '夕', night: '夜', studio: 'スタジオ', flow: '時間を流す', gl: 'この色を光らせる', gl0: '光っている色:', more: '詳しく', gk: '光の強さ', q: '画質', qs: ['自動', 'きれい', '軽い', '影なし'], tip: { light: '太陽・夜・光る色（T）', photo: '本物の光の計算で撮る（P）', walk: '作品の中を歩く（W）', blast: '爆破する。いつでも巻き戻せる（X）', full: 'パネルを隠して眺める（V）' } },
     };
     Object.keys(I18N).forEach(l => { if (I18N[l].DK) TXT[l] = I18N[l].DK }); const t = (k) => (TXT[lang] || TXT.en)[k] ?? TXT.en[k];
@@ -6904,8 +6923,8 @@
   // emissive materials (they shine here too). Writing: the same way round, with the frames as an animation.
   const VoxoBVox = (() => {
     const TXT = {
-      en: { ex: 'VOX (MagicaVoxel)', bad: 'This is not a MagicaVoxel file, or it is empty.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} frames` : ''}`, cut: 'It was larger than 256 on a side, so the rest was cut off.', imp: 'Opened the .vox file' },
-      ja: { ex: 'VOX（MagicaVoxel）', bad: 'MagicaVoxel のファイルではないか、中身が空です。', done: (n, f) => `${n.toLocaleString()} ボクセル${f > 1 ? `・${f} フレーム` : ''}`, cut: '1辺 256 を超える部分は切り取りました。', imp: '.vox を読み込みました' },
+      en: { ex: 'Export VOX (MagicaVoxel)', bad: 'This is not a MagicaVoxel file, or it is empty.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} frames` : ''}`, cut: 'It was larger than 256 on a side, so the rest was cut off.', imp: 'Opened the .vox file' },
+      ja: { ex: 'VOX（MagicaVoxel）エクスポート', bad: 'MagicaVoxel のファイルではないか、中身が空です。', done: (n, f) => `${n.toLocaleString()} ボクセル${f > 1 ? `・${f} フレーム` : ''}`, cut: '1辺 256 を超える部分は切り取りました。', imp: '.vox を読み込みました' },
     };
     Object.keys(I18N).forEach(l => { if (I18N[l].VX) TXT[l] = I18N[l].VX }); const t = (k) => (TXT[lang] || TXT.en)[k] ?? TXT.en[k];
     // MagicaVoxel's own default colours: a 6×6×6 cube without black, then ramps of red, green, blue and grey
@@ -6962,7 +6981,7 @@
     const xVOX = () => { dlF(exFn() + '.vox', write(), 'application/octet-stream'); hideExp(); snd('done') };
 
     // ---------- where to find it: a line in Export, the 3D-model button, and dropping a file ----------
-    const row = document.createElement('div'); row.className = 'eo'; row.id = 'exVoxR'; row.innerHTML = '<span class="ei">🧊</span><span id="exVox"></span>'; row.onclick = xVOX; const g = $('exGlb').closest('.eo'); g.after(row); const rl = () => $('exVox').textContent = t('ex'); { const s = setLang; setLang = function (l) { s(l); rl() } } rl();
+    const row = document.createElement('button'); row.type = 'button'; row.className = 'eo'; row.id = 'exVoxR'; row.innerHTML = '<span class="ei">🧊</span><span id="exVox"></span>'; row.onclick = xVOX; const g = $('exGlb').closest('.eo'); g.after(row); const rl = () => $('exVox').textContent = t('ex'); { const s = setLang; setLang = function (l) { s(l); rl() } } rl();
     $('imgIn').accept = '.vox,' + $('imgIn').accept; const isVox = (f) => f && /\.vox$/i.test(f.name);
     { const l = loadMedia; loadMedia = async function (e) { const f = e && e.target && e.target.files && [...e.target.files].find(isVox); if (f) { open(await f.arrayBuffer()); e.target.value = ''; return } return l(e) } }
     { const m = $('cvMoF'), c = m.onchange; m.accept = '.vox,' + (m.accept || ''); m.onchange = async (e) => { const f = [...e.target.files].find(isVox); if (!f) return c(e); e.target.value = ''; open(await f.arrayBuffer()) } }
@@ -7169,7 +7188,7 @@
     win.innerHTML = `<canvas id="atC" tabindex="0"></canvas><div class="attop"><div class="atq"><span class="ic">${VoxoBIcons.svg('search')}</span><input id="atQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="atR"><div id="atR" role="listbox"></div></div><button class="atx" id="atX"></button></div><div class="atzoom"><button id="atI">${VoxoBIcons.svg('plus')}</button><button id="atO">${VoxoBIcons.svg('minus')}</button></div>
       <div class="atcard" id="atP"><div class="atps" id="atPs"></div><div class="atst" id="atSt" role="group"></div><button class="atbl" id="atB"></button><label class="ck atcut" id="atCl"><input type="checkbox" id="atCut"><span></span></label>
       <details class="atmore" id="atD"><summary></summary><div class="atrow"><span id="atNl"></span><div class="atseg" id="atN"></div></div><div class="atrow"><span id="atAl"></span><div class="atseg" id="atA"></div></div><div class="atrow"><span id="atEl"></span><input type="range" id="atE" min="-10" max="10" value="0"><b id="atEv"></b></div></details>
-      <button class="atgo" id="atGo"></button><p class="atnote"><span id="atNo"></span> <span class="atby" lang="ja">USGS · NASA · NOAA · Natural Earth · © Kartverket · © Commonwealth of Australia (Geoscience Australia) 2017 · 国土交通省 PLATEAUを加工 (CC BY 4.0)</span></p></div>`;
+      <button class="atgo" id="atGo"></button><p class="atnote"><span id="atNo"></span> <span class="atby" lang="ja">USGS · NASA · NOAA · Natural Earth · © Kartverket · © Commonwealth of Australia (Geoscience Australia) 2017 · 国土交通省 PLATEAUの3D都市モデルを加工 (CC BY 4.0)</span></p></div>`;
     document.body.appendChild(win);
     const cv = $('atC'), g = cv.getContext('2d'), wide = matchMedia('(min-width: 901px)');
     let on = false, X = lon2X(138.73), Y = lat2Y(35.36), K = 4e6, asp = 1, n = 128, st = 'nat', exv = 0, cut = null, pick = null, busy = null, free = { x: 0, y: 0, w: 1, h: 1 }, names = null, J = null, ready = null, vw = 1, vh = 1, raf = 0, from = null;
@@ -7179,7 +7198,7 @@
     function show(f, a) { if (a !== undefined) asp = a; X = f.X; Y = f.Y; K = size()[0] / f.s; clampView(); draw() }
 
     // one map tile: heights as light and colour
-    const pics = new Map(), WATER = ['#a9e3e8', '#7ccbe0', '#58abd0', '#3b86b8', '#2b689b', '#21507f'].map(rgb);
+    const pics = new Map(), tries = new Map(), WATER = ['#a9e3e8', '#7ccbe0', '#58abd0', '#3b86b8', '#2b689b', '#21507f'].map(rgb);
     function pic(z, x, y) {
       const key = z + '/' + x + '/' + y; let p = pics.get(key); if (p) return p; p = { cv: null, z, x, y }; pics.set(key, p); if (pics.size > 260) pics.delete(pics.keys().next().value);
       p.job = Promise.all([A.tile(z, x, y), coverMap()]).then(([T, P]) => {
@@ -7192,7 +7211,7 @@
           im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
         }
         c.getContext('2d').putImageData(im, 0, 0); p.cv = c; draw();
-      }).catch(() => { p.bad = 1; setTimeout(() => pics.delete(key), 4000) }); return p;
+      }).catch(() => { p.bad = 1; const n = (tries.get(key) || 0) + 1; tries.set(key, n); if (n < 6) setTimeout(() => { pics.delete(key); draw() }, 1500 * n) }); return p;
     }
     // land use as a street map, close up, where PLATEAU has it
     const plans = new Map(), PLAN = ['#e9e2d6', '#8fcfe8', '#b7dd9f', '#8fc387', '#d5dfa4', '#ffffff', '#c9c4d4', '#ddd6cb'];
@@ -7208,10 +7227,10 @@
     function draw() { if (on && !raf) raf = requestAnimationFrame(paint) }
     function paint() {
       raf = 0; if (!on) return; const dpr = Math.min(2, devicePixelRatio || 1), cx = free.x + free.w / 2, cy = free.y + free.h / 2, F = size(), w = width();
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#7fc4d8'; g.fillRect(0, 0, vw, vh); g.imageSmoothingQuality = 'high';
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#cfd6d6'; g.fillRect(0, 0, vw, vh); g.imageSmoothingQuality = 'high';
       const z = cl(Math.round(Math.log2(K / 256) + .2), 0, 14), k = 2 ** z, s = K / k, sx = (a) => cx + (a - X) * K, sy = (b) => cy + (b - Y) * K, x0 = Math.floor((X - cx / K) * k), x1 = Math.floor((X + (vw - cx) / K) * k), y0 = Math.max(0, Math.floor((Y - cy / K) * k)), y1 = Math.min(k - 1, Math.floor((Y + (vh - cy) / K) * k)), todo = [];
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) todo.push([x, y, Math.hypot((x + .5) / k - X, (y + .5) / k - Y)]); todo.sort((a, b) => a[2] - b[2]);
-      for (const [x, y] of todo) { const m = ((x % k) + k) % k, p = pic(z, m, y), a = Math.floor(sx(x / k)), b = Math.floor(sy(y / k)), e = Math.ceil(s) + 1; if (p.cv) { g.drawImage(p.cv, a, b, e, e); continue } for (let d = 1; d <= 6 && z - d >= 0; d++) { const q = pics.get((z - d) + '/' + (m >> d) + '/' + (y >> d)); if (q && q.cv) { const f = 256 / 2 ** d; g.drawImage(q.cv, (m & 2 ** d - 1) * f, (y & 2 ** d - 1) * f, f, f, a, b, e, e); break } } }
+      for (const [x, y] of todo) { const m = ((x % k) + k) % k, p = pic(z, m, y), a = Math.floor(sx(x / k)), b = Math.floor(sy(y / k)), e = Math.ceil(s) + 1; if (p.cv) { g.drawImage(p.cv, a, b, e, e); continue } if (p.bad && z > 2) pic(z - 2, m >> 2, y >> 2); for (let d = 1; d <= 6 && z - d >= 0; d++) { const q = pics.get((z - d) + '/' + (m >> d) + '/' + (y >> d)); if (q && q.cv) { const f = 256 / 2 ** d; g.drawImage(q.cv, (m & 2 ** d - 1) * f, (y & 2 ** d - 1) * f, f, f, a, b, e, e); break } } }
       const bxV = [X - cx / K, Y - cy / K, X + (vw - cx) / K, Y + (vh - cy) / K], jp = J && Y > .37 && Y < .44 && X > .83 && X < .91;
       if (jp && w < 2.6) { const z = w < 1.4 ? 16 : 15, k = 2 ** z, e = K / k; for (let y = Math.floor(bxV[1] * k); y <= Math.floor(bxV[3] * k); y++) for (let x = Math.floor(bxV[0] * k); x <= Math.floor(bxV[2] * k); x++) { const p = plan(z, x, y); if (p.cv) g.drawImage(p.cv, sx(x / k), sy(y / k), e + .5, e + .5) } }
       // names, the biggest first, never one over another
@@ -7321,7 +7340,7 @@
   //  phones  : a bottom bar in thumb reach opens the tools or a tab as a bottom sheet; the header keeps undo / redo / next / export
   (() => {
     const U = {
-      en: { make: 'Make', color: 'Colour', anim: 'Motion', edit: 'Edit', file: 'File', tools: 'Tools', menu: 'Settings', close: 'Close', view: 'View' },
+      en: { make: 'Make', color: 'Color', anim: 'Motion', edit: 'Edit', file: 'File', tools: 'Tools', menu: 'Settings', close: 'Close', view: 'View' },
       ja: { make: '作る', color: '色', anim: '動き', edit: '編集', file: 'ファイル', tools: 'ツール', menu: '設定', close: '閉じる', view: '表示' },
     };
     Object.keys(I18N).forEach(l => U[l] = I18N[l].UI);
@@ -7404,12 +7423,13 @@
     const shown = (el) => el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
     function measure() {
       const b = document.body.classList, w = innerWidth, h = innerHeight; if (b.contains('stage') || b.contains('hello')) return [0, 0, 0, 0];
-      if (mobile()) { const s = rp.classList.contains('on') ? rp : $('lp').classList.contains('on') ? $('lp') : null; return [0, 0, 52, s ? s.offsetHeight + 74 : b.contains('tl') ? 176 : 124] }
-      let l = 0, r = 0; for (const id of ['lp', 'e2']) if (shown($(id))) l = Math.max(l, $(id).getBoundingClientRect().right); if (shown(rp)) r = Math.max(0, w - rp.getBoundingClientRect().left); return [l, r, 56, b.contains('tl') ? 128 : 76];
+      if (mobile()) { const s = rp.classList.contains('on') ? rp : $('lp').classList.contains('on') ? $('lp') : null; return [0, 0, 52, s ? s.offsetHeight + 74 : b.contains('tl') ? (w < 576 ? 216 : 176) : 124] }
+      let l = 0, r = 0; for (const id of ['lp', 'e2']) if (shown($(id))) l = Math.max(l, $(id).getBoundingClientRect().right); if (shown(rp)) r = Math.max(0, w - rp.getBoundingClientRect().left); return [l, r, 56, b.contains('tl') ? (b.contains('tl2') ? 168 : 128) : 76];
     }
     const put = () => { cam.updateProjectionMatrix(); needR = true };
     function relay(jump) {
       goal = measure(); const s = document.documentElement.style; document.body.style.setProperty('--fl', Math.round(goal[0]) + 'px'); document.body.style.setProperty('--fr', Math.round(goal[1]) + 'px'); document.body.classList.toggle('tight', innerWidth - goal[0] - goal[1] < 700);
+      { const b = document.body.classList, free = innerWidth - goal[0] - goal[1] - (mobile() ? 16 : 24), under = !mobile() && show2D && free < 360; b.toggle('tlw', under); b.toggle('tl2', (under ? innerWidth - 184 - goal[1] : free) < 560) }
       cancelAnimationFrame(raf); if (jump || calm.matches || document.hidden) { goal.forEach((v, i) => now[i] = v); put(); return }
       const from = now.slice(), t0 = performance.now(); (function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 260)), e = 1 - Math.pow(1 - k, 3); for (let i = 0; i < 4; i++) now[i] = from[i] + (goal[i] - from[i]) * e; put(); if (k < 1) raf = requestAnimationFrame(step) })(t0);
     }
@@ -7424,6 +7444,41 @@
     relay(true); resetCam();
   })();
 /*</site:ui.js>*/
+/*<site:dialogs.js>*/
+  // ===== VoxoB dialogs: Export, Background and About as real dialogs, the privacy note, the page title =====
+  (() => {
+    const L = {
+      en: { doc: 'VoxoB — Free voxel editor in your browser', pvT: 'Privacy', maps: 'Maps', bld: 'Buildings in Japan', src: '3D city models by Project PLATEAU (MLIT, Japan), converted to voxels. ', lic: 'Full license texts',
+        pv: ['Your work is kept only in your browser (localStorage and IndexedDB). Your models, pictures and videos are never sent anywhere.', 'Visits are counted with Vercel Web Analytics, without cookies: page viewed, referring link, country and kind of device. The model inside a share link is cut off before counting.', 'While the map is open, or a real place is being made, map data is loaded from AWS and PLATEAU, who then see your IP address.'] },
+      ja: { doc: 'VoxoB — ブラウザで動く無料ボクセルエディタ・自動生成ツール', pvT: 'プライバシー', maps: '地図', bld: '日本の建物', src: '', lic: 'ライセンス全文',
+        pv: ['作品は、お使いのブラウザの中（localStorage と IndexedDB）にだけ保存されます。作品・画像・動画が外に送られることはありません。', '訪問数は Vercel Web Analytics で数えています。Cookie は使わず、見たページ・リンク元・国・端末の種類を集計します。共有リンクに入っている作品データは、数える前に取り除きます。', '地図を開いている間と、実在の場所を作るときは、地図データを AWS と PLATEAU から読み込みます。このとき相手に IP アドレスが伝わります。'] },
+    };
+    Object.keys(I18N).forEach(l => L[l] = I18N[l].AB);
+    const CLOSE = { en: 'Close', ja: '閉じる' }; Object.keys(I18N).forEach(l => CLOSE[l] = I18N[l].UI.close);
+    const all = [...document.querySelectorAll('.mbg')], open = () => all.find(m => m.classList.contains('on'));
+    function relabel() {
+      const t = L[lang] || L.en; document.title = t.doc; all.forEach(m => m.querySelector('.mc').setAttribute('aria-label', CLOSE[lang] || CLOSE.en));
+      $('abtPvT').textContent = t.pvT; $('abtPv').innerHTML = ''; t.pv.forEach(s => { const p = document.createElement('p'); p.textContent = s; $('abtPv').appendChild(p) }); $('abtMpT').textContent = t.maps; $('abtBdT').textContent = t.bld; $('abtBdS').textContent = t.src; $('abtLic').textContent = t.lic;
+      if (!$('welcT').textContent) $('welcT').textContent = T('welcT');
+      const n = $('vxToast'); if (n) n.classList.remove('on');   // a message in the language before
+    }
+    all.forEach(m => {
+      const d = m.querySelector('.mod'), h = d.querySelector('h2'); if (!h.id) h.id = m.id + 'T'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', h.id); d.tabIndex = -1;
+      let was = false, from = null; new MutationObserver(() => { const on = m.classList.contains('on'); if (on === was) return; was = on; if (on) { from = document.activeElement; d.scrollTop = 0; d.focus({ preventScroll: true }) } else if (from && from.isConnected && from.getClientRects().length) from.focus({ preventScroll: true }) }).observe(m, { attributes: true, attributeFilter: ['class'] });
+    });
+    // Esc closes, Tab stays inside, and the keys of the editor rest while a dialog is open
+    addEventListener('keydown', e => {
+      const m = open(); if (!m) return; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); m.querySelector('.mc').click(); return }
+      if (e.key === 'Tab') { const f = [...m.querySelectorAll('button, a[href], input, select, textarea')].filter(x => x.getClientRects().length && !x.disabled), i = f.indexOf(document.activeElement), z = f.length - 1; if (e.shiftKey ? i <= 0 : i === z) { e.preventDefault(); f[e.shiftKey ? z : 0].focus() } }
+      e.stopImmediatePropagation();
+    }, true);
+    { const s = setLang; setLang = function (l) { s(l); relabel() } }
+    // About stands further down the page than this script on some paths: label it when everything is there
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relabel, { once: true }); relabel();
+    // the hint follows a window that becomes as narrow as a phone, or the first touch
+    TOUCH.addEventListener('change', () => { const h = $('v3hint'); if (!tAnc && !pasteMode && !clusterCopyMode) h.textContent = T('v3hint') });
+  })();
+/*</site:dialogs.js>*/
   </script>
   <!-- /VoxoB+ -->
 </body>

@@ -1,0 +1,37 @@
+// The page around the editor: a window that changes size, the timeline, dialogs, the words after a language change, and what the page asks other servers for.
+import fs from 'node:fs';
+import { open, ok, finish, URL0 } from './lib.mjs';
+const LANGS = ['en', 'ja', 'es', 'pt', 'zh'], phone = { ctx: { hasTouch: true, isMobile: true } };
+const out = (p, sel) => p.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.checkVisibility({ visibilityProperty: true })).filter((e) => { const b = e.getBoundingClientRect(), a = (e.closest('#abar') || document.body).getBoundingClientRect(); return b.left < Math.max(-1, a.left - 1) || b.right > Math.min(innerWidth, a.right) + 1 || b.bottom > innerHeight + 1 || b.top < a.top - 1 || b.bottom > a.bottom + 1 }).map((e) => e.id || e.className), sel);
+const resize = async () => {
+  const { p, ctx, errs } = await open('en', { width: 1440, height: 900 }); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
+  const o = await out(p, '#hd button, #dock button, #bnav button'); ok(!o.length && (await p.textContent('#hEx')).trim() === '' && await p.getAttribute('#hEx', 'aria-label') === 'Export' && /^Tap/.test(await p.textContent('#v3hint')), `a wide window made narrow: the header folds to icons and the hint speaks of fingers (${o})`);
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(400); ok((await p.textContent('#hEx')).trim() === 'Export' && (await p.textContent('#hU')).trim() === 'Undo', 'and the words come back when it is wide again'); ok(!errs.length, `no page errors (${errs.slice(0, 2)})`); await ctx.close();
+};
+const bar = async (l) => {
+  const bad = [], sel = '#abar button, #abar input, #abar #fI'; const a = await open(l, { width: 1440, height: 900 }); await a.p.evaluate(() => { if (!show2D) tog2D() }); await a.p.click('.rtabs button:nth-child(3)'); for (const w of [1440, 1280, 1100, 1000]) { await a.p.setViewportSize({ width: w, height: 800 }); await a.p.waitForTimeout(250); bad.push(...(await out(a.p, sel)).map((s) => w + ': ' + s)); if (await a.p.evaluate(() => { const d = $('dock').getBoundingClientRect(), r = $('rp').getBoundingClientRect(), l = $('lp').getBoundingClientRect(); return d.right > r.left + 1 || d.left < l.right - 1 })) bad.push(w + ': dock') } await a.ctx.close();
+  const b = await open(l, { width: 390, height: 844 }, phone); await b.p.tap('#bnav button:nth-child(4)'); for (const [w, h] of [[390, 844], [320, 568], [844, 390]]) { await b.p.setViewportSize({ width: w, height: h }); await b.p.waitForTimeout(350); bad.push(...(await out(b.p, sel)).map((s) => w + ': ' + s)) } await b.ctx.close(); ok(!bad.length, `${l}: every button of the timeline can be reached, with the 2D panel open and on phones (${bad})`);
+};
+const dialogs = async () => {
+  const { p, ctx, errs } = await open('en'); const st = () => p.evaluate(() => { const m = document.querySelector('.mbg.on .mod'), a = document.activeElement; return m ? { role: m.getAttribute('role'), modal: m.getAttribute('aria-modal'), name: document.getElementById(m.getAttribute('aria-labelledby')).textContent.trim(), in: m.contains(a), x: m.querySelector('.mc').getAttribute('aria-label') } : { focus: a.id } });
+  await p.focus('#hEx'); await p.keyboard.press('Enter'); await p.waitForTimeout(100); const a = await st(); ok(a.role === 'dialog' && a.modal === 'true' && a.name === 'Export' && a.in && a.x === 'Close', `Export is a real dialog with the focus inside (${JSON.stringify(a)})`);
+  let inside = true; for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); inside = inside && (await st()).in } await p.keyboard.press('Shift+Tab'); ok(inside && (await st()).in, 'Tab goes round inside it'); ok(await p.evaluate(() => [...document.querySelectorAll('#exM .eo')].every((e) => e.tagName === 'BUTTON') && document.querySelectorAll('#exM .eo').length === 9), 'all nine formats are buttons');
+  const f0 = await p.evaluate(() => tool); await p.focus('#exM .mc'); await p.keyboard.press('l'); ok(await p.evaluate(() => tool) === f0, 'editor keys rest while a dialog is open');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(100); ok((await st()).focus === 'hEx', 'Esc closes it and the focus returns to the button'); await p.keyboard.press('l'); ok(await p.evaluate(() => tool) === 'line', 'and the editor keys work again');
+  ok(await p.evaluate(() => [...document.querySelectorAll('h1, h2')].every((h) => h.textContent.trim())), 'no empty headings'); ok(!errs.length, `no page errors (${errs.slice(0, 2)})`); await ctx.close();
+};
+const words = async () => {
+  const { p, ctx } = await open('en'); const seen = {}; for (const l of [...LANGS, 'en']) { await p.evaluate((l) => { vxToast('x'); setLang(l) }, l); seen[l] = await p.evaluate(() => ({ title: document.title, pj: $('pjS').textContent.trim(), pt: $('lbPt').textContent, vox: $('exVox').textContent, priv: $('abtPv').textContent, toast: $('vxToast').classList.contains('on') })) }
+  for (const k of ['title', 'pj', 'pt', 'vox', 'priv']) { const s = new Set(LANGS.map((l) => seen[l][k])); ok(s.size === 5 || (k === 'pt' || k === 'vox') && s.size >= 4, `${k} is in the language chosen (${LANGS.map((l) => seen[l][k].slice(0, 24)).join(' / ')})`) }
+  ok(!Object.values(seen).some((s) => s.toast), 'no message in the old language stays on screen');
+  const us = await p.evaluate(() => document.body.innerText.match(/colour|\bgrey\b|centre/gi)); ok(!us, `American spelling throughout the English screen (${us})`); await ctx.close();
+};
+const quiet = async () => {
+  const { p, ctx } = await open('ja', { width: 1280, height: 800 }, { ctx: { bypassCSP: false } }), far = [], stop = []; p.on('request', (r) => { if (/^http/.test(r.url()) && !r.url().startsWith(URL0)) far.push(r.url()) }); p.on('console', (m) => { if (/Content Security Policy/.test(m.text())) stop.push(m.text().slice(0, 160)) });
+  const r = await p.reload(); await p.waitForTimeout(1200); await p.evaluate(() => { VoxoBWorlds.world('shrine') }); await p.waitForTimeout(1200); ok(!far.length, `opening the app asks no other server for anything (${far})`); ok(r.headers()['content-security-policy'] && !stop.length, `the security rules are sent and stop nothing the app needs (${stop})`);
+  ok(await p.evaluate(() => [...document.fonts].some((f) => f.status === 'loaded' && /LINE Seed/.test(f.family))), 'the typeface comes from the site itself');
+  const u = await p.evaluate(() => { const q = window.vaq || []; const f = [...q].map((a) => [...a]).find((a) => a[0] === 'beforeSend'); return f && f[1]({ type: 'pageview', url: 'https://x.test/#v=abc' }).url }); ok(u === 'https://x.test/', `a shared model is cut off before the visit is counted (${u})`); await ctx.close();
+};
+{ const h = fs.readFileSync('index.html', 'utf8'); ok(!/hreflang/.test(h) && !/user-scalable=no|maximum-scale/.test(h) && /viewport-fit=cover/.test(h), 'the page can be zoomed and names no other language version'); ok(/Disallow: \/\s*$/.test(fs.readFileSync('robots.txt', 'utf8')) && fs.existsSync('LICENSE') && /SIL OPEN FONT LICENSE/i.test(fs.readFileSync('licenses.txt', 'utf8')), 'robots are refused, and the licenses are there') }
+const jobs = [quiet, resize, dialogs, words, ...LANGS.map((l) => () => bar(l))]; let i = 0;
+await Promise.all([0, 1, 2].map(async () => { while (i < jobs.length) await jobs[i++]().catch((e) => ok(false, e.message.slice(0, 300))) })); await finish();

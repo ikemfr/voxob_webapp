@@ -6,7 +6,7 @@
   //  phones  : a bottom bar in thumb reach opens the tools or a tab as a bottom sheet; the header keeps undo / redo / next / export
   (() => {
     const U = {
-      en: { make: 'Make', color: 'Colour', anim: 'Motion', edit: 'Edit', file: 'File', tools: 'Tools', menu: 'Settings', close: 'Close', view: 'View' },
+      en: { make: 'Make', color: 'Color', anim: 'Motion', edit: 'Edit', file: 'File', tools: 'Tools', menu: 'Settings', close: 'Close', view: 'View' },
       ja: { make: '作る', color: '色', anim: '動き', edit: '編集', file: 'ファイル', tools: 'ツール', menu: '設定', close: '閉じる', view: '表示' },
     };
     Object.keys(I18N).forEach(l => U[l] = I18N[l].UI);
@@ -89,12 +89,13 @@
     const shown = (el) => el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
     function measure() {
       const b = document.body.classList, w = innerWidth, h = innerHeight; if (b.contains('stage') || b.contains('hello')) return [0, 0, 0, 0];
-      if (mobile()) { const s = rp.classList.contains('on') ? rp : $('lp').classList.contains('on') ? $('lp') : null; return [0, 0, 52, s ? s.offsetHeight + 74 : b.contains('tl') ? 176 : 124] }
-      let l = 0, r = 0; for (const id of ['lp', 'e2']) if (shown($(id))) l = Math.max(l, $(id).getBoundingClientRect().right); if (shown(rp)) r = Math.max(0, w - rp.getBoundingClientRect().left); return [l, r, 56, b.contains('tl') ? 128 : 76];
+      if (mobile()) { const s = rp.classList.contains('on') ? rp : $('lp').classList.contains('on') ? $('lp') : null; return [0, 0, 52, s ? s.offsetHeight + 74 : b.contains('tl') ? (w < 576 ? 216 : 176) : 124] }
+      let l = 0, r = 0; for (const id of ['lp', 'e2']) if (shown($(id))) l = Math.max(l, $(id).getBoundingClientRect().right); if (shown(rp)) r = Math.max(0, w - rp.getBoundingClientRect().left); return [l, r, 56, b.contains('tl') ? (b.contains('tl2') ? 168 : 128) : 76];
     }
     const put = () => { cam.updateProjectionMatrix(); needR = true };
     function relay(jump) {
       goal = measure(); const s = document.documentElement.style; document.body.style.setProperty('--fl', Math.round(goal[0]) + 'px'); document.body.style.setProperty('--fr', Math.round(goal[1]) + 'px'); document.body.classList.toggle('tight', innerWidth - goal[0] - goal[1] < 700);
+      { const b = document.body.classList, free = innerWidth - goal[0] - goal[1] - (mobile() ? 16 : 24), under = !mobile() && show2D && free < 360; b.toggle('tlw', under); b.toggle('tl2', (under ? innerWidth - 184 - goal[1] : free) < 560) }
       cancelAnimationFrame(raf); if (jump || calm.matches || document.hidden) { goal.forEach((v, i) => now[i] = v); put(); return }
       const from = now.slice(), t0 = performance.now(); (function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 260)), e = 1 - Math.pow(1 - k, 3); for (let i = 0; i < 4; i++) now[i] = from[i] + (goal[i] - from[i]) * e; put(); if (k < 1) raf = requestAnimationFrame(step) })(t0);
     }

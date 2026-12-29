@@ -3,8 +3,8 @@
   // emissive materials (they shine here too). Writing: the same way round, with the frames as an animation.
   const VoxoBVox = (() => {
     const TXT = {
-      en: { ex: 'VOX (MagicaVoxel)', bad: 'This is not a MagicaVoxel file, or it is empty.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} frames` : ''}`, cut: 'It was larger than 256 on a side, so the rest was cut off.', imp: 'Opened the .vox file' },
-      ja: { ex: 'VOX（MagicaVoxel）', bad: 'MagicaVoxel のファイルではないか、中身が空です。', done: (n, f) => `${n.toLocaleString()} ボクセル${f > 1 ? `・${f} フレーム` : ''}`, cut: '1辺 256 を超える部分は切り取りました。', imp: '.vox を読み込みました' },
+      en: { ex: 'Export VOX (MagicaVoxel)', bad: 'This is not a MagicaVoxel file, or it is empty.', done: (n, f) => `${n.toLocaleString()} voxels${f > 1 ? `, ${f} frames` : ''}`, cut: 'It was larger than 256 on a side, so the rest was cut off.', imp: 'Opened the .vox file' },
+      ja: { ex: 'VOX（MagicaVoxel）エクスポート', bad: 'MagicaVoxel のファイルではないか、中身が空です。', done: (n, f) => `${n.toLocaleString()} ボクセル${f > 1 ? `・${f} フレーム` : ''}`, cut: '1辺 256 を超える部分は切り取りました。', imp: '.vox を読み込みました' },
     };
     Object.keys(I18N).forEach(l => { if (I18N[l].VX) TXT[l] = I18N[l].VX }); const t = (k) => (TXT[lang] || TXT.en)[k] ?? TXT.en[k];
     // MagicaVoxel's own default colours: a 6×6×6 cube without black, then ramps of red, green, blue and grey
@@ -61,7 +61,7 @@
     const xVOX = () => { dlF(exFn() + '.vox', write(), 'application/octet-stream'); hideExp(); snd('done') };
 
     // ---------- where to find it: a line in Export, the 3D-model button, and dropping a file ----------
-    const row = document.createElement('div'); row.className = 'eo'; row.id = 'exVoxR'; row.innerHTML = '<span class="ei">🧊</span><span id="exVox"></span>'; row.onclick = xVOX; const g = $('exGlb').closest('.eo'); g.after(row); const rl = () => $('exVox').textContent = t('ex'); { const s = setLang; setLang = function (l) { s(l); rl() } } rl();
+    const row = document.createElement('button'); row.type = 'button'; row.className = 'eo'; row.id = 'exVoxR'; row.innerHTML = '<span class="ei">🧊</span><span id="exVox"></span>'; row.onclick = xVOX; const g = $('exGlb').closest('.eo'); g.after(row); const rl = () => $('exVox').textContent = t('ex'); { const s = setLang; setLang = function (l) { s(l); rl() } } rl();
     $('imgIn').accept = '.vox,' + $('imgIn').accept; const isVox = (f) => f && /\.vox$/i.test(f.name);
     { const l = loadMedia; loadMedia = async function (e) { const f = e && e.target && e.target.files && [...e.target.files].find(isVox); if (f) { open(await f.arrayBuffer()); e.target.value = ''; return } return l(e) } }
     { const m = $('cvMoF'), c = m.onchange; m.accept = '.vox,' + (m.accept || ''); m.onchange = async (e) => { const f = [...e.target.files].find(isVox); if (!f) return c(e); e.target.value = ''; open(await f.arrayBuffer()) } }
