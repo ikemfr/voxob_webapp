@@ -3,7 +3,7 @@
 //   media/places.jpg   six real places from the map, in photo mode
 //   media/tour.webm / .mp4 / .jpg   evening falls → walk in → blast → rewind
 // usage: node site/tour.mjs [stills] [places] [share] [tour]   (from the repo root; needs Playwright with Chromium, and ffmpeg with libvpx-vp9 and libx264)
-//   PLAYWRIGHT, CHROMIUM and THREE_JS work as in tests/lib.mjs; SPP = light rays per pixel for the stills (default 24)
+//   PLAYWRIGHT and CHROMIUM work as in tests/lib.mjs; SPP = light rays per pixel for the stills (default 24)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

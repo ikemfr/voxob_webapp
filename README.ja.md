@@ -81,6 +81,6 @@ VoxoB（ボクソブ）は、ブラウザ上で完結する超軽量の3Dボク�
 
 ## 📜 ライセンス (License)
 
-This project is open-source and available under the MIT License.
-Powered by Three.js (Released under the MIT License by the three.js authors).
+This project is open-source and available under the [MIT License](LICENSE).
+Three.js r128（`lib/three.min.js`）は three.js authors による MIT License、書体 LINE Seed JP（`lib/fonts/`）は © LY Corporation、SIL Open Font License 1.1 です。全文は [licenses.txt](licenses.txt) にあります。
 `maps/draco/` は Google の [Draco](https://github.com/google/draco)（Apache License 2.0）です。`maps/` と `media/` の地図由来のデータ・画像には、上の「地図データの出典」の条件が適用されます。

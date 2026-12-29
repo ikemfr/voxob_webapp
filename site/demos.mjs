@@ -1,7 +1,6 @@
 // Records the short looping demo clips shown on the guide pages: media/<lang>/<scene>.webm / .mp4 + .jpg poster.
 // usage: node site/demos.mjs [lang ...]   (run from the repo root; needs Playwright with Chromium and ffmpeg)
 //   PLAYWRIGHT=/path/to/playwright/index.mjs   where to import Playwright from (default: 'playwright')
-//   THREE_JS=/path/to/three.min.js              serve Three.js r128 from disk when the CDN is unreachable
 //   PLACES_CACHE=/path                          keeps the downloaded map tiles (as for site/places.mjs)
 // The app runs in a fresh browser profile, so nothing of yours is recorded.
 import fs from 'node:fs';
@@ -120,8 +119,7 @@ async function stills(p, dir, lang, name) {
 async function record(browser, lang, name) {
   const dir = path.join(TMP, `${lang}-${name}`);
   fs.mkdirSync(dir, { recursive: true }); const slow = !!SCENES[name].still, ctx = await browser.newContext({ viewport: { width: VW, height: VH }, ...(slow ? {} : { recordVideo: { dir, size: { width: VW, height: VH } } }), deviceScaleFactor: 1 });
-  if (process.env.THREE_JS) await ctx.route('https://cdnjs.cloudflare.com/**', (r) => r.fulfill({ path: process.env.THREE_JS, contentType: 'text/javascript' }));
-  await ctx.route(/fonts\.googleapis|fonts\.gstatic|_vercel/, (r) => r.fulfill({ body: '' }));
+  await ctx.route(/_vercel/, (r) => r.fulfill({ body: '' }));
   await ctx.addInitScript((l) => { localStorage.setItem('vs_lang', l); localStorage.setItem('vs_seen', '1') }, lang);
   await ctx.addInitScript(CURSOR);
   const p = await ctx.newPage(); p.on('dialog', (d) => d.accept()); p.on('pageerror', (e) => console.error(lang, name, e.message));

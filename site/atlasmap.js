@@ -136,7 +136,7 @@
     win.innerHTML = `<canvas id="atC" tabindex="0"></canvas><div class="attop"><div class="atq"><span class="ic">${VoxoBIcons.svg('search')}</span><input id="atQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="atR"><div id="atR" role="listbox"></div></div><button class="atx" id="atX"></button></div><div class="atzoom"><button id="atI">${VoxoBIcons.svg('plus')}</button><button id="atO">${VoxoBIcons.svg('minus')}</button></div>
       <div class="atcard" id="atP"><div class="atps" id="atPs"></div><div class="atst" id="atSt" role="group"></div><button class="atbl" id="atB"></button><label class="ck atcut" id="atCl"><input type="checkbox" id="atCut"><span></span></label>
       <details class="atmore" id="atD"><summary></summary><div class="atrow"><span id="atNl"></span><div class="atseg" id="atN"></div></div><div class="atrow"><span id="atAl"></span><div class="atseg" id="atA"></div></div><div class="atrow"><span id="atEl"></span><input type="range" id="atE" min="-10" max="10" value="0"><b id="atEv"></b></div></details>
-      <button class="atgo" id="atGo"></button><p class="atnote"><span id="atNo"></span> <span class="atby" lang="ja">USGS · NASA · NOAA · Natural Earth · © Kartverket · © Commonwealth of Australia (Geoscience Australia) 2017 · 国土交通省 PLATEAUを加工 (CC BY 4.0)</span></p></div>`;
+      <button class="atgo" id="atGo"></button><p class="atnote"><span id="atNo"></span> <span class="atby" lang="ja">USGS · NASA · NOAA · Natural Earth · © Kartverket · © Commonwealth of Australia (Geoscience Australia) 2017 · 国土交通省 PLATEAUの3D都市モデルを加工 (CC BY 4.0)</span></p></div>`;
     document.body.appendChild(win);
     const cv = $('atC'), g = cv.getContext('2d'), wide = matchMedia('(min-width: 901px)');
     let on = false, X = lon2X(138.73), Y = lat2Y(35.36), K = 4e6, asp = 1, n = 128, st = 'nat', exv = 0, cut = null, pick = null, busy = null, free = { x: 0, y: 0, w: 1, h: 1 }, names = null, J = null, ready = null, vw = 1, vh = 1, raf = 0, from = null;
@@ -146,7 +146,7 @@
     function show(f, a) { if (a !== undefined) asp = a; X = f.X; Y = f.Y; K = size()[0] / f.s; clampView(); draw() }
 
     // one map tile: heights as light and colour
-    const pics = new Map(), WATER = ['#a9e3e8', '#7ccbe0', '#58abd0', '#3b86b8', '#2b689b', '#21507f'].map(rgb);
+    const pics = new Map(), tries = new Map(), WATER = ['#a9e3e8', '#7ccbe0', '#58abd0', '#3b86b8', '#2b689b', '#21507f'].map(rgb);
     function pic(z, x, y) {
       const key = z + '/' + x + '/' + y; let p = pics.get(key); if (p) return p; p = { cv: null, z, x, y }; pics.set(key, p); if (pics.size > 260) pics.delete(pics.keys().next().value);
       p.job = Promise.all([A.tile(z, x, y), coverMap()]).then(([T, P]) => {
@@ -159,7 +159,7 @@
           im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
         }
         c.getContext('2d').putImageData(im, 0, 0); p.cv = c; draw();
-      }).catch(() => { p.bad = 1; setTimeout(() => pics.delete(key), 4000) }); return p;
+      }).catch(() => { p.bad = 1; const n = (tries.get(key) || 0) + 1; tries.set(key, n); if (n < 6) setTimeout(() => { pics.delete(key); draw() }, 1500 * n) }); return p;
     }
     // land use as a street map, close up, where PLATEAU has it
     const plans = new Map(), PLAN = ['#e9e2d6', '#8fcfe8', '#b7dd9f', '#8fc387', '#d5dfa4', '#ffffff', '#c9c4d4', '#ddd6cb'];
@@ -175,10 +175,10 @@
     function draw() { if (on && !raf) raf = requestAnimationFrame(paint) }
     function paint() {
       raf = 0; if (!on) return; const dpr = Math.min(2, devicePixelRatio || 1), cx = free.x + free.w / 2, cy = free.y + free.h / 2, F = size(), w = width();
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#7fc4d8'; g.fillRect(0, 0, vw, vh); g.imageSmoothingQuality = 'high';
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#cfd6d6'; g.fillRect(0, 0, vw, vh); g.imageSmoothingQuality = 'high';
       const z = cl(Math.round(Math.log2(K / 256) + .2), 0, 14), k = 2 ** z, s = K / k, sx = (a) => cx + (a - X) * K, sy = (b) => cy + (b - Y) * K, x0 = Math.floor((X - cx / K) * k), x1 = Math.floor((X + (vw - cx) / K) * k), y0 = Math.max(0, Math.floor((Y - cy / K) * k)), y1 = Math.min(k - 1, Math.floor((Y + (vh - cy) / K) * k)), todo = [];
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) todo.push([x, y, Math.hypot((x + .5) / k - X, (y + .5) / k - Y)]); todo.sort((a, b) => a[2] - b[2]);
-      for (const [x, y] of todo) { const m = ((x % k) + k) % k, p = pic(z, m, y), a = Math.floor(sx(x / k)), b = Math.floor(sy(y / k)), e = Math.ceil(s) + 1; if (p.cv) { g.drawImage(p.cv, a, b, e, e); continue } for (let d = 1; d <= 6 && z - d >= 0; d++) { const q = pics.get((z - d) + '/' + (m >> d) + '/' + (y >> d)); if (q && q.cv) { const f = 256 / 2 ** d; g.drawImage(q.cv, (m & 2 ** d - 1) * f, (y & 2 ** d - 1) * f, f, f, a, b, e, e); break } } }
+      for (const [x, y] of todo) { const m = ((x % k) + k) % k, p = pic(z, m, y), a = Math.floor(sx(x / k)), b = Math.floor(sy(y / k)), e = Math.ceil(s) + 1; if (p.cv) { g.drawImage(p.cv, a, b, e, e); continue } if (p.bad && z > 2) pic(z - 2, m >> 2, y >> 2); for (let d = 1; d <= 6 && z - d >= 0; d++) { const q = pics.get((z - d) + '/' + (m >> d) + '/' + (y >> d)); if (q && q.cv) { const f = 256 / 2 ** d; g.drawImage(q.cv, (m & 2 ** d - 1) * f, (y & 2 ** d - 1) * f, f, f, a, b, e, e); break } } }
       const bxV = [X - cx / K, Y - cy / K, X + (vw - cx) / K, Y + (vh - cy) / K], jp = J && Y > .37 && Y < .44 && X > .83 && X < .91;
       if (jp && w < 2.6) { const z = w < 1.4 ? 16 : 15, k = 2 ** z, e = K / k; for (let y = Math.floor(bxV[1] * k); y <= Math.floor(bxV[3] * k); y++) for (let x = Math.floor(bxV[0] * k); x <= Math.floor(bxV[2] * k); x++) { const p = plan(z, x, y); if (p.cv) g.drawImage(p.cv, sx(x / k), sy(y / k), e + .5, e + .5) } }
       // names, the biggest first, never one over another

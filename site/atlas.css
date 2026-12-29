@@ -29,3 +29,4 @@
       body #v3 #crd { left: 12px; bottom: auto; top: 108px; max-width: 64vw }
     }
     @media (prefers-reduced-motion: reduce) { #atM.on, .atp.busy .gi { animation: none } }
+    @supports not (color: color-mix(in srgb, #000 50%, transparent)) { #atM .atbl.yes { background: rgba(255, 210, 63, .22) } #atM .atgo.busy { background: var(--ac) } }

@@ -296,7 +296,7 @@
         ok: (S) => { const { b } = S, m = b.x0 + b.x1; let same = 0, miss = []; for (const k of keys()) { const [x, y, z] = pv_(k), mx = m - x; if (has(mx, y, z)) same++; else if (inB(mx, y, z)) miss.push([mx, y, z, V()[k]]) } const r = same / S.count; return r >= 0.7 && r < 0.995 && miss.length ? miss : null },
         run: (miss) => commit(miss.map(([x, y, z, v]) => setV(x, y, z, v.c, v.a || 255))) },
       // ---- colour ----
-      accent: { cat: 'c', msg: ML(['差し色を入れる', '主色の反対側（補色）を1割だけ。配色の「60・30・10」の10です。'], ['Add an accent colour', 'A touch of the opposite hue (complementary): the 10 in 60-30-10.']),
+      accent: { cat: 'c', msg: ML(['差し色を入れる', '主色の反対側（補色）を1割だけ。配色の「60・30・10」の10です。'], ['Add an accent color', 'A touch of the opposite hue (complementary): the 10 in 60-30-10.']),
         ok: (S) => S.count >= 12 ? S : null,
         run: (S) => { const c = hsl2hex(S.dom + 180 + (Math.random() * 30 - 15), 70, 55); const ks = keys().filter(k => { const [x, y, z] = pv_(k); return openFaces(x, y, z) >= 3 && y > 0 }); const n = Math.max(1, Math.round(S.count * 0.08)); const sel = ks.sort(() => Math.random() - .5).slice(0, n); return commit(sel.map(k => { const [x, y, z] = pv_(k); return setV(x, y, z, c, V()[k].a || 255) })) } },
       shade: { cat: 'c', once: 1, msg: null, ok: (S) => S, run: () => { const r = STEPS.shade(); return r ? r() : 0 } },
@@ -304,7 +304,7 @@
       gradient: { cat: 'c', once: 1, msg: ML(['上へ明るく', '高い所ほど明るいと、光が上から来ているように感じます。'], ['Lighter toward the top', 'Brighter higher up reads as light coming from above.']),
         ok: (S) => S.b.y1 - S.b.y0 >= 3 ? S : null,
         run: (S) => recolor((c, x, y) => shade(c, Math.round(((y - S.b.y0) / Math.max(1, S.b.y1 - S.b.y0) - 0.5) * 16))) },
-      harmony: { cat: 'c', once: 1, msg: ML(['色相をそろえる', '色味を主色の近く（類似色）へ寄せると、全体がまとまります。'], ['Pull the hues together', 'Moving hues toward the main one (analogous colours) unifies the piece.']),
+      harmony: { cat: 'c', once: 1, msg: ML(['色相をそろえる', '色味を主色の近く（類似色）へ寄せると、全体がまとまります。'], ['Pull the hues together', 'Moving hues toward the main one (analogous colors) unifies the piece.']),
         ok: (S) => S,
         run: (S) => recolor((c) => { const [h, s, l] = hex2hsl(c); if (s < 12) return c; const d = ((h - S.dom + 540) % 360) - 180; return hsl2hex(S.dom + d * 0.55, s, l) }) },
       warm: { cat: 'c', once: 1, msg: ML(['夕方の光', '上面を暖色に、影を寒色に寄せると光の時間帯が生まれます。'], ['Evening light', 'Warm tops and cool shadows suggest a time of day.']),
@@ -315,17 +315,17 @@
       motion: { cat: 'm', msg: null, ok: (S) => S.count >= 4 ? S : null,
         run: () => { const id = pick(['spinY', 'bounce', 'breathe', 'swing', 'colorCycle', 'waveA', 'rippleA', 'orbit'].filter(x => x !== nm.anim)); nm.anim = id; if (playing) togPlay(); $('agSF').value = 1; $('agFL').value = 8; animGen(id); if (!playing) togPlay(); return 1 } },
     };
-    const SEASON = { night: ML('夜', 'Night'), autumn: ML('秋', 'Autumn'), pastel: ML('パステル', 'Pastel'), wa: ML('和の色', 'Japanese colours'), retro: ML('レトロ', 'Retro') };
+    const SEASON = { night: ML('夜', 'Night'), autumn: ML('秋', 'Autumn'), pastel: ML('パステル', 'Pastel'), wa: ML('和の色', 'Japanese colors'), retro: ML('レトロ', 'Retro') };
     const MOTION = {
       spinY: ML('回転：ターンテーブルは一周で形を全部見せます。', 'Spin: a turntable shows every side in one loop.'),
       bounce: ML('弾む：落ちて弾むと重さが伝わります。', 'Bounce: falling and bouncing shows weight.'),
       breathe: ML('呼吸：ゆっくり膨らむと生きているように見えます。', 'Breathe: a slow swell makes it feel alive.'),
       swing: ML('揺れ：振り子の動きは目で追いやすい動きです。', 'Swing: a pendulum motion is easy to follow.'),
-      colorCycle: ML('色の循環：形はそのまま、色相が一周します。', 'Colour cycle: the shape stays, the hue goes round.'),
+      colorCycle: ML('色の循環：形はそのまま、色相が一周します。', 'Color cycle: the shape stays, the hue goes round.'),
       buildUp: ML('積み上げ：下から組み上がる様子で、作り方が伝わります。', 'Build-up: rising from the bottom shows how it is made.'),
       waveA: ML('波：場所ごとに少しずらすと、うねりになります。', 'Wave: small offsets in time become a ripple.'),
-      rippleA: ML('波紋：中心から外へ広がる動きです。', 'Ripple: motion spreading out from the centre.'),
-      orbit: ML('公転：中心のまわりを回る動きです。', 'Orbit: going round a centre.'),
+      rippleA: ML('波紋：中心から外へ広がる動きです。', 'Ripple: motion spreading out from the center.'),
+      orbit: ML('公転：中心のまわりを回る動きです。', 'Orbit: going round a center.'),
     };
     Object.keys(I18N).forEach(l => {
       Object.entries(I18N[l].XS).forEach(([id, m]) => { if (XS[id] && XS[id].msg) XS[id].msg[l] = m });

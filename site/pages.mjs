@@ -67,7 +67,8 @@ const C = {
     faq: [
       ['無料ですか？', 'はい、無料です。登録も不要です。'],
       ['インストールは必要ですか？', 'いいえ。ブラウザ（Chrome・Safari・Edge・Firefox など）でページを開くだけで使えます。WebGL が動く環境が必要です。'],
-      ['データはどこに保存されますか？', 'お使いのブラウザの中（localStorage）だけです。ブラウザのデータを消すと消えるので、大事な作品は JSON で書き出してください。'],
+      ['データはどこに保存されますか？', 'お使いのブラウザの中（localStorage と IndexedDB）だけです。ブラウザのデータを消すと消えるので、大事な作品は JSON で書き出してください。'],
+      ['どんな情報が外に送られますか？', '作品・画像・動画は送られません。訪問数だけを Vercel Web Analytics で数えています（Cookie なし。見たページ・リンク元・国・端末の種類）。共有リンクに入っている作品データは、数える前に取り除きます。地図を開いている間と、実在の場所を作るときは、AWS と PLATEAU から地図データを読み込み、相手に IP アドレスが伝わります。'],
       ['スマホでも使えますか？', 'はい。1本指タップで置く、2本指で回転・ピンチでズームです。iPhone・Android・iPad で動きます。'],
       ['Blender や Unity で使えますか？', 'はい。OBJ（＋MTL）か GLB で書き出せば、Blender・Unity・Godot などの 3D ソフトやゲームエンジンに読み込めます。'],
       ['3Dプリントできますか？', 'はい。STL で書き出して、スライサー（Cura・PrusaSlicer など）に読み込んでください。'],
@@ -76,6 +77,7 @@ const C = {
       ['実在の地図で作ったものは公開や販売に使えますか？', 'はい。使っているのは、パブリックドメインのデータ（USGS・NASA・NOAA・Natural Earth）と、CC BY 4.0 で公開されているデータ（国土交通省 PLATEAU など）だけです。CC BY 4.0 の場所では出典の表示が条件なので、画像と動画には出典が自動で入り、3Dファイルの中にも書き込まれます。消さずに残すか、近くに出典を書いてください。'],
     ],
     by: '作者：Ike mfr（個人開発）',
+    tm: '記載の製品名は各社・各作者の商標または名称です。VoxoB はそれらの提供元と提携しておらず、承認も受けていません。', lic: 'ライセンス',
   },
   en: {
     title: 'How to use VoxoB — free online voxel editor & voxel art maker',
@@ -90,18 +92,18 @@ const C = {
     stepsH: ['steps', 'Make voxel art in 3 steps'],
     steps: [
       ['Make a shape', 'In the Make tab on the right, generate a house, castle, tree, terrain and more with one click, or place voxels yourself with the pen and rectangle tools on the left.'],
-      ['Finish it', 'Press ✨ Next move to add ground, a roof, windows, shading and more, then recolour everything with Style or Palette.'],
+      ['Finish it', 'Press ✨ Next move to add ground, a roof, windows, shading and more, then recolor everything with Style or Palette.'],
       ['Export', 'Use Export at the top right to save OBJ, STL, GLB, PNG or video, ready for 3D printing, game assets or social posts.'],
     ],
     s: [
       ['start', 'Getting started', ['Your first visit opens on a whole world. Step inside it, switch to another world, make something from a picture, or start from an empty canvas.', 'On a computer, pick a tool on the left (pen, line, rectangle, circle, fill…) and click the 3D view or the 2D slice. Right-drag to orbit, Shift-drag to pan, scroll to zoom.', 'On a phone, open the panels from the bottom bar or Tools and Settings. Tap to place, two fingers to turn, pinch to zoom.']],
       ['generators', `One-click generators (${NG})`, null],
       ['map', 'Turn real places into voxels', ['Open the map at the top of the Make tab and any spot on Earth can become voxels. Move the map until the frame holds what you want and press Make it in voxels, or search for a country, a city or a ward. Eighteen places, such as Mount Fuji, Tokyo Station and the Grand Canyon, appear at one press.', 'In 446 Japanese cities and wards you get the real buildings at their real heights, with roads, parks and rivers (3D city models by Project PLATEAU, MLIT Japan). Go in to about 1 km across and the panel says that buildings are there.', 'Four looks: natural, night, heights and white model. Change the number of blocks, the shape and how much the heights are stressed, or cut a country or a prefecture out along its border. Then use light, photo, walk in, blast and export as with any other model.', 'Map data is loaded from its publishers (AWS and PLATEAU) only while the map is open or a place is being made. Your models are never sent.']],
-      ['worlds', 'Light, photos, walking inside and blasting', ['The Make tab has six dioramas: Shrine island, Castle hill, Neon city, Volcano, Snowy cabin and Sky island. Each press gives you a different one.', 'Light (T): move the sun through the day and the shadows, the sky and the stars follow. Make a colour shine and windows or lanterns really light up what is around them.', 'Photo (P): develops a picture by following rays of light as they bounce. Choose blur, floor reflection and a look, and save a PNG of up to 3840×2160. No AI is involved, and all the work happens on your device.', 'Walk in (W): stroll through your own model. Jump, fly, place, break, drop bombs; a torch comes on at night. On a phone the left thumb walks and the right thumb looks around.', 'Blast (X): tap to blow a piece away, hold for a bigger one. Whatever loses its support comes down. Rewind, or Ctrl+Z, puts everything back.']],
+      ['worlds', 'Light, photos, walking inside and blasting', ['The Make tab has six dioramas: Shrine island, Castle hill, Neon city, Volcano, Snowy cabin and Sky island. Each press gives you a different one.', 'Light (T): move the sun through the day and the shadows, the sky and the stars follow. Make a color shine and windows or lanterns really light up what is around them.', 'Photo (P): develops a picture by following rays of light as they bounce. Choose blur, floor reflection and a look, and save a PNG of up to 3840×2160. No AI is involved, and all the work happens on your device.', 'Walk in (W): stroll through your own model. Jump, fly, place, break, drop bombs; a torch comes on at night. On a phone the left thumb walks and the right thumb looks around.', 'Blast (X): tap to blow a piece away, hold for a bigger one. Whatever loses its support comes down. Rewind, or Ctrl+Z, puts everything back.']],
       ['convert', 'Turn pictures, text and video into cities and creatures (Convert)', ['In the Make tab on the right, open Convert, pick an image or a video or type some text, choose a style and press ✨ Convert. It all happens in your browser; nothing is uploaded.', 'City reads the picture as a map: dark or vivid parts grow into tall buildings, green into parks, blue into water, and from straight above the roofs show the picture. Creature cuts out the outline and puffs it up, thicker where the shape is wider. Tower turns the outline around like a potter’s wheel. Terrain makes brightness into height. There are also Relief, Flat and, for video, Time sculpture, which stacks whatever moves frame by frame into a solid trail.', 'With “Keep the conversion process as animation” on, the build-up becomes frames. 📱 Shorts (9:16) records a vertical video: the source, the conversion, then a turn around the result.', '📐 Realistic works out depth from the picture itself (no AI model, nothing uploaded): a person or anime character on a plain background becomes a figure you can walk around, and a landscape a deep diorama read from the sky, haze and height in the picture. 🧊 3D model turns OBJ (with MTL and textures), STL or glTF / GLB into voxels, surfaces and inside filled.', '◐ at the top left of the 3D view switches to the smooth view: the voxels are shown as a smooth surface, and OBJ, STL and GLB exports follow. ⟳ turns the view slowly like a turntable. 🗑 Clear all at the top right clears every frame; Ctrl+Z (Undo) brings it back.', 'Use pictures, videos and text you made yourself or have the rights to, and avoid other people’s faces and works.']],
-      ['next', 'Next move and styles', ['Press ✨ Next move at the top (or N) and VoxoB adds the next sensible step to what you have: ground, a roof, windows, trees, shading or darker edges, only the ones that fit the shape. Each can be undone with Ctrl+Z.', 'Style in the right panel recolours the whole model at once: Japanese, retro, pastel, night, autumn or mono. Palette offers sets such as traditional Japanese colours and a retro 16-colour set.']],
+      ['next', 'Next move and styles', ['Press ✨ Next move at the top (or N) and VoxoB adds the next sensible step to what you have: ground, a roof, windows, trees, shading or darker edges, only the ones that fit the shape. Each can be undone with Ctrl+Z.', 'Style in the right panel recolors the whole model at once: Japanese, retro, pastel, night, autumn or mono. Palette offers sets such as traditional Japanese colors and a retro 16-color set.']],
       ['animation', 'Animation', ['Add frames and build a flip-book animation. Animation generators in the right panel turn the current shape into 26 kinds of motion: spin, swing, grow, dissolve and more.', 'Set the speed with FPS and export WebM or MP4 video.']],
-      ['import', 'From images, video and 3D models', ['Load PNG / JPG / GIF / BMP images, MP4 / WebM / MOV video, or OBJ / STL / GLB / VOX (MagicaVoxel) models and VoxoB turns them into voxels. You can also drop a file anywhere on the page. Images can get depth from their colours, handy for turning pixel art into 3D.']],
+      ['import', 'From images, video and 3D models', ['Load PNG / JPG / GIF / BMP images, MP4 / WebM / MOV video, or OBJ / STL / GLB / VOX (MagicaVoxel) models and VoxoB turns them into voxels. You can also drop a file anywhere on the page. Images can get depth from their colors, handy for turning pixel art into 3D.']],
       ['export', 'Export and save', ['Export OBJ (+MTL), STL for 3D printing, GLB for game engines and web 3D, VOX for MagicaVoxel, PNG, WebM / MP4 video, or JSON.', 'Work is saved in the browser automatically, and you can keep several named projects. Share packs your work into a URL (nothing is stored on a server).']],
     ],
     usesH: ['uses', 'What people make with it'],
@@ -124,15 +126,17 @@ const C = {
     faq: [
       ['Is it free?', 'Yes. No sign-up either.'],
       ['Do I need to install anything?', 'No. Open the page in a browser such as Chrome, Safari, Edge or Firefox. A device with WebGL is required.'],
-      ['Where is my data stored?', 'Only in your browser (localStorage). Clearing browser data removes it, so export important work as JSON.'],
+      ['Where is my data stored?', 'Only in your browser (localStorage and IndexedDB). Clearing browser data removes it, so export important work as JSON.'],
+      ['What is sent out of my browser?', 'Not your models, pictures or videos. Visits are counted with Vercel Web Analytics (no cookies: page viewed, referring link, country, kind of device), and the model inside a share link is cut off before counting. While the map is open, or a real place is being made, map data is loaded from AWS and PLATEAU, who then see your IP address.'],
       ['Does it work on phones?', 'Yes. Tap to place, two fingers to turn, pinch to zoom. It works on iPhone, Android and iPad.'],
       ['Can I use my models in Blender or Unity?', 'Yes. Export OBJ (+MTL) or GLB and import it into Blender, Unity, Godot and other 3D tools and game engines.'],
       ['Can I 3D print my model?', 'Yes. Export STL and open it in your slicer (Cura, PrusaSlicer and so on).'],
-      ['Can it convert an image to voxels?', 'Yes. Load a PNG / JPG / GIF / BMP and it becomes voxels, optionally with depth from its colours. Video and OBJ / STL models can be converted too.'],
+      ['Can it convert an image to voxels?', 'Yes. Load a PNG / JPG / GIF / BMP and it becomes voxels, optionally with depth from its colors. Video and OBJ / STL models can be converted too.'],
       ['How is it different from MagicaVoxel?', 'VoxoB runs in the browser with nothing to install, and works on phones. One-click generators and Next move give you a shape without placing every voxel by hand. It opens and saves .vox files, so you can use both.'],
       ['May I publish or sell what I make from the real map?', 'Yes. It uses only public domain data (USGS, NASA, NOAA, Natural Earth) and data published under CC BY 4.0 (Project PLATEAU and others). CC BY 4.0 asks you to name the source, so pictures and videos of those places carry the credit automatically and 3D files have it inside. Leave it there, or name the source close by.'],
     ],
     by: 'Made by Ike mfr (independent project)',
+    tm: 'Product names belong to their owners. VoxoB is not affiliated with or endorsed by them.', lic: 'Licenses',
   },
   es: {
     title: 'Cómo usar VoxoB — editor de vóxeles online gratis para crear voxel art',
@@ -181,7 +185,8 @@ const C = {
     faq: [
       ['¿Es gratis?', 'Sí. Y no hace falta registrarse.'],
       ['¿Hay que instalar algo?', 'No. Abre la página en un navegador como Chrome, Safari, Edge o Firefox. Se necesita un dispositivo compatible con WebGL.'],
-      ['¿Dónde se guardan mis datos?', 'Solo en tu navegador (localStorage). Si borras los datos del navegador, se pierden, así que exporta en JSON los trabajos importantes.'],
+      ['¿Dónde se guardan mis datos?', 'Solo en tu navegador (localStorage e IndexedDB). Si borras los datos del navegador, se pierden, así que exporta en JSON los trabajos importantes.'],
+      ['¿Qué sale de mi navegador?', 'Ni tus modelos, ni tus imágenes, ni tus vídeos. Las visitas se cuentan con Vercel Web Analytics (sin cookies: página vista, enlace de origen, país y tipo de dispositivo), y el modelo que va dentro de un enlace para compartir se quita antes de contar. Con el mapa abierto, o al crear un lugar real, los datos del mapa se cargan de AWS y PLATEAU, que reciben tu dirección IP.'],
       ['¿Funciona en el móvil?', 'Sí. Toca para colocar, dos dedos para girar y pellizca para hacer zoom. Funciona en iPhone, Android e iPad.'],
       ['¿Puedo usar mis modelos en Blender o Unity?', 'Sí. Exporta OBJ (+MTL) o GLB e impórtalo en Blender, Unity, Godot y otras herramientas 3D y motores de juego.'],
       ['¿Puedo imprimir mi modelo en 3D?', 'Sí. Exporta STL y ábrelo en tu laminador (Cura, PrusaSlicer, etc.).'],
@@ -190,6 +195,7 @@ const C = {
       ['¿Puedo publicar o vender lo que hago con el mapa real?', 'Sí. Solo se usan datos de dominio público (USGS, NASA, NOAA, Natural Earth) y datos publicados con licencia CC BY 4.0 (Project PLATEAU y otros). CC BY 4.0 pide citar la fuente: las imágenes y los vídeos de esos lugares la llevan automáticamente y los archivos 3D la incluyen dentro. Déjala ahí o cita la fuente al lado.'],
     ],
     by: 'Hecho por Ike mfr (proyecto independiente)',
+    tm: 'Los nombres de productos pertenecen a sus dueños. VoxoB no está afiliado a ellos ni cuenta con su respaldo.', lic: 'Licencias',
   },
   pt: {
     title: 'Como usar o VoxoB — editor de voxels online grátis para criar voxel art',
@@ -238,7 +244,8 @@ const C = {
     faq: [
       ['É grátis?', 'Sim. E não precisa criar conta.'],
       ['Preciso instalar alguma coisa?', 'Não. Abra a página em um navegador como Chrome, Safari, Edge ou Firefox. É preciso um aparelho com suporte a WebGL.'],
-      ['Onde meus dados ficam salvos?', 'Só no seu navegador (localStorage). Limpar os dados do navegador apaga tudo, então exporte em JSON os trabalhos importantes.'],
+      ['Onde meus dados ficam salvos?', 'Só no seu navegador (localStorage e IndexedDB). Limpar os dados do navegador apaga tudo, então exporte em JSON os trabalhos importantes.'],
+      ['O que sai do meu navegador?', 'Seus modelos, imagens e vídeos não saem. As visitas são contadas com o Vercel Web Analytics (sem cookies: página vista, link de origem, país e tipo de aparelho), e o modelo que vai dentro de um link de compartilhamento é retirado antes da contagem. Com o mapa aberto, ou ao criar um lugar real, os dados do mapa são carregados da AWS e do PLATEAU, que recebem o seu endereço IP.'],
       ['Funciona no celular?', 'Sim. Toque para colocar, dois dedos para girar e pinça para dar zoom. Funciona no iPhone, Android e iPad.'],
       ['Posso usar meus modelos no Blender ou no Unity?', 'Sim. Exporte OBJ (+MTL) ou GLB e importe no Blender, Unity, Godot e outras ferramentas 3D e engines de jogos.'],
       ['Posso imprimir meu modelo em 3D?', 'Sim. Exporte STL e abra no seu fatiador (Cura, PrusaSlicer etc.).'],
@@ -247,6 +254,7 @@ const C = {
       ['Posso publicar ou vender o que faço com o mapa real?', 'Sim. São usados só dados de domínio público (USGS, NASA, NOAA, Natural Earth) e dados publicados sob CC BY 4.0 (Project PLATEAU e outros). A CC BY 4.0 pede que a fonte seja citada: imagens e vídeos desses lugares já levam o crédito e os arquivos 3D o trazem dentro. Deixe-o ali ou cite a fonte por perto.'],
     ],
     by: 'Feito por Ike mfr (projeto independente)',
+    tm: 'Os nomes de produtos pertencem aos seus donos. O VoxoB não é afiliado a eles nem endossado por eles.', lic: 'Licenças',
   },
   zh: {
     title: 'VoxoB 使用指南｜免费在线体素编辑器・体素画制作工具（浏览器・手机均可）',
@@ -295,7 +303,8 @@ const C = {
     faq: [
       ['免费吗？', '是的，完全免费，也不需要注册。'],
       ['需要安装吗？', '不需要。用 Chrome、Safari、Edge、Firefox 等浏览器打开页面即可使用。需要支持 WebGL 的设备。'],
-      ['数据保存在哪里？', '只保存在你的浏览器中（localStorage）。清除浏览器数据后会丢失，重要的作品请导出为 JSON。'],
+      ['数据保存在哪里？', '只保存在你的浏览器中（localStorage 和 IndexedDB）。清除浏览器数据后会丢失，重要的作品请导出为 JSON。'],
+      ['哪些信息会离开我的浏览器？', '模型、图片和视频都不会上传。访问量用 Vercel Web Analytics 统计（不使用 Cookie：浏览的页面、来源链接、国家/地区、设备类型），分享链接里包含的作品数据会在统计前去掉。打开地图或生成真实地点时，会从 AWS 和 PLATEAU 加载地图数据，对方会收到你的 IP 地址。'],
       ['手机可以用吗？', '可以。单指点按放置，双指旋转，捏合缩放。支持 iPhone、Android 和 iPad。'],
       ['可以在 Blender 或 Unity 中使用吗？', '可以。导出 OBJ（＋MTL）或 GLB 后，就能导入 Blender、Unity、Godot 等 3D 软件和游戏引擎。'],
       ['可以 3D 打印吗？', '可以。导出 STL，再用切片软件（Cura、PrusaSlicer 等）打开即可。'],
@@ -304,6 +313,7 @@ const C = {
       ['用真实地图做的作品可以发布或出售吗？', '可以。只使用公有领域的数据（USGS、NASA、NOAA、Natural Earth）和以 CC BY 4.0 发布的数据（日本国土交通省 PLATEAU 等）。CC BY 4.0 要求注明出处，因此这些地方的图片和视频会自动带上出处，3D 文件内部也会写入。请保留它，或在旁边注明出处。'],
     ],
     by: '作者：Ike mfr（个人开发）',
+    tm: '文中的产品名称归各自所有者所有。VoxoB 与它们没有关联，也未获其认可。', lic: '许可证',
   },
 };
 
@@ -325,7 +335,7 @@ const DEMOS = [['map', 'map'], ['draw', 'start'], ['generate', 'generators'], ['
 const clip = (lang, n) => { const b = fs.readFileSync(`media/${lang}/${n}.mp4`), t = b.indexOf('tkhd'), m = b.indexOf('mvhd'); if (t < 0 || m < 0 || b[t + 4] || b[m + 4]) throw Error(`cannot read ${lang}/${n}.mp4`); return [b.readUInt32BE(t + 80) >>> 16, b.readUInt32BE(t + 84) >>> 16, Math.round(b.readUInt32BE(m + 20) / b.readUInt32BE(m + 16))] };
 const CAP = {
   ja: { map: '「地図をひらく」で場所を選び、枠を合わせて「ボクセルにする」。東京駅まわりの本物の建物がそのまま現れます。', convert: '「変換」で文字「VoxoB」を入力し、街を選んで変換。組み上がる過程がそのままアニメーションになります。', draw: '塗り矩形で1段ずつ重ね、ペンで仕上げる。2D 断面で描いた分が右の 3D にすぐ出ます。', generate: '「作る」タブのボタンを押すだけで、城・五重塔・街・家ができあがります。', next: '「✨ 次の一手」を押すたびに、地面・木・陰影など今の形に合う工程がひとつ足されます。', style: '「スタイル変換」で和風・夜・パステル・秋へ。形はそのまま、色だけが一度に変わります。', animate: '「アニメ生成」で弾む動きを付けて再生。', export: '「エクスポート」から OBJ・STL・GLB・PNG・動画・JSON を選んで保存。' },
-  en: { map: 'Open the map, pick a place, fit the frame and press Make it in voxels: the real buildings around Tokyo Station appear.', convert: 'In Convert, type “VoxoB”, pick City and convert: the build-up is kept as an animation.', draw: 'Stack filled rectangles one layer at a time, then finish with the pen. What you draw on the 2D slice appears in 3D right away.', generate: 'One click in the Make tab builds a castle, a pagoda, a city or a house.', next: 'Each press of ✨ Next move adds one step that fits the shape: ground, trees, shading and more.', style: 'Style switches to Japanese, night, pastel or autumn. The shape stays; only the colours change.', animate: 'An animation generator adds a bounce, then Play.', export: 'Export to OBJ, STL, GLB, PNG, video or JSON.' },
+  en: { map: 'Open the map, pick a place, fit the frame and press Make it in voxels: the real buildings around Tokyo Station appear.', convert: 'In Convert, type “VoxoB”, pick City and convert: the build-up is kept as an animation.', draw: 'Stack filled rectangles one layer at a time, then finish with the pen. What you draw on the 2D slice appears in 3D right away.', generate: 'One click in the Make tab builds a castle, a pagoda, a city or a house.', next: 'Each press of ✨ Next move adds one step that fits the shape: ground, trees, shading and more.', style: 'Style switches to Japanese, night, pastel or autumn. The shape stays; only the colors change.', animate: 'An animation generator adds a bounce, then Play.', export: 'Export to OBJ, STL, GLB, PNG, video or JSON.' },
   es: { map: 'Abre el mapa, elige un lugar, ajusta el marco y pulsa Hacerlo en vóxeles: aparecen los edificios reales de la estación de Tokio.', convert: 'En Convertir, escribe «VoxoB», elige Ciudad y convierte: la construcción queda como animación.', draw: 'Apila rectángulos llenos capa a capa y termina con el lápiz. Lo que dibujas en el corte 2D aparece al instante en 3D.', generate: 'Un clic en la pestaña Crear construye un castillo, una pagoda, una ciudad o una casa.', next: 'Cada pulsación de ✨ Siguiente paso añade un paso que encaja con la forma: suelo, árboles, sombreado y más.', style: 'Estilo cambia a japonés, noche, pastel u otoño. La forma se queda; solo cambian los colores.', animate: 'Un generador de animación añade un rebote y luego se reproduce.', export: 'Exporta a OBJ, STL, GLB, PNG, vídeo o JSON.' },
   pt: { map: 'Abra o mapa, escolha um lugar, ajuste a moldura e toque em Fazer em voxels: surgem os prédios reais da estação de Tóquio.', convert: 'Em Converter, digite “VoxoB”, escolha Cidade e converta: a construção fica como animação.', draw: 'Empilhe retângulos cheios camada por camada e finalize com o lápis. O que você desenha no corte 2D aparece na hora em 3D.', generate: 'Um clique na aba Criar monta um castelo, um pagode, uma cidade ou uma casa.', next: 'Cada toque em ✨ Próximo passo adiciona um passo que combina com a forma: chão, árvores, sombreamento e mais.', style: 'Estilo troca para japonês, noite, pastel ou outono. A forma fica; só as cores mudam.', animate: 'Um gerador de animação adiciona um quique e depois reproduz.', export: 'Exporte para OBJ, STL, GLB, PNG, vídeo ou JSON.' },
   zh: { map: '打开地图，选择地点，对准方框，按“变成体素”：东京站周围的真实建筑就会出现。', convert: '在“转换”中输入“VoxoB”，选择城市并转换：搭建过程会保存为动画。', draw: '用实心矩形一层层叠起来，再用画笔收尾。在 2D 截面上画的内容会立即出现在 3D 中。', generate: '在“制作”标签中点一下，就能生成城堡、五重塔、城市或房子。', next: '每按一次“✨ 下一步”，就会添加一个适合当前形状的步骤：地面、树木、阴影等。', style: '“风格转换”可切换为和风、夜晚、马卡龙或秋天。形状不变，只有颜色一次性改变。', animate: '用“生成动画”加上弹跳动作并播放。', export: '从“导出”中选择 OBJ、STL、GLB、PNG、视频或 JSON 保存。' },
@@ -374,7 +384,7 @@ for (const lang of LANGS) {
 <link rel="icon" href="${ICON}">
 <link rel="canonical" href="${url}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${LOC[l][1]}" href="${BASE}${l}/">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${BASE}">
+<link rel="alternate" hreflang="x-default" href="${BASE}en/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VoxoB">
 <meta property="og:locale" content="${LOC[lang][2]}">
@@ -383,6 +393,9 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <meta property="og:title" content="${esc(c.title)}">
 <meta property="og:description" content="${esc(c.desc)}">
 <meta property="og:image" content="${BASE}media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(c.alt)}">
 <meta property="article:modified_time" content="${TODAY}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(c.title)}">
@@ -431,7 +444,7 @@ ${body}
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause() }), { threshold: .35 });
   vs.forEach((v) => io.observe(v)) })();
 </script>
-<footer>${esc(c.by)} · <a href="https://github.com/ikemfr/voxob_webapp">GitHub</a> · ${esc(c.upd)}: <time datetime="${TODAY}">${TODAY}</time></footer>
+<footer>${esc(c.by)} · <a href="https://github.com/ikemfr/voxob_webapp">GitHub</a> · <a href="/licenses.txt">${esc(c.lic)}</a> · ${esc(c.upd)}: <time datetime="${TODAY}">${TODAY}</time><br>${esc(c.tm)}</footer>
 </main>
 </body>
 </html>
@@ -439,10 +452,10 @@ ${body}
   fs.mkdirSync(lang, { recursive: true });
   fs.writeFileSync(`${lang}/index.html`, page);
 }
-const alt = [...LANGS.map((l) => [LOC[l][1], `${l}/`]), ['x-default', '']].map(([h, p]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${BASE}${p}"/>`).join('');
+const alt = [...LANGS.map((l) => [LOC[l][1], `${l}/`]), ['x-default', 'en/']].map(([h, p]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${BASE}${p}"/>`).join('');
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['', ...LANGS.map((l) => `${l}/`)].map((p) => `  <url><loc>${BASE}${p}</loc><lastmod>${TODAY}</lastmod>${alt}</url>`).join('\n')}
+${['', ...LANGS.map((l) => `${l}/`)].map((p) => `  <url><loc>${BASE}${p}</loc><lastmod>${TODAY}</lastmod>${p ? alt : ''}</url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync('robots.txt', 'User-agent: *\nDisallow: /\n');   // the owner wants no crawlers

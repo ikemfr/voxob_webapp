@@ -1,6 +1,6 @@
 // Regression + performance checks for index.html, driven in a real browser.
 // usage: node tests/regress.mjs [--save baseline.json] [--compare baseline.json] [--bench]
-//   PLAYWRIGHT=/path/to/playwright/index.mjs   CHROMIUM=/path/to/chromium   THREE_JS=/path/to/three.min.js (r128, when the CDN is unreachable)
+//   PLAYWRIGHT=/path/to/playwright/index.mjs   CHROMIUM=/path/to/chromium
 // Random numbers are seeded, so every generator, action and animation produces the same voxels on every run;
 // --save writes a fingerprint of all of them, --compare checks a later build against it.
 import fs from 'node:fs';
@@ -286,7 +286,6 @@ if (want('more')) {
 // ---------- 6b. phone: the smooth button really toggles, and tapping leaves no tip on screen ----------
 if (want('phone')) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await ctx.route('https://cdnjs.cloudflare.com/**', async (r) => r.fulfill({ body: process.env.THREE_JS ? fs.readFileSync(process.env.THREE_JS, 'utf8') : await (await r.fetch()).text(), contentType: 'text/javascript' }));
   await ctx.addInitScript(() => { localStorage.setItem('vs_seen', '1') });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(800);
   await p.locator('#bSmooth').tap(); await p.waitForTimeout(300);
