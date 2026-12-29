@@ -445,5 +445,5 @@ fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${['', ...LANGS.map((l) => `${l}/`)].map((p) => `  <url><loc>${BASE}${p}</loc><lastmod>${TODAY}</lastmod>${alt}</url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+fs.writeFileSync('robots.txt', 'User-agent: *\nDisallow: /\n');   // the owner wants no crawlers
 console.log(`pages ${LANGS.join(' ')}, sitemap, robots`);
